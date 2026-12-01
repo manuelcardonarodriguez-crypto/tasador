@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1c1714">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Super Lolo">
+<meta name="apple-mobile-web-app-title" content="TCG Value">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Tasador Super Lolo</title>
+<title>TCG Value · Tasador</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -34,6 +34,8 @@ button{font-family:inherit;color:inherit}
 input[type=file]{display:none}
 .sbar input,.sbar input:focus{outline:none;margin:0;padding:0 4px}
 .sbar:focus-within{border-color:var(--o1)}
+.logo{width:56px;height:56px;border-radius:14px;object-fit:cover;display:block}
+.logo.sm{width:38px;height:38px;border-radius:10px}
 .seed{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffcf8a,#f0612b 60%,#8a2f12);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
 .ico{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--s1);display:grid;place-items:center;cursor:pointer}
 .ico svg{width:20px;height:20px}
@@ -194,7 +196,7 @@ textarea{width:100%;min-height:200px;font:13px/1.4 ui-monospace,monospace;border
 
 <!-- TASAR / BUSCAR -->
 <section id="vHome">
-  <div class="top"><div class="brand"><span class="seed"></span>Super Lolo</div><span class="k" id="catInfo"></span></div>
+  <div class="top"><div class="brand"><img src="logo.png" alt="TCG Value" class="logo"></div><span class="k" id="catInfo"></span></div>
   <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Escribe una carta: Charizard, Umbreon, 199…" autocomplete="off" aria-label="Buscar carta"><label class="ico" for="foto" title="Escanear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg></label></div>
   <div class="chips" id="langChips"></div>
   <div id="langNote" class="mini"></div>
@@ -254,7 +256,7 @@ textarea{width:100%;min-height:200px;font:13px/1.4 ui-monospace,monospace;border
 
 <!-- COLECCIÓN -->
 <section id="vCol" hidden>
-  <div class="top"><div class="brand"><span class="seed"></span>Mi colección</div><button class="ghost" id="colBack" hidden>← Carpetas</button></div>
+  <div class="top"><div class="brand"><img src="logo.png" alt="" class="logo sm">Mi colección</div><button class="ghost" id="colBack" hidden>← Carpetas</button></div>
   <div class="colhero"><div class="k">Valor de tu colección</div><span class="num" id="colVal">0 €</span><div class="k3" id="colKpis"></div></div>
   <div class="chips" id="colTabs"></div>
   <div id="colBody"></div>
@@ -262,7 +264,7 @@ textarea{width:100%;min-height:200px;font:13px/1.4 ui-monospace,monospace;border
 
 <!-- AJUSTES -->
 <section id="vSet" hidden>
-  <div class="top"><div class="brand"><span class="seed"></span>Ajustes</div></div>
+  <div class="top"><div class="brand"><img src="logo.png" alt="" class="logo sm">Ajustes</div></div>
   <div class="box" style="display:grid;gap:12px">
     <label>Uso<select id="cfUso"><option value="tienda">Tienda: compro y vendo</option><option value="col">Colección personal</option><option value="ambas">Las dos</option></select></label>
     <label>Comisión cuando vendes (%)<input id="cfFee" inputmode="decimal"></label>
@@ -632,7 +634,7 @@ $('bkIn').onclick=()=>{const t=$('bkTxt');if(t.hidden){t.hidden=false;t.focus();
 
 /* ---------- bienvenida (estilo Acorn) ---------- */
 const STEPS=[
-  {t:'Super Lolo Tasador',p:'Tu tasador de cartas Pokémon',ic:'',conf:1},
+  {t:'Bienvenido a TCG Value',p:'El tasador de cartas Pokémon de Super Lolo',ic:'',conf:1},
   {t:'Busca o escanea cualquier carta',p:'Escribe un nombre y te salen todas sus versiones con precio.',ic:'🔎'},
   {t:'Te decimos cuánto pagar y cuánto pedir',p:'Precio de compra, de venta, mínimos, máximos y porcentajes. Sin rodeos.',ic:'💶'},
   {q:'uso',t:'¿Para qué la vas a usar?',o:[['tienda','🏪 Tienda','Compro y vendo cartas'],['col','📚 Colección','Quiero saber cuánto valen las mías'],['ambas','✨ Las dos','Un poco de todo']]},
@@ -644,7 +646,7 @@ const STEPS=[
 function confetti(el){const cols=['#ffab3d','#f0612b','#4ade80','#6aa8ff','#d68cff','#ffd35a'];let h='';for(let i=0;i<60;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%6]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.4).toFixed(2)}s"></i>`;el.innerHTML=h}
 function onboarding(i){
   const s=STEPS[i];const ob=$('ob');
-  ob.innerHTML=`<div class="ob"><div class="conf" id="conf"></div><div class="brand"><span class="seed"></span>Super Lolo</div><div class="st">${s.ic?`<div class="bigic">${s.ic}</div>`:i===0?'<span class="seed" style="width:96px;height:96px"></span>':''}<h1>${esc(s.t)}</h1>${s.p?`<p>${esc(s.p)}</p>`:''}${s.o?`<div class="opts">${s.o.map(([v,l,d])=>`<button data-v="${esc(v)}" aria-pressed="${s.multi?(cfg[s.q]||[]).includes(v):String(cfg[s.q])===v}">${l.includes(' ')?'':''}<span>${esc(l)}${d?`<small>${esc(d)}</small>`:''}</span></button>`).join('')}</div>`:''}</div><div class="dots">${STEPS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><button class="cta" id="obNext" style="min-width:220px">${s.last?'Empezar a tasar':'Siguiente'}</button></div>`;
+  ob.innerHTML=`<div class="ob"><div class="conf" id="conf"></div><div class="brand"><img src="logo.png" alt="" class="logo sm">TCG Value</div><div class="st">${s.ic?`<div class="bigic">${s.ic}</div>`:i===0?'<img src="logo.png" alt="TCG Value" style="width:min(62vw,260px);border-radius:28px">':''}<h1>${esc(s.t)}</h1>${s.p?`<p>${esc(s.p)}</p>`:''}${s.o?`<div class="opts">${s.o.map(([v,l,d])=>`<button data-v="${esc(v)}" aria-pressed="${s.multi?(cfg[s.q]||[]).includes(v):String(cfg[s.q])===v}">${l.includes(' ')?'':''}<span>${esc(l)}${d?`<small>${esc(d)}</small>`:''}</span></button>`).join('')}</div>`:''}</div><div class="dots">${STEPS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><button class="cta" id="obNext" style="min-width:220px">${s.last?'Empezar a tasar':'Siguiente'}</button></div>`;
   if(s.conf)confetti($('conf'));
   ob.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(s.multi){const a=cfg[s.q]||[];cfg[s.q]=a.includes(v)?a.filter(x=>x!==v):[...a,v];b.setAttribute('aria-pressed',cfg[s.q].includes(v))}else{cfg[s.q]=v;ob.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
   if(s.multi)ob.querySelector('.opts').style.gridTemplateColumns='repeat(2,minmax(0,1fr))';

@@ -1,11 +1,11 @@
 {
- "name": "Super Lolo · Tasador de cartas",
- "short_name": "Super Lolo",
+ "name": "TCG Value · Tasador de cartas",
+ "short_name": "TCG Value",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#1c1714",
- "theme_color": "#1c1714",
+ "background_color": "#000000",
+ "theme_color": "#000000",
  "lang": "es",
  "icons": [
   {
