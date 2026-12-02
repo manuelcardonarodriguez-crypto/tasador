@@ -282,7 +282,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 
 <!-- INICIO -->
 <section id="vHome">
-  <div class="top"><div class="brand"><img src="logo.png" alt="TCG Value" class="logo sm">TCG Value</div><span class="k" id="homeDate"></span></div>
+  <div class="top"><div class="brand"><img src="logo.png" alt="TCG Value" class="logo sm">TCG Value</div><span style="display:flex;gap:8px;align-items:center"><span id="homeCloud"></span><span class="k" id="homeDate"></span></span></div>
   <div id="homeBody"></div>
 </section>
 
@@ -365,6 +365,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <!-- AJUSTES -->
 <section id="vSet" hidden>
   <div class="top"><div class="brand"><button class="ico" data-go="mas" aria-label="Volver">‹</button>Ajustes</div></div>
+  <div class="box" style="margin-bottom:12px"><div class="k" style="margin-bottom:8px">☁️ Cuenta y nube</div><div id="cloudBox"></div></div>
   <div class="box" style="display:grid;gap:14px">
     <div><div class="k">🔵 Cuando compro una carta, pago el…</div><div class="bigpct" id="cfBuyV"></div><input type="range" id="cfBuy" min="50" max="95" step="5"></div>
     <div><div class="k">🔄 En un cambio, su carta la valoro al…</div><div class="bigpct" id="cfTradeV"></div><input type="range" id="cfTrade" min="50" max="100" step="5"></div>
@@ -517,7 +518,7 @@ function art(c,o={}){
 /* ================= vistas ================= */
 const V={home:'vHome',neg:'vNeg',inv:'vInv',cli:'vCli',mas:'vMas',res:'vRes',scan:'vScan',col:'vCol',set:'vSet'};let view='home';
 const DOCK={home:'nHome',inv:'nInv',neg:'nNeg',cli:'nCli',mas:'nMas',res:'nMas',scan:'nMas',col:'nMas',set:'nMas'};
-function show(v){if(!V[v])v='home';view=v;Object.entries(V).forEach(([k,id])=>$(id).hidden=k!==v);['nHome','nInv','nNeg','nCli','nMas'].forEach(b=>$(b).setAttribute('aria-current',DOCK[v]===b));if(v==='home')renderHome();if(v==='neg'&&!neg)renderNegHome();if(v==='inv')renderInv();if(v==='cli')renderCli();if(v==='res')renderRes();if(v==='scan')startCam();else stopCam();if(v==='col')renderCol();if(v==='set')fillCfg();ls('tv-view',v);window.scrollTo({top:0})}
+function show(v){if(!V[v])v='home';view=v;Object.entries(V).forEach(([k,id])=>$(id).hidden=k!==v);['nHome','nInv','nNeg','nCli','nMas'].forEach(b=>$(b).setAttribute('aria-current',DOCK[v]===b));if(v==='home')renderHome();if(v==='neg'&&!neg)renderNegHome();if(v==='inv')renderInv();if(v==='cli')renderCli();if(v==='res')renderRes();if(v==='scan')startCam();else stopCam();if(v==='col')renderCol();if(v==='set'){fillCfg();cloudUI()}ls('tv-view',v);window.scrollTo({top:0})}
 $('nHome').onclick=()=>show('home');$('nInv').onclick=()=>show('inv');$('nNeg').onclick=()=>{if(neg&&(view==='neg'||neg.estado!=='abierta')){saveNegs();closeNegView()}show('neg')};$('nCli').onclick=()=>show('cli');$('nMas').onclick=()=>show('mas');
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(g.dataset.go==='scan')scanTarget=null;show(g.dataset.go)});
 
@@ -632,7 +633,7 @@ function openSearch(target){
 /* ================= negociación (dos columnas) ================= */
 let negs=(ls('tv-negs')||[]).map(n=>{if(n.buy||n.sell){n.tin=[...(n.buy||[]),...(n.tin||[])];n.tout=[...(n.sell||[]),...(n.tout||[])];delete n.buy;delete n.sell}n.tin=n.tin||[];n.tout=n.tout||[];n.pBuy=n.pBuy||cfg.buy;n.pTrade=n.pTrade||cfg.trade;if(!n.estado)n.estado=n.open?'abierta':'cerrada';if(n.estado!=='abierta'&&!n.closedAt){n.closedAt=n.upd||n.fecha;n.legacy=true}return n});let neg=null;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function saveNegs(){if(neg){neg.upd=Date.now();const i=negs.findIndex(n=>n.id===neg.id);if(i<0)negs.unshift(neg);else negs[i]=neg}ls('tv-negs',negs);ls('tv-cur',neg?neg.id:null)}
+function saveNegs(){if(neg){neg.upd=Date.now();const i=negs.findIndex(n=>n.id===neg.id);if(i<0)negs.unshift(neg);else negs[i]=neg}ls('tv-negs',negs);ls('tv-cur',neg?neg.id:null);try{scheduleSync()}catch(e){}}
 const blank=(name,cli)=>({id:uid(),name:name||'Mostrador '+(negs.length+1),cli:cli||null,fecha:Date.now(),open:true,estado:'abierta',pBuy:cfg.buy,pTrade:cfg.trade,tin:[],tout:[]});
 function newNeg(then){const nm=$('newName').value.trim();const c=nm?cliByName(nm,true):null;neg=blank(nm,c&&c.id);$('newName').value='';saveNegs();show('neg');openNeg(neg.id);if(then)setTimeout(()=>openSearch(then),60)}
 function openNeg(id){neg=negs.find(n=>n.id===id)||null;if(!neg)return;ls('tv-cur',neg.id);$('negHome').hidden=true;$('negMat').hidden=false;$('matName').value=neg.name;renderMat();window.scrollTo({top:0})}
@@ -672,7 +673,7 @@ function renderMat(partial){
   const bc=$('bClose');if(bc)bc.onclick=()=>closeDialog(neg);
   const bv=$('bVoid');if(bv)bv.onclick=e=>{const x=e.currentTarget;if(x.dataset.s!=='1'){x.dataset.s='1';x.textContent='¿Anular? Se deshacen stock y crédito. Pulsa otra vez';setTimeout(()=>{x.dataset.s='';x.textContent='↩︎ Anular operación'},4000);return}const r=voidOp(neg);if(r!==true){toast(r);return}toast('Operación anulada');renderMat()};
   $('matCopy').onclick=()=>copy(negText(neg));
-  const bd=$('bDel');if(bd)bd.onclick=e=>{const x=e.currentTarget;if(x.dataset.s!=='1'){x.dataset.s='1';x.textContent='¿Seguro?';setTimeout(()=>{x.dataset.s='';x.textContent='🗑 Borrar'},3000);return}negs=negs.filter(m=>m.id!==neg.id);neg=null;ls('tv-negs',negs);closeNegView();toast('Borrada')};
+  const bd=$('bDel');if(bd)bd.onclick=e=>{const x=e.currentTarget;if(x.dataset.s!=='1'){x.dataset.s='1';x.textContent='¿Seguro?';setTimeout(()=>{x.dataset.s='';x.textContent='🗑 Borrar'},3000);return}negs=negs.filter(m=>m.id!==neg.id);neg=null;ls('tv-negs',negs);try{scheduleSync()}catch(e){}closeNegView();toast('Borrada')};
 }
 $('deal').addEventListener('input',e=>{const r=e.target.closest('[data-pk]');if(!r)return;neg[r.dataset.pk]=+r.value;r.previousElementSibling.querySelector('b').textContent=r.value+'%';clearTimeout(renderMat.t);renderMat.t=setTimeout(()=>{saveNegs();renderMat()},150)});
 $('deal').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){openSearch(a.dataset.add);return}const s=e.target.closest('[data-it]');if(s)editItem(s.dataset.z,s.dataset.it)});
@@ -886,7 +887,7 @@ function renderSel(){const sv=sel;$('colBody').innerHTML=`<div class="box"><div 
 /* ================= ajustes ================= */
 const pctTxt=k=>k==='buy'?`${cfg.buy}% · ganas un ${100-cfg.buy}%`:`${cfg.trade}% · ganas un ${100-cfg.trade}%`;
 function fillCfg(){[['cfBuy','buy'],['cfTrade','trade']].forEach(([id,k])=>{$(id).value=cfg[k];$(id+'V').textContent=pctTxt(k)});$('cfFee').value=cfg.fee;$('cfEnv').value=cfg.env;$('cfGc').value=cfg.gEnv??'25';$('cfFx').value=cfg.fx;
-  $('cfTiers').checked=!!cfg.tiersOn;$('cfTierBox').hidden=!cfg.tiersOn;$('cfT1m').value=cfg.t1m;$('cfT1p').value=cfg.t1p;$('cfT2m').value=cfg.t2m;$('cfT2p').value=cfg.t2p;$('cfOld').value=cfg.old;
+  $('cfTiers').checked=!!cfg.tiersOn;$('cfTierBox').style.display=cfg.tiersOn?'grid':'none';$('cfT1m').value=cfg.t1m;$('cfT1p').value=cfg.t1p;$('cfT2m').value=cfg.t2m;$('cfT2p').value=cfg.t2p;$('cfOld').value=cfg.old;
   $('cfLangs').innerHTML=Object.keys(LANG).slice(0,5).map(l=>`<button class="chip" data-o="${l}" aria-pressed="${cfg.langs.includes(l)}">${FL[l]} ${LANG[l]}</button>`).join('');
   $('cfDonde').innerHTML=DONDE.map(d=>`<button class="chip" data-o="${esc(d)}" aria-pressed="${cfg.donde.includes(d)}">${esc(d)}</button>`).join('')}
 [['cfBuy','buy'],['cfTrade','trade']].forEach(([id,k])=>$(id).addEventListener('input',()=>{cfg[k]=+$(id).value;$(id+'V').textContent=pctTxt(k);saveCfg()}));
@@ -900,7 +901,7 @@ $('bkIn').onclick=()=>{const t=$('bkTxt');if(t.hidden){t.hidden=false;t.focus();
 
 /* ================= ERP: stock, clientes, operaciones ================= */
 let inv=ls('tv-inv')||[],movs=ls('tv-movs')||[],clis=ls('tv-cli')||[];
-function saveErp(){ls('tv-inv',inv);ls('tv-movs',movs);ls('tv-cli',clis)}
+function saveErp(){ls('tv-inv',inv);ls('tv-movs',movs);ls('tv-cli',clis);try{scheduleSync()}catch(e){}}
 const PAGO={efectivo:'Efectivo',tarjeta:'Tarjeta',bizum:'Bizum',credito:'Crédito en tienda',ninguno:'Sin pago'};
 const DAY=864e5;
 const daysIn=l=>Math.floor((Date.now()-l.at)/DAY);
@@ -1098,7 +1099,7 @@ function kpis(from,to=Infinity){const ops=negs.filter(n=>n.estado==='cerrada'&&n
   return k}
 
 /* ================= inicio ================= */
-function renderHome(){
+function renderHome(){try{cloudUI()}catch(e){}
   $('homeDate').textContent=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
   const k=kpis(periodFrom('hoy')),m=kpis(periodFrom('mes')),s=invStats(),A=invAlerts(),open=negs.filter(n=>n.estado==='abierta'&&(n.tin.length+n.tout.length));
   const al=[['old','⏳',`${A.old.length} carta${A.old.length===1?' lleva':'s llevan'} más de ${+cfg.old||60} días en stock`,A.old.reduce((a,l)=>a+l.cost*l.qty,0),'inmovilizado'],
@@ -1126,7 +1127,7 @@ $('homeBody').onclick=e=>{const bp=e.target.closest('[data-bp]');if(bp){const l=
 /* ================= gastos y estadísticas ================= */
 let gastos=ls('tv-gastos')||[];
 const GCAT=['Alquiler','Personal','Envíos','Comisiones','Suministros','Material','Publicidad','Eventos','Otros'];
-function saveGastos(){ls('tv-gastos',gastos)}
+function saveGastos(){ls('tv-gastos',gastos);try{scheduleSync()}catch(e){}}
 let resPer='30';
 function gastosIn(from,to=Infinity){return gastos.filter(g=>g.fecha>=from&&g.fecha<to).reduce((a,g)=>a+g.importe,0)}
 function series(from){ // por día (≤62 días) o por mes
@@ -1188,6 +1189,74 @@ function lotAdvice(l){
   return A}
 function advBox(a){return a?`<div class="verdict ${a.cls}" style="margin-top:12px"><div class="k" style="margin-bottom:2px">🧑‍💼 Tu jefe de tienda</div><h3>${esc(a.t)}</h3><p>${esc(a.p)}</p></div>`:''}
 function bossActions(){const R=[];inv.forEach(l=>{if(l.qty<=0)return;lotAdvice(l).forEach(a=>{if(a.price!=null||a.k==='loss'||a.k==='old')R.push({l,a,w:l.cost*l.qty*(a.k==='old'?1.2:a.k==='loss'?1.1:1)})})});return R.sort((x,y)=>y.w-x.w)}
+
+/* ================= nube (Supabase): cuenta, tienda y sincronización ================= */
+// Rellena estos dos valores con los de tu proyecto (Supabase > Project Settings > API). La clave "anon" es pública.
+const SUPA=window.__SUPA||{url:'',key:''};
+let sb=null,cloud=ls('tv-cloud')||{},H=ls('tv-sync-h')||{},syncing=false,syncAgain=false,syncTmr=null,sbUser=null,cloudErr='';
+const TABLAS=[['operaciones','tv-negs',()=>negs,v=>{negs=v}],['lotes','tv-inv',()=>inv,v=>{inv=v}],['movimientos','tv-movs',()=>movs,v=>{movs=v}],['clientes','tv-cli',()=>clis,v=>{clis=v}],['gastos','tv-gastos',()=>gastos,v=>{gastos=v}]];
+const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)+s.length.toString(36)};
+const saveCloud=()=>{ls('tv-cloud',cloud);ls('tv-sync-h',H)};
+async function sbLoad(){
+  if(sb)return sb;if(!SUPA.url||!SUPA.key)return null;
+  if(!window.supabase)await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>ko(new Error('no se pudo cargar Supabase'));document.head.appendChild(s)});
+  sb=window.supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  sb.auth.onAuthStateChange((ev,ses)=>{sbUser=ses&&ses.user||null;if(sbUser)afterLogin();cloudUI()});
+  const {data}=await sb.auth.getSession();sbUser=data&&data.session&&data.session.user||null;return sb}
+async function afterLogin(){
+  if(cloud.uid&&cloud.uid!==sbUser.id){cloud={};H={};saveCloud()} // otra persona en este dispositivo: se vuelve a subir todo a su tienda
+  cloud.uid=sbUser.id;cloud.email=sbUser.email;
+  if(!cloud.tienda){const {data,error}=await sb.from('tiendas').select('id,nombre').order('creada');if(!error&&data&&data.length===1){cloud.tienda=data[0].id;cloud.nombre=data[0].nombre}cloud.tiendas=data||[]}
+  saveCloud();cloudUI();if(cloud.tienda)sync()}
+function scheduleSync(){if(!cloud.tienda||!SUPA.url)return;clearTimeout(syncTmr);syncTmr=setTimeout(sync,2500)}
+async function sync(){
+  if(!cloud.tienda)return;if(syncing){syncAgain=true;return}syncing=true;cloudErr='';cloudUI();
+  try{
+    const c=await sbLoad();if(!c||!sbUser)throw new Error('Inicia sesión en Ajustes');
+    const T=cloud.tienda;cloud.pull=cloud.pull||{};let changed=false;
+    for(const [t,key,get,set] of TABLAS){
+      // 1) subir lo que ha cambiado aquí
+      const arr=get(),seen=new Set(),rows=[],pend={};
+      arr.forEach(r=>{if(!r||!r.id)return;const k=t+':'+r.id,j=JSON.stringify(r),h=hsh(j);seen.add(k);if(H[k]!==h){rows.push({tienda_id:T,id:String(r.id),data:r,deleted:false});pend[k]=h}});
+      if(t!=='movimientos')Object.keys(H).forEach(k=>{if(k.startsWith(t+':')&&!seen.has(k)){rows.push({tienda_id:T,id:k.slice(t.length+1),data:{},deleted:true});pend[k]=null}});
+      for(let i=0;i<rows.length;i+=400){const ch=rows.slice(i,i+400);const {error}=await c.from(t).upsert(ch,{onConflict:'tienda_id,id'});if(error)throw error;
+        ch.forEach(r=>{const k=t+':'+r.id;if(pend[k]===null)delete H[k];else H[k]=pend[k]})}
+      // 2) bajar lo que han cambiado otros dispositivos (con 2 min de margen; aplicarlo dos veces no pasa nada)
+      let since=cloud.pull[t]?new Date(new Date(cloud.pull[t]).getTime()-120000).toISOString():'1970-01-01T00:00:00Z',max=cloud.pull[t]||null,page=0;const byId=new Map(arr.map((r,i)=>[String(r.id),i]));let out=arr.slice();
+      while(true){const {data,error}=await c.from(t).select('id,data,deleted,updated_at').eq('tienda_id',T).gte('updated_at',since).order('updated_at').range(page*1000,page*1000+999);if(error)throw error;
+        for(const r of data){const k=t+':'+r.id,i=byId.get(r.id),loc=i!=null?out[i]:null,locChanged=loc&&H[k]!==hsh(JSON.stringify(loc));
+          if(!max||r.updated_at>max)max=r.updated_at;if(locChanged)continue;
+          if(r.deleted){if(loc){out[i]=null;changed=true}delete H[k]}
+          else{const j=JSON.stringify(r.data);if(!loc||JSON.stringify(loc)!==j){if(loc)out[i]=r.data;else{byId.set(r.id,out.length);out.push(r.data)}changed=true}H[k]=hsh(j)}}
+        if(data.length<1000)break;page++}
+      out=out.filter(Boolean);set(out);ls(key,out);if(max)cloud.pull[t]=max;
+    }
+    cloud.last=Date.now();saveCloud();
+    if(changed){if(neg)neg=negs.find(n=>n.id===neg.id)||null;refreshView()}
+  }catch(e){cloudErr=e.message||String(e)}
+  syncing=false;cloudUI();if(syncAgain){syncAgain=false;scheduleSync()}
+}
+function refreshView(){if(view==='home')renderHome();else if(view==='inv')renderInv();else if(view==='cli')renderCli();else if(view==='res')renderRes();else if(view==='neg'){if(neg&&!$('negMat').hidden)renderMat();else renderNegHome()}}
+function cloudChip(){if(!SUPA.url)return '';if(!cloud.tienda)return '<button class="ghost" data-go="set" style="min-height:34px;padding:4px 10px;font-size:12px">⚠️ Solo en este móvil</button>';
+  return `<button class="ghost" data-go="set" style="min-height:34px;padding:4px 10px;font-size:12px">${cloudErr?'⚠️ Sin sincronizar':syncing?'☁️ Guardando…':'☁️ Guardado'}</button>`}
+function cloudUI(){
+  const hd=$('homeCloud');if(hd)hd.innerHTML=cloudChip();
+  const el=$('cloudBox');if(!el)return;
+  if(!SUPA.url){el.innerHTML='<p class="mini" style="margin:0">La nube aún no está activada en esta versión. Mientras tanto, todo se guarda en este dispositivo: haz copias de seguridad.</p>';return}
+  if(!sbUser){el.innerHTML=`<p class="mini" style="margin:0 0 8px">Entra con tu email para guardar la tienda en la nube y usarla desde varios dispositivos. Te llegará un enlace (no hace falta contraseña).</p><label>Email<input id="clEmail" type="email" inputmode="email" autocomplete="email" value="${esc(cloud.email||'')}"></label><button class="cta" id="clLogin" style="width:100%;margin-top:10px">Enviarme el enlace</button>`;
+    $('clLogin').onclick=async()=>{const em=$('clEmail').value.trim();if(!/.+@.+\..+/.test(em)){toast('Pon un email válido');return}try{const c=await sbLoad();const {error}=await c.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;cloud.email=em;saveCloud();toast('Mira tu correo y abre el enlace');}catch(e){toast('No se pudo: '+(e.message||e))}};return}
+  if(!cloud.tienda){const ts=cloud.tiendas||[];el.innerHTML=`<p class="mini" style="margin:0 0 8px">Has entrado como <b>${esc(sbUser.email)}</b>.${ts.length?' Elige tu tienda o crea otra.':' Crea tu tienda: todo lo que tienes en este dispositivo se subirá a ella.'}</p>${ts.map(t=>`<button class="ghost" data-ti="${esc(t.id)}" style="width:100%;margin-bottom:6px">🏪 ${esc(t.nombre)}</button>`).join('')}<label>Nombre de la tienda<input id="clName" placeholder="Ej.: Super Lolo Cards"></label><button class="cta" id="clNew" style="width:100%;margin-top:10px">Crear tienda</button><button class="ghost" id="clOut" style="width:100%;margin-top:8px">Cerrar sesión</button>`;
+    el.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{const t=ts.find(x=>x.id===b.dataset.ti);cloud.tienda=t.id;cloud.nombre=t.nombre;H={};cloud.pull={};saveCloud();cloudUI();sync()});
+    $('clNew').onclick=async()=>{const nm=$('clName').value.trim();if(!nm){toast('Pon un nombre');return}const {data,error}=await sb.rpc('crear_tienda',{nombre:nm});if(error){toast('No se pudo crear: '+error.message);return}cloud.tienda=data;cloud.nombre=nm;H={};cloud.pull={};saveCloud();toast('Tienda creada ✔ Subiendo datos…');cloudUI();sync()};
+    $('clOut').onclick=logout;return}
+  el.innerHTML=`<div class="lines"><span>Tienda</span><span class="num" style="font-size:15px">${esc(cloud.nombre||'')}</span><span>Cuenta</span><span style="text-align:right;overflow:hidden;text-overflow:ellipsis">${esc(sbUser.email)}</span><span>Estado</span><span style="text-align:right">${syncing?'Sincronizando…':cloudErr?'<span class="dn">'+esc(cloudErr)+'</span>':cloud.last?'✔ '+esc(new Date(cloud.last).toLocaleString('es-ES')):'pendiente'}</span></div>
+  <div class="acts"><button class="ghost" id="clSync">↻ Sincronizar ahora</button><button class="ghost" id="clOut">Cerrar sesión</button></div>`;
+  $('clSync').onclick=()=>sync();$('clOut').onclick=logout}
+async function logout(){const b=$('clOut');if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='¿Seguro? Pulsa otra vez';return}
+  try{await sync()}catch(e){}try{await sb.auth.signOut()}catch(e){}cloud={email:cloud.email};H={};sbUser=null;saveCloud();toast('Sesión cerrada. Los datos siguen en este dispositivo');cloudUI()}
+if(SUPA.url&&(cloud.uid||/access_token|code=/.test(location.href)))sbLoad().then(()=>{if(sbUser)afterLogin();cloudUI()}).catch(e=>{cloudErr=e.message;cloudUI()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sync();else scheduleSync()});
+setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
 
 /* ================= bienvenida ================= */
 const STEPS=[
