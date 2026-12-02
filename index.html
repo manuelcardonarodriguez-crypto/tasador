@@ -295,7 +295,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
     <p class="mini" style="margin:0">🟢 Cuando vendes, la app usa el precio de mercado. Si quieres hacer un descuento, cambia el precio de esa carta en el trato.</p>
     <label>Comisión cuando vendes online (%)<input id="cfFee" inputmode="decimal"></label>
     <label>Envío habitual €<input id="cfEnv" inputmode="decimal"></label>
-    <label>Servicio de gradeo PSA + envíos €<input id="cfGc" inputmode="decimal"></label>
+    <label>Envíos y seguro al gradear con PSA € (el servicio se calcula solo según el valor)<input id="cfGc" inputmode="decimal"></label>
     <label>1 $ = € (para TCGplayer y eBay)<input id="cfFx" inputmode="decimal"></label>
     <div><div class="k">Idiomas en los que buscas cartas</div><div class="chips" id="cfLangs" style="flex-wrap:wrap"></div></div>
     <div><div class="k">Dónde sueles vender</div><div class="chips" id="cfDonde" style="flex-wrap:wrap"></div></div>
@@ -406,15 +406,25 @@ function value(c,cond='NM'){
   return {vmNM,vm:vmNM*(COND[cond]||1),parts,tr,p,cm,tc,eb,g9:p&&p.g9?p.g9*fx():null,g10:p&&p.g10?p.g10*fx():null};
 }
 function hist(c,v){if(!v)return;const k='tv-h:'+c.lang+':'+c.id,h=ls(k)||[],d=new Date().toISOString().slice(0,10);if(!h.length||h[h.length-1][0]!==d){h.push([d,+v.toFixed(2)]);ls(k,h.slice(-90))}}
+// Servicios de PSA (EE. UU., precio por carta en $ y valor máximo de la carta ya gradeada). Fuente: tablas publicadas de PSA, nov 2026.
+const PSA=[[500,39.99,'Value'],[1000,59.99,'Standard'],[1500,79.99,'Regular'],[2500,149,'Express'],[5000,349,'Super Express'],[10000,599,'Premier'],[25000,999,'Premium 1'],[50000,1999,'Premium 2'],[100000,2999,'Premium 3'],[250000,4999,'Premium 5'],[350000,9999,'Premium 10']];
+function psaFee(eurVal){const usd=eurVal/fx();let t=PSA.find(x=>usd<=x[0]);let fee;if(t)fee=t[1];else{t=[Infinity,0,'Premium 10'];fee=9999+399*Math.ceil((usd-350000)/10000)}return {eur:fee*fx()+(pn(cfg.gEnv)??25),usd:fee,name:t[2]}}
+function gradeInfo(v,cond){
+  if(!v)return null;const raw=v.vmNM;
+  const rows=[['PSA 8',v.g8||null],['PSA 9',v.g9],['PSA 10',v.g10]].map(([l,g])=>{if(!g)return {l,g:null};const f=psaFee(g);return {l,g,f,net:g-f.eur-raw}});
+  const likely=cond==='MT'?'PSA 10':cond==='NM'?'PSA 9':cond==='EX'?'PSA 8':null;
+  return {raw,rows,likely};
+}
 function gradeVerdict(c,v,cond){
-  const gc=pn(cfg.gc)||50,tl=' Guárdala bien en una funda y un top loader.';
+  const tl=' Guárdala bien en una funda y un top loader.';
   if(!v)return {cls:'na',t:'Sin precio',p:''};
-  const a=v.g10?v.g10-v.vmNM-gc:null,b=v.g9?v.g9-v.vmNM-gc:null;
-  if(!v.g9&&!v.g10)return {cls:'na',t:'Sin precios de PSA para esta carta',p:'Aún no tengo precios de gradeadas de este set.'};
-  if(!['MT','NM'].includes(cond))return {cls:'no',t:'❌ No la mandes a gradear',p:`Con estado ${cond} lo normal es un 7 o menos y no paga los ${eur(gc)} del servicio.`+tl};
-  if(b!=null&&b>0)return {cls:'ok',t:'✅ Vale la pena gradearla',p:`Lo más probable con NM es un PSA 9 (${eur(v.g9)}): ganas ${eur(b)} tras el servicio (${eur(gc)}).`+(a!=null?` Con PSA 10, ${eur(a)}.`:'')};
-  if(a!=null&&a>0)return {cls:'mid',t:'⚠️ Solo si está impecable',p:`En PSA 10 está a ${eur(v.g10)} y ganarías ${eur(a)}, pero con NM lo normal es PSA 9${v.g9?` (${eur(v.g9)})`:''}${b!=null?` y perderías ${eur(-b)}`:''}.`+tl};
-  return {cls:'no',t:'❌ No te vale la pena',p:`El servicio cuesta ${eur(gc)}; PSA 10 ${v.g10?eur(v.g10):'—'} y PSA 9 ${v.g9?eur(v.g9):'—'} no compensan frente a ${eur(v.vmNM)} sin gradear.`+tl};
+  const gi=gradeInfo(v,cond),has=gi.rows.some(r=>r.g);
+  if(!has)return {cls:'na',t:'Sin precios de gradeadas para esta carta',p:'Aún no tengo precios de PSA de este set.'};
+  if(!gi.likely)return {cls:'no',t:'❌ No la mandes a gradear',p:`Con estado ${cond} lo normal es un 7 o menos.`+tl};
+  const L=gi.rows.find(r=>r.l===gi.likely),T=gi.rows.find(r=>r.l==='PSA 10');
+  if(L&&L.g&&L.net>0)return {cls:'ok',t:'✅ Posiblemente rentable',p:`Con ${cond} lo normal es un ${gi.likely}: después de pagar a PSA (${L.f.name}) y los envíos, ganas unos ${e0(L.net)}.`};
+  if(T&&T.g&&T.net>0)return {cls:'mid',t:'⚠️ Solo si sale PSA 10',p:`Con un PSA 10 ganarías ${e0(T.net)}, pero con ${cond} lo normal es un ${gi.likely}${L&&L.g?` y perderías ${e0(-L.net)}`:''}.`+tl};
+  return {cls:'no',t:'❌ No te vale la pena',p:'Entre lo que cobra PSA y los envíos, no compensa frente a lo que vale sin gradear.'+tl};
 }
 
 /* ================= arte ================= */
@@ -442,7 +452,7 @@ async function openCard(lang,id,ctx={}){
   const draw=()=>{
     const v=value(c,cond);if(v)hist(c,v.vmNM);
     const tags=[`${FL[c.lang]||''} ${LANG[c.lang]||c.lang}`,c.set,'#'+c.num+(c.total?'/'+c.total:''),c.ilus?'🖌️ '+c.ilus:'',ctx.grade?'🏅 '+ctx.grade:''].filter(Boolean);
-    const gc=pn(cfg.gc)||50,q=encodeURIComponent(c.name+' '+c.num);
+    const q=encodeURIComponent(c.name+' '+c.num);
     const gv=gradeVerdict(c,v,cond);
     pane.innerHTML=`<div class="hd"><h2>${esc(c.name)}</h2><button class="ico" data-close>✕</button></div>
     <div class="fic"><div><div class="art" id="fArt">${art(c,{hi:1,photo:ctx.photo,grade:ctx.grade})}</div><div class="tags" style="justify-content:center">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>
@@ -452,8 +462,8 @@ async function openCard(lang,id,ctx={}){
       ${v?`<div class="duo" style="margin-top:12px"><div class="side b"><div class="k">Si la compras</div><span class="num">${esc(e0(v.vm*cfg.buy/100))}</span><div class="k">ganas ${esc(e0(v.vm*(100-cfg.buy)/100))}</div></div><div class="side s"><div class="k">Si la vendes</div><span class="num">${esc(e0(v.vm))}</span><div class="k">precio de mercado</div></div></div>`:''}
       ${ctx.add===false||!v?'':`<div class="acts"><button class="cta" data-add="in" style="font-size:15px">🔵 Me la da</button><button class="cta" data-add="out" style="font-size:15px">🟢 Se la doy</button></div>`}
       <div class="sec-t"><h2>🔍 ¿La mando a gradear?</h2></div>
-      <div class="box"><div class="bars">${[['Sin gradear',v&&v.vmNM,'#ab9c8d'],['PSA 9',v&&v.g9,'#c08bff'],['PSA 9,5',null,'#c08bff'],['PSA 10',v&&v.g10,'#ffd35a'],['Coste gradeo',gc,'#ff5b4f']].map(([l,x,col])=>{const mx=Math.max(gc,(v&&v.vmNM)||0,(v&&v.g9)||0,(v&&v.g10)||0);return `<span>${l}</span><span class="t">${x?`<span style="width:${Math.min(100,x/mx*100).toFixed(1)}%;background:${col}"></span>`:''}</span><span class="v">${x?esc(eur(x)):'—'}</span>`}).join('')}</div>
-      <div class="verdict ${gv.cls}" style="margin-top:12px"><h3>${esc(gv.t)}</h3><p>${esc(gv.p)}</p></div><p class="mini">PSA no da notas de 9,5 (eso es BGS o CGC).</p></div>
+      <div class="box">${(()=>{const gi=gradeInfo(v,cond);if(!gi)return '';return `<div class="bars" style="grid-template-columns:auto minmax(0,1fr) auto"><span>Sin gradear</span><span></span><span class="v">${esc(eur(gi.raw))}</span>${gi.rows.map(r=>`<span>${r.l}${r.l===gi.likely?' ⭐':''}</span><span class="k" style="text-align:right">${r.g?`PSA cobra ${esc(e0(r.f.eur))}`:''}</span><span class="v">${r.g?esc(eur(r.g)):'sin dato'}</span>`).join('')}</div>${gi.rows.some(r=>r.g)?`<div class="lines" style="margin-top:10px">${gi.rows.filter(r=>r.g).map(r=>`<span>Si sale ${r.l}</span><span class="num ${r.net>=0?'up':'dn'}">${r.net>=0?'ganas ':'pierdes '}${esc(e0(Math.abs(r.net)))}</span>`).join('')}</div>`:''}`})()}
+      <div class="verdict ${gv.cls}" style="margin-top:12px"><h3>${esc(gv.t)}</h3><p>${esc(gv.p)}</p></div><p class="mini">⭐ nota más probable con tu estado. PSA cobra según lo que vale la carta ya gradeada (de Value 39,99 $ a Premium 10 de 9.999 $ o más); si vale más de lo declarado, te sube de servicio. Incluye ${esc(eur(pn(cfg.gEnv)??25))} de envíos y seguro.</p></div>
       <div class="box" style="margin-top:12px"><div class="k" style="margin-bottom:6px">Estado</div><div class="conds" id="fCond">${Object.keys(COND).map(k=>`<button data-c="${k}" aria-pressed="${k===cond}">${k}</button>`).join('')}</div></div>
       <details class="box" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">De dónde sale el precio</summary><div class="bars" style="margin-top:10px">${v?[['Cardmarket 30 días',v.cm&&v.cm.avg30],['Cardmarket ayer',v.cm&&v.cm.avg1],['TCGplayer',v.tc],['eBay vendidas',v.eb]].map(([l,x])=>`<span>${l}</span><span></span><span class="v">${x?esc(eur(x)):'—'}</span>`).join(''):''}</div><div class="links" style="margin-top:12px">${[['Cardmarket','https://www.cardmarket.com/es/Pokemon/Products/Search?searchString='+q],['PriceCharting',v&&v.p?v.p.url:'https://www.pricecharting.com/search-products?type=prices&q='+q],['eBay','https://www.ebay.es/sch/i.html?_nkw='+q+'&LH_Sold=1&LH_Complete=1']].map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div></details>
       <div class="acts"><button class="ghost" id="fCol">➕ A mi colección</button><button class="ghost" id="fCopy">📋 Copiar</button></div>
@@ -785,12 +795,12 @@ $('resCopy').onclick=()=>copy(renderRes.txt||'');
 
 /* ================= ajustes ================= */
 const pctTxt=k=>k==='buy'?`${cfg.buy}% · ganas un ${100-cfg.buy}%`:`${cfg.trade}% · ganas un ${100-cfg.trade}%`;
-function fillCfg(){[['cfBuy','buy'],['cfTrade','trade']].forEach(([id,k])=>{$(id).value=cfg[k];$(id+'V').textContent=pctTxt(k)});$('cfFee').value=cfg.fee;$('cfEnv').value=cfg.env;$('cfGc').value=cfg.gc;$('cfFx').value=cfg.fx;
+function fillCfg(){[['cfBuy','buy'],['cfTrade','trade']].forEach(([id,k])=>{$(id).value=cfg[k];$(id+'V').textContent=pctTxt(k)});$('cfFee').value=cfg.fee;$('cfEnv').value=cfg.env;$('cfGc').value=cfg.gEnv??'25';$('cfFx').value=cfg.fx;
   $('cfLangs').innerHTML=Object.keys(LANG).slice(0,5).map(l=>`<button class="chip" data-o="${l}" aria-pressed="${cfg.langs.includes(l)}">${FL[l]} ${LANG[l]}</button>`).join('');
   $('cfDonde').innerHTML=DONDE.map(d=>`<button class="chip" data-o="${esc(d)}" aria-pressed="${cfg.donde.includes(d)}">${esc(d)}</button>`).join('')}
 [['cfBuy','buy'],['cfTrade','trade']].forEach(([id,k])=>$(id).addEventListener('input',()=>{cfg[k]=+$(id).value;$(id+'V').textContent=pctTxt(k);saveCfg()}));
 cfg.sell=100;
-[['cfFee','fee'],['cfEnv','env'],['cfGc','gc'],['cfFx','fx']].forEach(([id,k])=>$(id).addEventListener('change',()=>{cfg[k]=$(id).value;saveCfg();toast('Guardado ✔')}));
+[['cfFee','fee'],['cfEnv','env'],['cfGc','gEnv'],['cfFx','fx']].forEach(([id,k])=>$(id).addEventListener('change',()=>{cfg[k]=$(id).value;saveCfg();toast('Guardado ✔')}));
 [['cfLangs','langs'],['cfDonde','donde']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const v=b.dataset.o;cfg[k]=cfg[k].includes(v)?cfg[k].filter(x=>x!==v):[...cfg[k],v];if(k==='langs'&&!cfg.langs.length)cfg.langs=['en'];saveCfg();fillCfg()}));
 $('reOb').onclick=()=>onboarding(0);
 $('bkOut').onclick=()=>copy(JSON.stringify({v:3,cfg,negs,col,sel}));
