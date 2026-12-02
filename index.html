@@ -154,6 +154,27 @@ input[type=file]{display:none}
 .cam .st{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-weight:700;font-size:14px;text-align:center}
 .cam .off{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft)}
 .found{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}
+/* trato a dos columnas */
+.deal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dcol{border-radius:20px;padding:12px;border:1px solid;min-height:220px}
+.dcol.in{background:#18202c;border-color:#2c3e5c}.dcol.out{background:#172219;border-color:#2a4a33}
+.dcol h3{margin:0;font-size:18px}
+.dcol .sub{font-size:13px;color:var(--soft);margin:2px 0 8px}
+.dcol .tot{font:800 22px Poppins;margin-bottom:8px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}
+#bill .res{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 -10px 30px -10px #000;padding:12px}
+#bill .res .num{font-size:clamp(34px,9vw,52px)}
+.dcol{min-height:180px}
+.dslot{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.dslot .pr{font:800 14px Poppins;white-space:nowrap}
+.dslot .nm{font-size:11px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dadd{aspect-ratio:63/88;border-radius:9px;border:2px dashed var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;cursor:pointer;color:var(--soft)}
+.dadd span{display:block;font-size:28px;line-height:1;color:var(--ink)}
+.res{border-radius:22px;padding:18px;text-align:center;margin-top:12px}
+.res .num{font-size:clamp(44px,12vw,62px);line-height:1.05;display:block}
+.res .who{font:700 18px Poppins}
+.res .gain{margin-top:8px;font:800 18px Poppins}
+.bigpct{font:800 28px Poppins;text-align:center}
 /* colección por sets */
 .serie{background:var(--s1);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden}
 .serie>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 17px Poppins}
@@ -224,21 +245,19 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
     <div class="top"><div class="brand"><img src="logo.png" alt="TCG Value" class="logo"></div><span class="k" id="netInfo"></span></div>
     <div class="hero">
       <img src="logo.png" alt="" style="width:92px;border-radius:20px">
-      <h1>Nueva negociación</h1>
-      <p class="k" style="margin:0">Compra, vende y tradea con un cliente en un solo tapete.</p>
+      <h1>Nuevo trato</h1>
+      <p class="k" style="margin:0">Añade lo que te da y lo que le das. La app te dice quién paga.</p>
       <div style="max-width:420px;margin:14px auto 0;text-align:left"><label>Cliente (opcional)<input id="newName" placeholder="Ej.: chico de la mesa 12" autocomplete="off"></label></div>
-      <button class="cta" id="newNeg">➕ Empezar negociación</button>
+      <button class="cta" id="newNeg">➕ Empezar</button>
     </div>
-    <div class="sec-t"><h2>Negociaciones guardadas</h2><span class="k" id="negCount"></span></div>
+    <div class="sec-t"><h2>Tratos guardados</h2><span class="k" id="negCount"></span></div>
     <div id="negList"></div>
   </div>
 
   <div id="negMat" hidden>
     <div class="top"><button class="ico" id="matBack" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></button><input id="matName" aria-label="Nombre del cliente" style="flex:1;margin:0;font:700 17px Poppins;min-height:44px"><button class="ico" id="matCopy" aria-label="Copiar resumen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>
-    <div class="matwrap">
-      <div class="tapete" id="tapete"></div>
-      <div class="bill" id="bill"></div>
-    </div>
+    <div class="deal" id="deal"></div>
+    <div id="bill"></div>
   </div>
 </section>
 
@@ -271,9 +290,9 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <section id="vSet" hidden>
   <div class="top"><div class="brand"><img src="logo.png" alt="" class="logo sm">Ajustes</div></div>
   <div class="box" style="display:grid;gap:14px">
-    <div><div class="k">🔵 Al comprar ofrezco (% del valor)</div><div class="pctrow"><span>50%</span><input type="range" id="cfBuy" min="40" max="100" step="1"><b id="cfBuyV"></b></div></div>
-    <div><div class="k">🟢 Al vender pido (% del valor)</div><div class="pctrow"><span>80%</span><input type="range" id="cfSell" min="80" max="130" step="1"><b id="cfSellV"></b></div></div>
-    <div><div class="k">🔄 En tradeo valoro su carta al (% del valor)</div><div class="pctrow"><span>50%</span><input type="range" id="cfTrade" min="50" max="100" step="1"><b id="cfTradeV"></b></div></div>
+    <div><div class="k">🔵 Cuando compro una carta, pago el…</div><div class="bigpct" id="cfBuyV"></div><input type="range" id="cfBuy" min="50" max="95" step="5"></div>
+    <div><div class="k">🔄 En un cambio, su carta la valoro al…</div><div class="bigpct" id="cfTradeV"></div><input type="range" id="cfTrade" min="50" max="100" step="5"></div>
+    <p class="mini" style="margin:0">🟢 Cuando vendes, la app usa el precio de mercado. Si quieres hacer un descuento, cambia el precio de esa carta en el trato.</p>
     <label>Comisión cuando vendes online (%)<input id="cfFee" inputmode="decimal"></label>
     <label>Envío habitual €<input id="cfEnv" inputmode="decimal"></label>
     <label>Servicio de gradeo PSA + envíos €<input id="cfGc" inputmode="decimal"></label>
@@ -430,8 +449,8 @@ async function openCard(lang,id,ctx={}){
     <div>
       <div class="bigp" style="text-align:center"><span class="k">Vale hoy${cond!=='NM'?' ('+cond+')':''}</span><span class="num">${v?esc(eur(v.vm)):'Sin precio'}</span>${v&&v.tr!=null?`<span class="${v.tr>=0?'up':'dn'}" style="font-weight:800">${v.tr>=0?'▲':'▼'} ${Math.abs(Math.round(v.tr*100))}% este mes</span>`:''}</div>
       <div class="box" style="margin-top:12px;padding:10px 12px"><div class="chart" id="fChart"></div></div>
-      ${v?`<div class="duo" style="margin-top:12px"><div class="side s"><div class="k">¿La vendes?</div><span class="num">${esc(e0(v.vm*.95))} – ${esc(e0(v.vm*cfg.sell/100*1.05))}</span><div class="k">véndela entre estos precios</div></div><div class="side b"><div class="k">¿La compras?</div><span class="num">${esc(e0(v.vm*(cfg.buy-2)/100))} – ${esc(e0(v.vm*(cfg.buy+2)/100))}</span><div class="k">ofrece entre estos precios</div></div></div>`:''}
-      ${ctx.add===false||!v?'':`<div class="acts" style="grid-template-columns:repeat(3,1fr)"><button class="cta" data-add="buy" style="padding:10px;font-size:14px">Compro</button><button class="cta" data-add="sell" style="padding:10px;font-size:14px">Vendo</button><button class="cta" data-add="trade" style="padding:10px;font-size:14px">Tradeo</button></div>`}
+      ${v?`<div class="duo" style="margin-top:12px"><div class="side b"><div class="k">Si la compras</div><span class="num">${esc(e0(v.vm*cfg.buy/100))}</span><div class="k">ganas ${esc(e0(v.vm*(100-cfg.buy)/100))}</div></div><div class="side s"><div class="k">Si la vendes</div><span class="num">${esc(e0(v.vm))}</span><div class="k">precio de mercado</div></div></div>`:''}
+      ${ctx.add===false||!v?'':`<div class="acts"><button class="cta" data-add="in" style="font-size:15px">🔵 Me la da</button><button class="cta" data-add="out" style="font-size:15px">🟢 Se la doy</button></div>`}
       <div class="sec-t"><h2>🔍 ¿La mando a gradear?</h2></div>
       <div class="box"><div class="bars">${[['Sin gradear',v&&v.vmNM,'#ab9c8d'],['PSA 9',v&&v.g9,'#c08bff'],['PSA 9,5',null,'#c08bff'],['PSA 10',v&&v.g10,'#ffd35a'],['Coste gradeo',gc,'#ff5b4f']].map(([l,x,col])=>{const mx=Math.max(gc,(v&&v.vmNM)||0,(v&&v.g9)||0,(v&&v.g10)||0);return `<span>${l}</span><span class="t">${x?`<span style="width:${Math.min(100,x/mx*100).toFixed(1)}%;background:${col}"></span>`:''}</span><span class="v">${x?esc(eur(x)):'—'}</span>`}).join('')}</div>
       <div class="verdict ${gv.cls}" style="margin-top:12px"><h3>${esc(gv.t)}</h3><p>${esc(gv.p)}</p></div><p class="mini">PSA no da notas de 9,5 (eso es BGS o CGC).</p></div>
@@ -481,7 +500,7 @@ ${v&&v.cm?`• Cardmarket: desde ${eur(v.cm.low)} · tendencia ${eur(v.cm.trend)
 let searchLang=null;
 function openSearch(target){
   searchLang=searchLang||cfg.langs[0]||'en';
-  const tl={buy:'🔵 Añadir a Compro',sell:'🟢 Añadir a Vendo','trade-in':'🔄 Tradeo · él te da','trade-out':'🔄 Tradeo · tú le das',col:'➕ Añadir a la colección'}[target]||'🔎 Buscar carta';
+  const tl={in:'🔵 Su carta (te la da)',out:'🟢 Tu carta (se la das)',buy:'🔵 Su carta (te la da)',sell:'🟢 Tu carta (se la das)',col:'➕ Añadir a la colección'}[target]||'🔎 Buscar carta';
   const pane=openSheet(`<div class="hd"><h2>${tl}</h2><button class="ico" data-close>✕</button></div>
   <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" placeholder="Nombre y número: charizard 199" autocomplete="off" enterkeyhint="search"><button class="ico" id="sScan" aria-label="Escanear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   <div class="chips" id="sLang"></div><div id="sRes"><p class="mini">Escribe el nombre (y si quieres el número). Para japonés, coreano o chino escríbelo en inglés: lo busco por Pokémon.</p></div>`);
@@ -504,108 +523,73 @@ function openSearch(target){
   pane.querySelector('#sRes').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;if(target==='col'){card(searchLang,t.dataset.id).then(c=>{addCol(c,'NM');})}else openCard(searchLang,t.dataset.id,{add:true,target})};
 }
 
-/* ================= negociación ================= */
-let negs=ls('tv-negs')||[];let neg=null;
+/* ================= negociación (dos columnas) ================= */
+let negs=(ls('tv-negs')||[]).map(n=>{if(n.buy||n.sell){n.tin=[...(n.buy||[]),...(n.tin||[])];n.tout=[...(n.sell||[]),...(n.tout||[])];delete n.buy;delete n.sell}n.tin=n.tin||[];n.tout=n.tout||[];n.pBuy=n.pBuy||cfg.buy;n.pTrade=n.pTrade||cfg.trade;return n});let neg=null;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function saveNegs(){if(neg){neg.upd=Date.now();const i=negs.findIndex(n=>n.id===neg.id);if(i<0)negs.unshift(neg);else negs[i]=neg}ls('tv-negs',negs.slice(0,200));ls('tv-cur',neg?neg.id:null)}
-function newNeg(){neg={id:uid(),name:$('newName').value.trim()||'Cliente '+(negs.length+1),fecha:Date.now(),open:true,pBuy:cfg.buy,pSell:cfg.sell,pTrade:cfg.trade,buy:[],sell:[],tin:[],tout:[]};$('newName').value='';saveNegs();openNeg(neg.id)}
+function saveNegs(){if(neg){neg.upd=Date.now();const i=negs.findIndex(n=>n.id===neg.id);if(i<0)negs.unshift(neg);else negs[i]=neg}ls('tv-negs',negs.slice(0,300));ls('tv-cur',neg?neg.id:null)}
+const blank=name=>({id:uid(),name:name||'Cliente '+(negs.length+1),fecha:Date.now(),open:true,pBuy:cfg.buy,pTrade:cfg.trade,tin:[],tout:[]});
+function newNeg(){neg=blank($('newName').value.trim());$('newName').value='';saveNegs();openNeg(neg.id)}
 function openNeg(id){neg=negs.find(n=>n.id===id)||null;if(!neg)return;ls('tv-cur',neg.id);$('negHome').hidden=true;$('negMat').hidden=false;$('matName').value=neg.name;renderMat();window.scrollTo({top:0})}
 function closeNegView(){neg=null;ls('tv-cur',null);$('negMat').hidden=true;$('negHome').hidden=false;renderNegHome()}
 $('newNeg').onclick=newNeg;$('matBack').onclick=()=>{saveNegs();closeNegView()};
 $('matName').addEventListener('input',()=>{if(neg){neg.name=$('matName').value;saveNegs()}});
 function itemVal(it){return it.vmNM*(COND[it.cond]||1)}
-function itemPrice(it,zone,n=neg){if(it.manual!=null)return it.manual;const v=itemVal(it);return zone==='buy'?v*n.pBuy/100:zone==='sell'?v*n.pSell/100:zone==='tin'?v*n.pTrade/100:v}
-function totals(n){const t={};const s=(arr,z)=>arr.reduce((a,it)=>a+itemPrice(it,z,n),0);const sv=arr=>arr.reduce((a,it)=>a+itemVal(it),0);
-  t.buy=s(n.buy,'buy');t.sell=s(n.sell,'sell');t.tin=s(n.tin,'tin');t.tout=s(n.tout,'tout');
-  t.vBuy=sv(n.buy);t.vSell=sv(n.sell);t.vTin=sv(n.tin);t.vTout=sv(n.tout);
-  t.bal=t.sell+t.tout-t.buy-t.tin; // >0 el cliente te paga
-  t.gBuy=t.vBuy-t.buy;t.gSell=t.sell-t.vSell;t.gTrade=t.vTin-t.tin+(t.tout-t.vTout);t.g=t.gBuy+t.gSell+t.gTrade;return t}
+const isTrade=n=>n.tin.length>0&&n.tout.length>0;
+const pctIn=n=>isTrade(n)?n.pTrade:n.pBuy;
+function itemPrice(it,zone,n=neg){if(it.manual!=null)return it.manual;const v=itemVal(it);return zone==='tin'?v*pctIn(n)/100:v}
+function totals(n){const s=(arr,z)=>arr.reduce((a,it)=>a+itemPrice(it,z,n),0),sv=arr=>arr.reduce((a,it)=>a+itemVal(it),0);
+  const t={tin:s(n.tin,'tin'),tout:s(n.tout,'tout'),vTin:sv(n.tin),vTout:sv(n.tout)};t.bal=t.tout-t.tin;t.g=(t.vTin-t.tin)+(t.tout-t.vTout);return t}
+const ZMAP={buy:'tin','trade-in':'tin',in:'tin',trade:'tin',sell:'tout','trade-out':'tout',out:'tout'};
 function addToNeg(c,zone,cond,ctx={}){
-  if(!neg){const nn={id:uid(),name:'Cliente '+(negs.length+1),fecha:Date.now(),open:true,pBuy:cfg.buy,pSell:cfg.sell,pTrade:cfg.trade,buy:[],sell:[],tin:[],tout:[]};neg=nn;}
+  if(!neg)neg=blank();
   const v=value(c,'NM');if(!v){toast('Esta carta no tiene precio: no se puede añadir');return}
-  let z=zone;if(zone==='trade'){z=ctx.target==='trade-out'?'tout':'tin'}
-  if(zone==='trade-in')z='tin';if(zone==='trade-out')z='tout';
+  const z=ZMAP[zone]||ZMAP[ctx.target]||'tin';
   neg[z].push({k:uid(),id:c.id,lang:c.lang,name:c.name,set:c.set,num:c.num,img:c.img,vmNM:v.vmNM,cond:cond||'NM',grade:ctx.grade||'',photo:ctx.photo||''});
-  saveNegs();closeSheet('sheet');closeSheet('sheet2');show('neg');openNeg(neg.id);toast({buy:'Añadida a Compro',sell:'Añadida a Vendo',tin:'Tradeo: él te da',tout:'Tradeo: tú le das'}[z]+' ✔');
+  saveNegs();closeSheet('sheet');closeSheet('sheet2');show('neg');openNeg(neg.id);toast(z==='tin'?'Añadida: te la da ✔':'Añadida: se la das ✔');
 }
-function slotHtml(it,z){const p=itemPrice(it,z),v=itemVal(it);const mm=z==='buy'&&it.manual==null?`mín ${e0(v*(neg.pBuy-2)/100)} · máx ${e0(v*(neg.pBuy+2)/100)}`:`vale ${e0(v)}`;
-  return `<button class="slot" data-it="${esc(it.k)}" data-z="${z}">${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}<span class="pr">${esc(e0(p))}${it.manual!=null?' ✎':''}</span><span class="mm">${esc(it.cond)} · ${esc(mm)}</span><span class="nm">${esc(it.name)}</span></button>`}
-function zoneHtml(z,title,sub,pk,min,max,items,addLabel,tot){return `<div class="zone ${z==='buy'?'buy':z==='sell'?'sell':'trade'}"><div class="zh"><h3>${title}</h3><span class="tot">${esc(e0(tot))}</span></div><div class="k" style="color:rgba(255,255,255,.7)">${sub}</div>${pk?`<div class="pctrow"><span>${min}%</span><input type="range" min="${min}" max="${max}" step="1" value="${neg[pk]}" data-pk="${pk}" aria-label="Porcentaje"><b>${neg[pk]}%</b></div>`:''}<div class="slots">${items}${addLabel}</div></div>`}
 function renderMat(){
-  if(!neg)return;const t=totals(neg);
-  const add=(z,l)=>`<button class="addslot" data-add="${z}"><div><span>＋</span>${l}</div></button>`;
-  $('tapete').innerHTML=
-   zoneHtml('buy','🔵 Compro','El cliente te da sus cartas y tú le pagas','pBuy',50,100,neg.buy.map(it=>slotHtml(it,'buy')).join(''),add('buy','Añadir'),t.buy)+
-   zoneHtml('sell','🟢 Vendo','Tú le das tus cartas y él te paga','pSell',80,130,neg.sell.map(it=>slotHtml(it,'sell')).join(''),add('sell','Añadir'),t.sell)+
-   `<div class="zone trade"><div class="zh"><h3>🔄 Tradeo</h3><span class="tot">${t.tin||t.tout?esc((t.tout-t.tin>=0?'+':'')+e0(t.tout-t.tin)):'—'}</span></div><div class="k" style="color:rgba(255,255,255,.7)">Su carta vale para ti el ${neg.pTrade}% · la tuya al 100%</div><div class="pctrow"><span>50%</span><input type="range" min="50" max="100" step="1" value="${neg.pTrade}" data-pk="pTrade" aria-label="Porcentaje de tradeo"><b>${neg.pTrade}%</b></div>
-   <div class="tside">⬅️ Él te da · ${esc(e0(t.tin))} de crédito</div><div class="slots">${neg.tin.map(it=>slotHtml(it,'tin')).join('')}${add('trade-in','Su carta')}</div>
-   <div class="tside">➡️ Tú le das · ${esc(e0(t.tout))}</div><div class="slots">${neg.tout.map(it=>slotHtml(it,'tout')).join('')}${add('trade-out','Tu carta')}</div></div>`;
-  renderBill(t);
+  if(!neg)return;const t=totals(neg),tr=isTrade(neg),pk=tr?'pTrade':'pBuy';
+  const slot=(it,z)=>`<button class="dslot" data-it="${esc(it.k)}" data-z="${z}">${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}<span class="pr">${esc(e0(itemPrice(it,z)))}${it.manual!=null?' ✎':''}</span><span class="nm">${esc(it.name)}</span></button>`;
+  $('deal').innerHTML=`<div class="dcol in"><h3>🔵 Te da</h3><div class="sub">${tr?'Cambio':'Le compras'} sus cartas al <b style="color:var(--ink)">${neg[pk]}%</b></div><input type="range" min="50" max="100" step="5" value="${neg[pk]}" data-pk="${pk}" aria-label="Porcentaje"><div class="tot">${esc(e0(t.tin))}</div><div class="dgrid">${neg.tin.map(it=>slot(it,'tin')).join('')}<button class="dadd" data-add="in"><div><span>＋</span>Su carta</div></button></div></div>
+  <div class="dcol out"><h3>🟢 Le das</h3><div class="sub">Tus cartas a precio de mercado</div><div style="height:30px"></div><div class="tot">${esc(e0(t.tout))}</div><div class="dgrid">${neg.tout.map(it=>slot(it,'tout')).join('')}<button class="dadd" data-add="out"><div><span>＋</span>Tu carta</div></button></div></div>`;
+  const b=t.bal,cls=Math.abs(b)<.005?'zero':b>0?'get':'pay',n=neg.tin.length+neg.tout.length;
+  $('bill').innerHTML=`<div class="res bal ${cls}"><span class="who">${!n?'Añade cartas':cls==='zero'?'Nadie paga nada':cls==='get'?'💶 Te paga':'💸 Le pagas'}</span><span class="num">${esc(eur(Math.abs(b)))}</span>${n?`<div class="gain ${t.g>=0?'up':'dn'}">${t.g>=0?'Ganas':'Pierdes'} ${esc(eur(Math.abs(t.g)))}</div>`:''}${tr?`<div class="k" style="margin-top:4px">Cambio: sus cartas al ${neg.pTrade}%, las tuyas al 100%</div>`:''}</div>
+  <div class="acts"><button class="cta" id="bClose">${neg.open?'✅ Cerrar trato':'↺ Reabrir'}</button><button class="ghost" id="bDel">🗑 Borrar</button></div>`;
+  $('bClose').onclick=()=>{neg.open=!neg.open;saveNegs();if(!neg.open){toast('Trato cerrado y guardado ✔');closeNegView()}else renderMat()};
+  $('matCopy').onclick=()=>copy(negText(neg));
+  $('bDel').onclick=e=>{const x=e.currentTarget;if(x.dataset.s!=='1'){x.dataset.s='1';x.textContent='¿Seguro?';setTimeout(()=>{x.dataset.s='';x.textContent='🗑 Borrar'},3000);return}negs=negs.filter(m=>m.id!==neg.id);neg=null;ls('tv-negs',negs);closeNegView();toast('Borrada')};
 }
-function renderBill(t){
-  const b=t.bal,cls=Math.abs(b)<.005?'zero':b>0?'get':'pay';
-  const n=neg.buy.length+neg.sell.length+neg.tin.length+neg.tout.length;
-  $('bill').innerHTML=`<div class="bal ${cls}"><div class="k">${n?'Resultado de la negociación':'Añade cartas al tapete'}</div><span class="num">${esc(eur(Math.abs(b)))}</span><b style="font:700 17px Poppins">${cls==='zero'?'Nadie paga nada':cls==='get'?'💶 El cliente te paga':'💸 Tú le pagas al cliente'}</b></div>
-  <div class="box"><div class="lines">
-   <span>🔵 Le pagas por ${neg.buy.length} carta${neg.buy.length===1?'':'s'}</span><span class="num dn">−${esc(eur(t.buy))}</span>
-   <span>🟢 Te paga por ${neg.sell.length} carta${neg.sell.length===1?'':'s'}</span><span class="num up">+${esc(eur(t.sell))}</span>
-   <span>🔄 Tus cartas en el tradeo</span><span class="num up">+${esc(eur(t.tout))}</span>
-   <span>🔄 Crédito por las suyas (${neg.pTrade}%)</span><span class="num dn">−${esc(eur(t.tin))}</span>
-   <span class="sep"></span>
-   <span><b>${b>=0?'Te paga':'Le pagas'}</b></span><span class="num">${esc(eur(Math.abs(b)))}</span>
-  </div></div>
-  <div class="box" style="margin-top:12px"><div class="k">Tu beneficio estimado</div><div class="num ${t.g>=0?'up':'dn'}" style="font-size:30px">${t.g>=0?'+':''}${esc(eur(t.g))}</div><div class="lines" style="margin-top:6px">
-   <span>Compras (pagas ${neg.pBuy}% de ${esc(e0(t.vBuy))})</span><span class="num">${esc(e0(t.gBuy))}</span>
-   <span>Ventas (${neg.pSell}% del mercado)</span><span class="num">${esc(e0(t.gSell))}</span>
-   <span>Tradeo (te quedas su carta al ${neg.pTrade}%)</span><span class="num">${esc(e0(t.gTrade))}</span></div>
-   <p class="mini">Sobre el valor de mercado de hoy. ${t.vTin?`En el tradeo recibes cartas que valen ${esc(e0(t.vTin))} y das ${esc(e0(t.vTout))}.`:''}</p></div>
-  <div class="acts"><button class="cta" id="bSave">💾 Guardar</button><button class="ghost" id="bClose">${neg.open?'✅ Cerrar trato':'↺ Reabrir'}</button></div>
-  <div class="acts"><button class="ghost" id="bCopy">📋 Copiar resumen</button><button class="ghost" id="bDel">🗑 Borrar</button></div>`;
-  $('bSave').onclick=()=>{saveNegs();toast('Negociación guardada ✔')};
-  $('bClose').onclick=()=>{neg.open=!neg.open;saveNegs();renderMat();toast(neg.open?'Reabierta':'Trato cerrado ✔')};
-  $('bCopy').onclick=$('matCopy').onclick=()=>copy(negText(neg));
-  $('bDel').onclick=e=>{const b=e.currentTarget;if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='¿Seguro?';setTimeout(()=>{b.dataset.s='';b.textContent='🗑 Borrar'},3000);return}negs=negs.filter(n=>n.id!==neg.id);neg=null;ls('tv-negs',negs);closeNegView();toast('Borrada')};
-}
-$('tapete').addEventListener('input',e=>{const r=e.target.closest('[data-pk]');if(!r)return;neg[r.dataset.pk]=+r.value;r.nextElementSibling.textContent=r.value+'%';clearTimeout(renderMat.t);renderMat.t=setTimeout(()=>{saveNegs();renderMat()},120)});
-$('tapete').addEventListener('click',e=>{
-  const a=e.target.closest('[data-add]');if(a){openSearch(a.dataset.add);return}
-  const s=e.target.closest('[data-it]');if(s)editItem(s.dataset.z,s.dataset.it);
-});
+$('deal').addEventListener('input',e=>{const r=e.target.closest('[data-pk]');if(!r)return;neg[r.dataset.pk]=+r.value;r.previousElementSibling.querySelector('b').textContent=r.value+'%';clearTimeout(renderMat.t);renderMat.t=setTimeout(()=>{saveNegs();renderMat()},150)});
+$('deal').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){openSearch(a.dataset.add);return}const s=e.target.closest('[data-it]');if(s)editItem(s.dataset.z,s.dataset.it)});
 function editItem(z,k){
   const it=neg[z].find(x=>x.k===k);if(!it)return;
-  const zl={buy:'🔵 Compro',sell:'🟢 Vendo',tin:'🔄 Él te da',tout:'🔄 Tú le das'}[z];
+  const pane=openSheet('');
   const draw=()=>{const v=itemVal(it),p=itemPrice(it,z);
-    pane.innerHTML=`<div class="hd"><h2>${zl}</h2><button class="ico" data-close>✕</button></div>
-    <div class="found"><div>${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}</div><div><b style="font:700 18px Poppins">${esc(it.name)}</b><div class="k">${esc(it.set)} · #${esc(it.num)} · ${FL[it.lang]||''}</div><div class="k" style="margin-top:6px">Vale (${esc(it.cond)})</div><div class="num" style="font-size:30px">${esc(eur(v))}</div><div class="k">${z==='tout'?'Lo das al 100%':'Precio en esta negociación'}: <b style="color:var(--ink)">${esc(eur(p))}</b> (${pc(p,v)})</div></div></div>
-    <div class="box" style="margin-top:12px"><div class="k" style="margin-bottom:6px">Estado</div><div class="conds" id="eCond">${Object.keys(COND).map(c=>`<button data-c="${c}" aria-pressed="${c===it.cond}">${c}</button>`).join('')}</div></div>
-    <div class="box" style="margin-top:12px"><label>Precio a mano € (vacío = automático por %)<input id="eMan" inputmode="decimal" value="${it.manual!=null?String(it.manual).replace('.',','):''}" placeholder="${esc(e0(itemPrice({...it,manual:null},z)))}"></label>${z==='buy'?`<p class="mini">Con tu ${neg.pBuy}%: empieza en ${esc(eur(v*(neg.pBuy-2)/100))}, máximo ${esc(eur(v*(neg.pBuy+2)/100))}.</p>`:''}</div>
-    <div class="acts"><button class="ghost" id="eCard">🔎 Ver ficha</button><button class="ghost" id="eDel">🗑 Quitar</button></div><button class="cta" data-close style="width:100%;margin-top:10px">Listo</button>`;
+    pane.innerHTML=`<div class="hd"><h2>${z==='tin'?'🔵 Te da':'🟢 Le das'}</h2><button class="ico" data-close>✕</button></div>
+    <div class="found"><div>${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}</div><div><b style="font:700 18px Poppins">${esc(it.name)}</b><div class="k">${esc(it.set)} · #${esc(it.num)}</div><div class="k" style="margin-top:8px">${z==='tin'?'Le pagas':'Te paga'}</div><div class="num" style="font-size:32px">${esc(eur(p))}</div><div class="k">vale ${esc(eur(v))}</div></div></div>
+    <div class="k" style="margin-top:12px">Estado</div><div class="conds" id="eCond">${Object.keys(COND).map(c=>`<button data-c="${c}" aria-pressed="${c===it.cond}">${c}</button>`).join('')}</div>
+    <label style="margin-top:12px">Otro precio € (descuento o lo que acordéis)<input id="eMan" inputmode="decimal" value="${it.manual!=null?String(it.manual).replace('.',','):''}" placeholder="${esc(e0(itemPrice({...it,manual:null},z)))}"></label>
+    <div class="acts"><button class="ghost" id="eCard">🔎 Ver carta</button><button class="ghost" id="eDel">🗑 Quitar</button></div><button class="cta" data-close style="width:100%;margin-top:10px">Listo</button>`;
     pane.querySelector('#eCond').onclick=e=>{const b=e.target.closest('[data-c]');if(b){it.cond=b.dataset.c;saveNegs();renderMat();draw()}};
     pane.querySelector('#eMan').addEventListener('change',e=>{const x=pn(e.target.value);it.manual=x!=null&&x>=0?x:null;saveNegs();renderMat();draw()});
     pane.querySelector('#eDel').onclick=()=>{neg[z]=neg[z].filter(x=>x.k!==k);saveNegs();renderMat();closeSheet()};
     pane.querySelector('#eCard').onclick=()=>openCard(it.lang,it.id,{add:false,cond:it.cond,grade:it.grade,photo:it.photo});
-  };
-  const pane=openSheet('');draw();
+  };draw();
 }
-function negText(n){const t=totals(n);const L=(arr,z)=>arr.map(it=>`  • ${it.name} #${it.num} (${it.cond}) — ${eur(itemPrice(it,z,n))} [vale ${eur(itemVal(it))}]`).join('\n')||'  —';
-return `🤝 TCG VALUE · NEGOCIACIÓN
+function negText(n){const t=totals(n);const L=(arr,z)=>arr.map(it=>`  • ${it.name} #${it.num} (${it.cond}) — ${eur(itemPrice(it,z,n))}`).join('\n')||'  —';
+return `🤝 TCG VALUE · TRATO
 ${n.name} · ${new Date(n.fecha).toLocaleString('es-ES')}
 ━━━━━━━━━━━━━━━━━━━━━━
-🔵 COMPRO (${n.pBuy}%): ${eur(t.buy)}
-${L(n.buy,'buy')}
-🟢 VENDO (${n.pSell}%): ${eur(t.sell)}
-${L(n.sell,'sell')}
-🔄 TRADEO (${n.pTrade}%)
- Él me da: ${eur(t.tin)} de crédito
+🔵 TE DA (${pctIn(n)}%): ${eur(t.tin)}
 ${L(n.tin,'tin')}
- Yo le doy: ${eur(t.tout)}
+🟢 LE DAS: ${eur(t.tout)}
 ${L(n.tout,'tout')}
 ━━━━━━━━━━━━━━━━━━━━━━
-${t.bal>=0?'💶 EL CLIENTE ME PAGA':'💸 YO LE PAGO'}: ${eur(Math.abs(t.bal))}
-📈 Beneficio estimado: ${eur(t.g)}`}
+${t.bal>=0?'💶 TE PAGA':'💸 LE PAGAS'}: ${eur(Math.abs(t.bal))}
+📈 Ganas: ${eur(t.g)}`}
 function renderNegHome(){
   $('negCount').textContent=negs.length?negs.length+' en total':'';
-  $('negList').innerHTML=negs.length?negs.slice().sort((a,b)=>(b.upd||b.fecha)-(a.upd||a.fecha)).map(n=>{const t=totals(n),c=n.buy.length+n.sell.length+n.tin.length+n.tout.length;return `<button class="nrow" data-n="${esc(n.id)}"><span><b>${esc(n.name)}</b><br><span class="k">${new Date(n.fecha).toLocaleDateString('es-ES')} · ${c} carta${c===1?'':'s'} · <span class="pill ${n.open?'open':'done'}">${n.open?'abierta':'cerrada'}</span></span></span><span class="r"><span class="num" style="font-size:18px">${esc(eur(Math.abs(t.bal)))}</span><br><span class="k">${t.bal>=0?'te paga':'le pagas'}</span></span></button>`}).join(''):'<div class="empty"><b>Aún no hay negociaciones</b>Pulsa «Empezar negociación» cuando llegue un cliente.</div>';
+  $('negList').innerHTML=negs.length?negs.slice().sort((a,b)=>(b.upd||b.fecha)-(a.upd||a.fecha)).map(n=>{const t=totals(n),c=n.tin.length+n.tout.length;return `<button class="nrow" data-n="${esc(n.id)}"><span><b>${esc(n.name)}</b><br><span class="k">${new Date(n.fecha).toLocaleDateString('es-ES')} · ${c} carta${c===1?'':'s'} · <span class="pill ${n.open?'open':'done'}">${n.open?'abierto':'cerrado'}</span></span></span><span class="r"><span class="num" style="font-size:18px">${esc(eur(Math.abs(t.bal)))}</span><br><span class="k">${t.bal>=0?'te paga':'le pagas'}</span></span></button>`}).join(''):'<div class="empty"><b>Aún no hay tratos</b>Pulsa «Empezar» cuando llegue un cliente.</div>';
 }
 $('negList').onclick=e=>{const r=e.target.closest('[data-n]');if(r)openNeg(r.dataset.n)};
 
@@ -626,29 +610,46 @@ $('scanToggle').onclick=()=>{if(!stream){startCam();return}scanning=!scanning;$(
 $('scanSearch').onclick=()=>openSearch(scanTarget||'');
 function drawScanLang(){$('scanLang').innerHTML=[['auto','🔍 Auto'],...['en','ja','es','ko','zh-tw'].map(l=>[l,FL[l]+' '+LANG[l]])].map(([l,t])=>`<button class="chip" data-l="${l}" aria-pressed="${l===scanLangSel}">${t}</button>`).join('')}
 $('scanLang').onclick=e=>{const b=e.target.closest('[data-l]');if(b){scanLangSel=b.dataset.l;drawScanLang()}};
-async function getWorker(){if(worker)return worker;scanStatus('Preparando el lector (solo la primera vez)…');await new Promise((ok,ko)=>{if(window.Tesseract)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>ko(new Error('sin conexión'));document.head.appendChild(s)});worker=await Tesseract.createWorker('eng');return worker}
-function grab(src,crop){const c=document.createElement('canvas');const w=src.videoWidth||src.width,h=src.videoHeight||src.height;const [x,y,cw,ch]=crop||[0,0,w,h];const sc=Math.min(1,1400/Math.max(cw,ch));c.width=Math.round(cw*sc);c.height=Math.round(ch*sc);const g=c.getContext('2d');g.drawImage(src,x,y,cw,ch,0,0,c.width,c.height);return c}
+async function getWorker(){if(worker)return worker;scanStatus('Preparando el lector (solo la primera vez, unos segundos)…');await new Promise((ok,ko)=>{if(window.Tesseract)return ok();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=ok;sc.onerror=()=>ko(new Error('no se pudo descargar el lector'));document.head.appendChild(sc)});worker=await Tesseract.createWorker('eng');await worker.setParameters({tessedit_pageseg_mode:'6'});return worker}
+// recorta la zona del marco naranja tal como se ve en pantalla
+function frameCrop(v){const box=$('cam').getBoundingClientRect(),vw=v.videoWidth,vh=v.videoHeight,s=Math.max(box.width/vw,box.height/vh),ox=(vw*s-box.width)/2,oy=(vh*s-box.height)/2;
+  const fx=box.width*.14,fy=box.height*.08,fw=box.width*.72,fh=box.height*.84;return [(fx+ox)/s,(fy+oy)/s,fw/s,fh/s]}
+function strip(src,x,y,w,h,target=1600){const c=document.createElement('canvas');const sc=target/w;c.width=Math.round(w*sc);c.height=Math.round(h*sc);const g=c.getContext('2d');g.filter='grayscale(1) contrast(1.6) brightness(1.08)';g.drawImage(src,x,y,w,h,0,0,c.width,c.height);return c}
+function grab(src,crop){const w=src.videoWidth||src.width,h=src.videoHeight||src.height;const [x,y,cw,ch]=crop||[0,0,w,h];const c=document.createElement('canvas');const sc=Math.min(1,900/Math.max(cw,ch));c.width=Math.round(cw*sc);c.height=Math.round(ch*sc);c.getContext('2d').drawImage(src,x,y,cw,ch,0,0,c.width,c.height);return c}
+async function readCard(src,crop){
+  const w=await getWorker();const [x,y,cw,ch]=crop;
+  const top=await w.recognize(strip(src,x,y,cw,ch*.16));
+  const bot=await w.recognize(strip(src,x,y+ch*.84,cw,ch*.16));
+  let T=(top.data.text||'')+'\n'+(bot.data.text||'');
+  if(!/\d{1,3}\s*[\/|]\s*\d{2,3}/.test(fixNum(bot.data.text||''))){const full=await w.recognize(strip(src,x,y,cw,ch,1200));T+='\n'+(full.data.text||'')}
+  return T;
+}
+const fixNum=t=>t.replace(/[|\\]/g,'/').replace(/(\d)[oO]/g,'$10').replace(/\/[oO]/g,'/0').replace(/([\d\/])[lI](?=\d)/g,'$11').replace(/(\s)[lI](\d{1,2}\s*\/)/g,'$11$2').replace(/(\d)[sS](?=\d)/g,'$15');
 async function loop(){
   clearTimeout(scanTimer);if(!scanning||view!=='scan')return;
-  if(scanBusy){scanTimer=setTimeout(loop,400);return}
-  const v=$('video');if(!v.videoWidth){scanTimer=setTimeout(loop,500);return}
+  if(scanBusy){scanTimer=setTimeout(loop,300);return}
+  const v=$('video');if(!v.videoWidth){scanTimer=setTimeout(loop,400);return}
   scanBusy=true;
-  try{const w=await getWorker();scanStatus('Leyendo…');const W=v.videoWidth,H=v.videoHeight;const cv=grab(v,[W*.1,H*.05,W*.8,H*.9]);const r=await w.recognize(cv);const hit=await interpret(r.data.text||'',cv);if(hit){scanning=false;$('scanToggle').textContent='▶️ Escanear otra'}else scanStatus('Acerca la carta: que se lean el nombre y el número')}
+  try{const crop=frameCrop(v);scanStatus('Leyendo…');const T=await readCard(v,crop);const hit=await interpret(T,grab(v,crop));
+    if(hit){scanning=false;$('scanToggle').textContent='▶️ Escanear otra'}
+    else{const sn=fixNum(T).match(/\d{1,3}\s*\/\s*\d{2,3}/);scanStatus(sn?`Leo «${sn[0]}» pero no encuentro la carta. Prueba con el idioma correcto abajo.`:'Acerca la carta al marco hasta que se lea el número de abajo')}}
   catch(e){scanStatus('No puedo leer: '+(e.message||'error'))}
-  scanBusy=false;if(scanning)scanTimer=setTimeout(loop,700);
+  scanBusy=false;if(scanning)scanTimer=setTimeout(loop,500);
 }
-$('foto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;show('scan');scanning=false;stopCam();try{const bm=await createImageBitmap(f);const cv=grab(bm);const w=await getWorker();scanStatus('Leyendo la foto…');const r=await w.recognize(cv);const hit=await interpret(r.data.text||'',cv);if(!hit)scanStatus('No he podido leer nombre ni número. Prueba otra foto o búscala a mano.')}catch(err){scanStatus('No se pudo leer la foto')}};
+$('foto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;show('scan');scanning=false;stopCam();
+  try{const bm=await createImageBitmap(f);scanStatus('Leyendo la foto…');const T=await readCard(bm,[0,0,bm.width,bm.height]);const hit=await interpret(T,grab(bm));if(!hit)scanStatus('No he podido leer el número. Haz la foto de frente, que la carta ocupe toda la foto, o búscala a mano.')}catch(err){scanStatus('No se pudo leer la foto: '+(err.message||''))}};
 async function sets(lang){if(setsCache[lang])return setsCache[lang];const k='tv-sets:'+lang,c=ls(k);if(c&&Date.now()-c.t<24*36e5)return setsCache[lang]=c.s;const s=await api(lang+'/sets');ls(k,{t:Date.now(),s:s.map(x=>({id:x.id,name:x.name,n:x.cardCount&&x.cardCount.official}))});return setsCache[lang]=ls(k).s}
 function detectGrade(T){const u=T.toUpperCase();const comp=/\bPSA\b/.test(u)?'PSA':/\bBGS\b|BECKETT/.test(u)?'BGS':/\bCGC\b/.test(u)?'CGC':/\bTAG\b/.test(u)?'TAG':/\bACE\b/.test(u)?'ACE':'';if(!comp)return null;
   const m=u.match(/(GEM\s*MT|GEM\s*MINT|PRISTINE|MINT|NM-MT|NM|EX-MT|EX|VG-EX|GOOD|PERFECT)?\s*(10|9\.5|9|8\.5|8|7\.5|7|6\.5|6|5|4|3|2|1)\b(?!\s*\/)/);return comp+(m?' '+m[2]:'')}
 function detectLang(T){const l=T.toLowerCase();if(/debilidad|resistencia|retirada|ilus\.|ataque/.test(l))return 'es';if(/faiblesse|résistance|retraite/.test(l))return 'fr';if(/schwäche|resistenz|rückzug/.test(l))return 'de';if(/weakness|resistance|retreat|illus\./.test(l))return 'en';return null}
 async function interpret(T,cv){
-  const grade=detectGrade(T);const nm=T.replace(/[|]/g,'/').match(/\b0*(\d{1,3})\s*\/\s*0*(\d{2,3})\b/);
+  T=fixNum(T);const grade=detectGrade(T);const nm=T.match(/\b0*(\d{1,3})\s*\/\s*0*(\d{2,3})\b/);
   let lang=scanLangSel==='auto'?(detectLang(T)||'en'):scanLangSel;
   const pnum=!nm&&grade?(T.match(/#\s*0*(\d{1,3})\b/)||[])[1]:null;
-  const num=nm?nm[1]:pnum,total=nm?+nm[2]:null;if(!num)return false;
+  const num=nm?nm[1]:pnum,total=nm?+nm[2]:null;
   const words=T.replace(/[^A-Za-zÀ-ÿ'\- ]/g,' ').split(/\s+/).filter(w=>w.length>3).map(w=>w.toLowerCase());
   let cands=[];
+  if(!num){const STOP=/^(basic|stage|weakness|resistance|retreat|pokemon|pokémon|trainer|energy|illus|ability|attack|damage|your|this|that|with|from|card|each|turn|opponent)$/;const w0=words.filter(w=>!STOP.test(w)&&w.length>4);if(!w0.length)return false;const r=await searchCards(w0[0],'en').catch(()=>[]);if(!r.length)return false;const d=await pool(r.slice(0,8),8,x=>card('en',x.id));cands=d.filter(Boolean).sort((a,b)=>((b.cm&&b.cm.avg30)||0)-((a.cm&&a.cm.avg30)||0));if(!cands.length)return false;showFound(cands,grade,'','nombre «'+w0[0]+'»');return true}
   const tryLang=async L=>{const ss=await sets(L);let pool0=total?ss.filter(s=>s.n===total):[];if(!total&&grade){pool0=[]}
     const found=[];await pool(pool0.slice(0,12),6,async s=>{for(const id of [s.id+'-'+num,s.id+'-'+num.padStart(3,'0')]){try{const c=await card(L,id);found.push(c);return}catch(e){}}});
     if(!found.length&&grade){const nameGuess=words.find(w=>w.length>4);if(nameGuess){const r=await searchCards(nameGuess+' '+num,L);const d=await pool(r.slice(0,6),6,x=>card(L,x.id));found.push(...d.filter(Boolean))}}
@@ -663,8 +664,8 @@ async function interpret(T,cv){
 function showFound(cands,grade,photo,numTxt){
   const c=cands[0],v=value(c);if(v)hist(c,v.vmNM);
   scanStatus(`✔ Leído ${numTxt}${grade?' · '+grade:''}`);
-  $('scanRes').innerHTML=`<div class="box"><div class="found"><div>${art(c,{grade})}</div><div><b style="font:700 19px Poppins">${esc(c.name)}</b><div class="k">${FL[c.lang]||''} ${esc(LANG[c.lang]||c.lang)} · ${esc(c.set)} · #${esc(c.num)}${c.total?'/'+c.total:''}${c.ilus?' · 🖌️ '+esc(c.ilus):''}</div>${grade?`<div class="tag" style="display:inline-block;margin-top:6px;background:#4a1d1a">🏅 Gradeada: ${esc(grade)}</div>`:'<div class="k" style="margin-top:6px">Sin gradear (raw)</div>'}<div class="num" style="font-size:34px;margin-top:6px">${v?esc(eur(v.vm)):'Sin precio'}</div>${grade&&v?`<div class="k">Precio sin gradear. ${/10$/.test(grade)&&v.g10?'PSA 10: '+esc(eur(v.g10)):/ 9$/.test(grade)&&v.g9?'PSA 9: '+esc(eur(v.g9)):'Mira PSA en la ficha.'}</div>`:''}<div class="k">🔵 compra ${esc(e0(v&&v.vm*cfg.buy/100))} · 🟢 venta ${esc(e0(v&&v.vm*cfg.sell/100))}</div></div></div>
-  <div class="acts" style="grid-template-columns:repeat(${scanTarget?2:3},1fr)">${scanTarget?`<button class="cta" id="fAddT">Añadir aquí</button>`:`<button class="cta" data-z="buy" style="font-size:14px;padding:10px">🔵 Compro</button><button class="cta" data-z="sell" style="font-size:14px;padding:10px">🟢 Vendo</button><button class="cta" data-z="trade-in" style="font-size:14px;padding:10px">🔄 Tradeo</button>`}<button class="ghost" id="fOpen">🔎 Ver ficha</button></div>
+  $('scanRes').innerHTML=`<div class="box"><div class="found"><div>${art(c,{grade})}</div><div><b style="font:700 19px Poppins">${esc(c.name)}</b><div class="k">${FL[c.lang]||''} ${esc(LANG[c.lang]||c.lang)} · ${esc(c.set)} · #${esc(c.num)}${c.total?'/'+c.total:''}${c.ilus?' · 🖌️ '+esc(c.ilus):''}</div>${grade?`<div class="tag" style="display:inline-block;margin-top:6px;background:#4a1d1a">🏅 Gradeada: ${esc(grade)}</div>`:'<div class="k" style="margin-top:6px">Sin gradear (raw)</div>'}<div class="num" style="font-size:34px;margin-top:6px">${v?esc(eur(v.vm)):'Sin precio'}</div>${grade&&v?`<div class="k">Precio sin gradear. ${/10$/.test(grade)&&v.g10?'PSA 10: '+esc(eur(v.g10)):/ 9$/.test(grade)&&v.g9?'PSA 9: '+esc(eur(v.g9)):'Mira PSA en la ficha.'}</div>`:''}<div class="k">Si la compras: ${esc(e0(v&&v.vm*cfg.buy/100))}</div></div></div>
+  <div class="acts" style="grid-template-columns:repeat(${scanTarget?2:3},1fr)">${scanTarget?`<button class="cta" id="fAddT">Añadir aquí</button>`:`<button class="cta" data-z="in" style="font-size:14px;padding:10px">🔵 Me la da</button><button class="cta" data-z="out" style="font-size:14px;padding:10px">🟢 Se la doy</button>`}<button class="ghost" id="fOpen">🔎 Ver ficha</button></div>
   ${cands.length>1?`<p class="mini">¿No es esta? Otras con el mismo número:</p><div class="grid">${cands.slice(1,7).map(x=>`<button class="tile" data-alt="${esc(x.id)}" data-l="${esc(x.lang)}">${art(x)}<div class="n">${esc(x.name)}</div><div class="m">${esc(x.set)}</div></button>`).join('')}</div>`:''}</div>`;
   const ctx={grade,photo:''};
   $('scanRes').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>addToNeg(c,b.dataset.z,'NM',ctx));
@@ -763,13 +764,13 @@ function renderRes(){
   $('resPer').innerHTML=[['hoy','Hoy'],['7','7 días'],['30','30 días'],['todo','Todo']].map(([v,l])=>`<button class="chip" data-p="${v}" aria-pressed="${v===resPer}">${l}</button>`).join('');
   const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
   const from=resPer==='hoy'?d0:resPer==='todo'?0:d0-(+resPer-1)*864e5;
-  const ns=negs.filter(n=>(n.fecha||0)>=from&&(n.buy.length+n.sell.length+n.tin.length+n.tout.length));
+  const ns=negs.filter(n=>(n.fecha||0)>=from&&(n.tin.length+n.tout.length));
   if(!ns.length){$('resBody').innerHTML='<div class="empty"><b>Sin movimientos</b>Aquí verás lo que compras, vendes y tradeas cada día.</div>';return}
   const days={};ns.forEach(n=>{const k=new Date(n.fecha).toISOString().slice(0,10);(days[k]=days[k]||[]).push(n)});
   const G={cob:0,pag:0,g:0,inN:0,outN:0};
   const html=Object.keys(days).sort().reverse().map(k=>{const D={cob:0,pag:0,g:0,ins:[],outs:[]};days[k].forEach(n=>{const t=totals(n);if(t.bal>0)D.cob+=t.bal;else D.pag-=t.bal;D.g+=t.g;
-      n.buy.forEach(it=>D.ins.push([it,'Comprada',itemPrice(it,'buy',n)]));n.tin.forEach(it=>D.ins.push([it,'Tradeo (entra)',itemPrice(it,'tin',n)]));
-      n.sell.forEach(it=>D.outs.push([it,'Vendida',itemPrice(it,'sell',n)]));n.tout.forEach(it=>D.outs.push([it,'Tradeo (sale)',itemPrice(it,'tout',n)]))});
+      n.tin.forEach(it=>D.ins.push([it,isTrade(n)?'Cambio (entra)':'Comprada',itemPrice(it,'tin',n)]));
+      n.tout.forEach(it=>D.outs.push([it,isTrade(n)?'Cambio (sale)':'Vendida',itemPrice(it,'tout',n)]))});
     G.cob+=D.cob;G.pag+=D.pag;G.g+=D.g;G.inN+=D.ins.length;G.outN+=D.outs.length;
     const row=([it,l,p])=>`<div class="mv">${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang})}<span><b>${esc(it.name)}</b><span class="k" style="display:block">${l} · ${esc(it.set)} #${esc(it.num)} · ${esc(it.cond)}</span></span><span class="num">${esc(e0(p))}</span></div>`;
     return `<div class="day"><h3><span>${new Date(k+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</span><span class="${D.g>=0?'up':'dn'}">${D.g>=0?'+':''}${esc(e0(D.g))}</span></h3>
@@ -783,10 +784,12 @@ $('resPer').onclick=e=>{const b=e.target.closest('[data-p]');if(b){resPer=b.data
 $('resCopy').onclick=()=>copy(renderRes.txt||'');
 
 /* ================= ajustes ================= */
-function fillCfg(){[['cfBuy','buy'],['cfSell','sell'],['cfTrade','trade']].forEach(([id,k])=>{$(id).value=cfg[k];$(id+'V').textContent=cfg[k]+'%'});$('cfFee').value=cfg.fee;$('cfEnv').value=cfg.env;$('cfGc').value=cfg.gc;$('cfFx').value=cfg.fx;
+const pctTxt=k=>k==='buy'?`${cfg.buy}% · ganas un ${100-cfg.buy}%`:`${cfg.trade}% · ganas un ${100-cfg.trade}%`;
+function fillCfg(){[['cfBuy','buy'],['cfTrade','trade']].forEach(([id,k])=>{$(id).value=cfg[k];$(id+'V').textContent=pctTxt(k)});$('cfFee').value=cfg.fee;$('cfEnv').value=cfg.env;$('cfGc').value=cfg.gc;$('cfFx').value=cfg.fx;
   $('cfLangs').innerHTML=Object.keys(LANG).slice(0,5).map(l=>`<button class="chip" data-o="${l}" aria-pressed="${cfg.langs.includes(l)}">${FL[l]} ${LANG[l]}</button>`).join('');
   $('cfDonde').innerHTML=DONDE.map(d=>`<button class="chip" data-o="${esc(d)}" aria-pressed="${cfg.donde.includes(d)}">${esc(d)}</button>`).join('')}
-[['cfBuy','buy'],['cfSell','sell'],['cfTrade','trade']].forEach(([id,k])=>$(id).addEventListener('input',()=>{cfg[k]=+$(id).value;$(id+'V').textContent=cfg[k]+'%';saveCfg()}));
+[['cfBuy','buy'],['cfTrade','trade']].forEach(([id,k])=>$(id).addEventListener('input',()=>{cfg[k]=+$(id).value;$(id+'V').textContent=pctTxt(k);saveCfg()}));
+cfg.sell=100;
 [['cfFee','fee'],['cfEnv','env'],['cfGc','gc'],['cfFx','fx']].forEach(([id,k])=>$(id).addEventListener('change',()=>{cfg[k]=$(id).value;saveCfg();toast('Guardado ✔')}));
 [['cfLangs','langs'],['cfDonde','donde']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const v=b.dataset.o;cfg[k]=cfg[k].includes(v)?cfg[k].filter(x=>x!==v):[...cfg[k],v];if(k==='langs'&&!cfg.langs.length)cfg.langs=['en'];saveCfg();fillCfg()}));
 $('reOb').onclick=()=>onboarding(0);
@@ -796,12 +799,12 @@ $('bkIn').onclick=()=>{const t=$('bkTxt');if(t.hidden){t.hidden=false;t.focus();
 /* ================= bienvenida ================= */
 const STEPS=[
  {t:'Bienvenido a TCG Value',p:'El tasador de cartas Pokémon de Super Lolo',logo:1,conf:1},
- {t:'Negocia en un tapete',p:'Compra, vende y tradea con cada cliente. La app te dice quién paga a quién y cuánto ganas.',ic:'🤝'},
+ {t:'Haz tratos en segundos',p:'Añade lo que te da el cliente y lo que le das tú. La app te dice quién paga y cuánto ganas.',ic:'🤝'},
  {t:'Escanea con la cámara',p:'Apunta a la carta y te dice qué carta es, si está gradeada y cuánto vale.',ic:'📷'},
  {q:'uso',t:'¿Para qué la vas a usar?',o:[['tienda','🏪 Tienda o card shows','Compro y vendo'],['col','📚 Colección','Quiero saber cuánto valen las mías'],['ambas','✨ Las dos','']]},
  {q:'donde',multi:1,t:'¿Dónde sueles vender?',p:'Marca todos los que uses.',o:DONDE.map(d=>[d,d,''])},
- {q:'buy',t:'Al comprar, ¿cuánto ofreces?',p:'Lo podrás mover con una barra en cada negociación.',o:[['85','85%','ganas un 15%'],['80','80%','ganas un 20% (lo normal)'],['75','75%','ganas un 25%'],['70','70%','ganas un 30%']]},
- {q:'trade',t:'En un tradeo, ¿a cuánto valoras su carta?',o:[['90','90%',''],['85','85%','lo normal'],['80','80%',''],['75','75%','']]},
+ {q:'buy',t:'Cuando compras una carta, ¿qué % pagas?',p:'Si vale 100 € y pagas el 80%, ganas 20 €.',o:[['85','85%','ganas un 15%'],['80','80%','ganas un 20% (lo normal)'],['75','75%','ganas un 25%'],['70','70%','ganas un 30%']]},
+ {q:'trade',t:'En un cambio, ¿a cuánto valoras su carta?',o:[['90','90%',''],['85','85%','lo normal'],['80','80%',''],['75','75%','']]},
  {q:'langs',multi:1,t:'¿En qué idiomas mueves cartas?',p:'Marca uno, varios o todos.',o:['en','ja','es','ko','zh-tw'].map(l=>[l,FL[l]+' '+LANG[l],''])},
  {t:'¡Todo listo!',p:'Pulsa «Empezar negociación» cuando llegue un cliente, o el botón naranja para escanear.',ic:'🎉',conf:1,last:1}
 ];
