@@ -306,6 +306,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
     <button class="ghost" id="reOb">Ver la bienvenida otra vez</button>
     <div><div class="k">Copia de seguridad (todo se guarda en este dispositivo)</div><div class="acts" style="margin-top:6px"><button class="ghost" id="bkOut">📤 Copiar copia</button><button class="ghost" id="bkIn">📥 Pegar copia</button></div><textarea id="bkTxt" placeholder="Pega aquí una copia para recuperarla" hidden></textarea></div>
   </div>
+  <p class="mini" style="font-weight:800;color:var(--ink)">Versión 8</p>
   <p class="mini">Cartas, fotos y precios de Cardmarket y TCGplayer: TCGdex (se actualizan cada día). Ventas de eBay y precios PSA: PriceCharting. Pokémon y sus cartas son marcas de sus propietarios; esta app no está afiliada a ellos.</p>
 </section>
 </div>
@@ -835,7 +836,9 @@ function onboarding(i){const s=STEPS[i],ob=$('ob');const val=v=>s.q==='buy'||s.q
 }
 
 /* ================= arranque ================= */
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const VERSION=8;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+let reloaded=false;navigator.serviceWorker&&navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});
 renderNegHome();
 const curId=ls('tv-cur');if(curId&&negs.find(n=>n.id===curId))openNeg(curId);
 const lastView=ls('tv-view');if(lastView&&V[lastView]&&lastView!=='scan')show(lastView);
