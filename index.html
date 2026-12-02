@@ -157,7 +157,11 @@ input[type=file]{display:none}
 /* trato a dos columnas */
 .deal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .dcol{border-radius:20px;padding:12px;border:1px solid;min-height:220px}
-.dcol.in{background:#18202c;border-color:#2c3e5c}.dcol.out{background:#172219;border-color:#2a4a33}
+.dcol.in,.dcol.out{background:var(--s1);border-color:var(--line)}
+.dcol.in{border-top:4px solid var(--blu)}.dcol.out{border-top:4px solid var(--grn)}
+.dh{display:flex;align-items:center;gap:8px}.dh i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}.dh i svg{width:18px;height:18px}
+.dcol.in .dh i{background:rgba(106,168,255,.15);color:var(--blu)}.dcol.out .dh i{background:rgba(74,222,128,.15);color:var(--grn)}
+.dslot .vl{font-size:11px;color:var(--soft);white-space:nowrap}
 .dcol h3{margin:0;font-size:18px}
 .dcol .sub{font-size:13px;color:var(--soft);margin:2px 0 8px}
 .dcol .tot{font:800 22px Poppins;margin-bottom:8px}
@@ -246,7 +250,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
     <div class="hero">
       <img src="logo.png" alt="" style="width:92px;border-radius:20px">
       <h1>Nuevo trato</h1>
-      <p class="k" style="margin:0">Añade lo que te da y lo que le das. La app te dice quién paga.</p>
+      <p class="k" style="margin:0">Añade lo que compras y lo que vendes. La app te dice quién paga.</p>
       <div style="max-width:420px;margin:14px auto 0;text-align:left"><label>Cliente (opcional)<input id="newName" placeholder="Ej.: chico de la mesa 12" autocomplete="off"></label></div>
       <button class="cta" id="newNeg">➕ Empezar</button>
     </div>
@@ -460,7 +464,7 @@ async function openCard(lang,id,ctx={}){
       <div class="bigp" style="text-align:center"><span class="k">Vale hoy${cond!=='NM'?' ('+cond+')':''}</span><span class="num">${v?esc(eur(v.vm)):'Sin precio'}</span>${v&&v.tr!=null?`<span class="${v.tr>=0?'up':'dn'}" style="font-weight:800">${v.tr>=0?'▲':'▼'} ${Math.abs(Math.round(v.tr*100))}% este mes</span>`:''}</div>
       <div class="box" style="margin-top:12px;padding:10px 12px"><div class="chart" id="fChart"></div></div>
       ${v?`<div class="duo" style="margin-top:12px"><div class="side b"><div class="k">Si la compras</div><span class="num">${esc(e0(v.vm*cfg.buy/100))}</span><div class="k">ganas ${esc(e0(v.vm*(100-cfg.buy)/100))}</div></div><div class="side s"><div class="k">Si la vendes</div><span class="num">${esc(e0(v.vm))}</span><div class="k">precio de mercado</div></div></div>`:''}
-      ${ctx.add===false||!v?'':`<div class="acts"><button class="cta" data-add="in" style="font-size:15px">🔵 Me la da</button><button class="cta" data-add="out" style="font-size:15px">🟢 Se la doy</button></div>`}
+      ${ctx.add===false||!v?'':`<div class="acts"><button class="cta" data-add="in" style="font-size:15px">Compro</button><button class="cta" data-add="out" style="font-size:15px">Vendo</button></div>`}
       <div class="sec-t"><h2>🔍 ¿La mando a gradear?</h2></div>
       <div class="box">${(()=>{const gi=gradeInfo(v,cond);if(!gi)return '';return `<div class="bars" style="grid-template-columns:auto minmax(0,1fr) auto"><span>Sin gradear</span><span></span><span class="v">${esc(eur(gi.raw))}</span>${gi.rows.map(r=>`<span>${r.l}${r.l===gi.likely?' ⭐':''}</span><span class="k" style="text-align:right">${r.g?`PSA cobra ${esc(e0(r.f.eur))}`:''}</span><span class="v">${r.g?esc(eur(r.g)):'sin dato'}</span>`).join('')}</div>${gi.rows.some(r=>r.g)?`<div class="lines" style="margin-top:10px">${gi.rows.filter(r=>r.g).map(r=>`<span>Si sale ${r.l}</span><span class="num ${r.net>=0?'up':'dn'}">${r.net>=0?'ganas ':'pierdes '}${esc(e0(Math.abs(r.net)))}</span>`).join('')}</div>`:''}`})()}
       <div class="verdict ${gv.cls}" style="margin-top:12px"><h3>${esc(gv.t)}</h3><p>${esc(gv.p)}</p></div><p class="mini">⭐ nota más probable con tu estado. PSA cobra según lo que vale la carta ya gradeada (de Value 39,99 $ a Premium 10 de 9.999 $ o más); si vale más de lo declarado, te sube de servicio. Incluye ${esc(eur(pn(cfg.gEnv)??25))} de envíos y seguro.</p></div>
@@ -510,7 +514,7 @@ ${v&&v.cm?`• Cardmarket: desde ${eur(v.cm.low)} · tendencia ${eur(v.cm.trend)
 let searchLang=null;
 function openSearch(target){
   searchLang=searchLang||cfg.langs[0]||'en';
-  const tl={in:'🔵 Su carta (te la da)',out:'🟢 Tu carta (se la das)',buy:'🔵 Su carta (te la da)',sell:'🟢 Tu carta (se la das)',col:'➕ Añadir a la colección'}[target]||'🔎 Buscar carta';
+  const tl={in:'Compro: busca la carta',out:'Vendo: busca la carta',buy:'Compro: busca la carta',sell:'Vendo: busca la carta',col:'➕ Añadir a la colección'}[target]||'🔎 Buscar carta';
   const pane=openSheet(`<div class="hd"><h2>${tl}</h2><button class="ico" data-close>✕</button></div>
   <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" placeholder="Nombre y número: charizard 199" autocomplete="off" enterkeyhint="search"><button class="ico" id="sScan" aria-label="Escanear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   <div class="chips" id="sLang"></div><div id="sRes"><p class="mini">Escribe el nombre (y si quieres el número). Para japonés, coreano o chino escríbelo en inglés: lo busco por Pokémon.</p></div>`);
@@ -546,7 +550,8 @@ $('matName').addEventListener('input',()=>{if(neg){neg.name=$('matName').value;s
 function itemVal(it){return it.vmNM*(COND[it.cond]||1)}
 const isTrade=n=>n.tin.length>0&&n.tout.length>0;
 const pctIn=n=>isTrade(n)?n.pTrade:n.pBuy;
-function itemPrice(it,zone,n=neg){if(it.manual!=null)return it.manual;const v=itemVal(it);return zone==='tin'?v*pctIn(n)/100:v}
+const itemPct=(it,zone,n=neg)=>zone==='tin'?(it.pct??pctIn(n)):(it.pct??100);
+function itemPrice(it,zone,n=neg){if(it.manual!=null)return it.manual;return itemVal(it)*itemPct(it,zone,n)/100}
 function totals(n){const s=(arr,z)=>arr.reduce((a,it)=>a+itemPrice(it,z,n),0),sv=arr=>arr.reduce((a,it)=>a+itemVal(it),0);
   const t={tin:s(n.tin,'tin'),tout:s(n.tout,'tout'),vTin:sv(n.tin),vTout:sv(n.tout)};t.bal=t.tout-t.tin;t.g=(t.vTin-t.tin)+(t.tout-t.vTout);return t}
 const ZMAP={buy:'tin','trade-in':'tin',in:'tin',trade:'tin',sell:'tout','trade-out':'tout',out:'tout'};
@@ -555,15 +560,16 @@ function addToNeg(c,zone,cond,ctx={}){
   const v=value(c,'NM');if(!v){toast('Esta carta no tiene precio: no se puede añadir');return}
   const z=ZMAP[zone]||ZMAP[ctx.target]||'tin';
   neg[z].push({k:uid(),id:c.id,lang:c.lang,name:c.name,set:c.set,num:c.num,img:c.img,vmNM:v.vmNM,cond:cond||'NM',grade:ctx.grade||'',photo:ctx.photo||''});
-  saveNegs();closeSheet('sheet');closeSheet('sheet2');show('neg');openNeg(neg.id);toast(z==='tin'?'Añadida: te la da ✔':'Añadida: se la das ✔');
+  saveNegs();closeSheet('sheet');closeSheet('sheet2');show('neg');openNeg(neg.id);toast(z==='tin'?'Añadida a Compro ✔':'Añadida a Vendo ✔');
 }
 function renderMat(){
   if(!neg)return;const t=totals(neg),tr=isTrade(neg),pk=tr?'pTrade':'pBuy';
-  const slot=(it,z)=>`<button class="dslot" data-it="${esc(it.k)}" data-z="${z}">${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}<span class="pr">${esc(e0(itemPrice(it,z)))}${it.manual!=null?' ✎':''}</span><span class="nm">${esc(it.name)}</span></button>`;
-  $('deal').innerHTML=`<div class="dcol in"><h3>🔵 Te da</h3><div class="sub">${tr?'Cambio':'Le compras'} sus cartas al <b style="color:var(--ink)">${neg[pk]}%</b></div><input type="range" min="50" max="100" step="5" value="${neg[pk]}" data-pk="${pk}" aria-label="Porcentaje"><div class="tot">${esc(e0(t.tin))}</div><div class="dgrid">${neg.tin.map(it=>slot(it,'tin')).join('')}<button class="dadd" data-add="in"><div><span>＋</span>Su carta</div></button></div></div>
-  <div class="dcol out"><h3>🟢 Le das</h3><div class="sub">Tus cartas a precio de mercado</div><div style="height:30px"></div><div class="tot">${esc(e0(t.tout))}</div><div class="dgrid">${neg.tout.map(it=>slot(it,'tout')).join('')}<button class="dadd" data-add="out"><div><span>＋</span>Tu carta</div></button></div></div>`;
+  const slot=(it,z)=>`<button class="dslot" data-it="${esc(it.k)}" data-z="${z}">${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}<span class="vl">vale ${esc(e0(itemVal(it)))}</span><span class="pr">${z==='tin'?'pagas':'cobras'} ${esc(e0(itemPrice(it,z)))}</span><span class="vl">${it.manual!=null?'precio a mano':itemPct(it,z)+'%'}</span></button>`;
+  const icIn='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></svg>',icOut='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20V7M6 13l6-6 6 6M5 4h14"/></svg>';
+  $('deal').innerHTML=`<div class="dcol in"><div class="dh"><i>${icIn}</i><h3>Compro</h3></div><div class="sub">${tr?'Cambio: sus cartas al '+neg.pTrade+'%':'Pagas el '+neg.pBuy+'% de lo que vale'}</div><div class="tot">${esc(e0(t.tin))}</div><div class="dgrid">${neg.tin.map(it=>slot(it,'tin')).join('')}<button class="dadd" data-add="in"><div><span>＋</span>Carta</div></button></div></div>
+  <div class="dcol out"><div class="dh"><i>${icOut}</i><h3>Vendo</h3></div><div class="sub">A precio de mercado</div><div class="tot">${esc(e0(t.tout))}</div><div class="dgrid">${neg.tout.map(it=>slot(it,'tout')).join('')}<button class="dadd" data-add="out"><div><span>＋</span>Carta</div></button></div></div>`;
   const b=t.bal,cls=Math.abs(b)<.005?'zero':b>0?'get':'pay',n=neg.tin.length+neg.tout.length;
-  $('bill').innerHTML=`<div class="res bal ${cls}"><span class="who">${!n?'Añade cartas':cls==='zero'?'Nadie paga nada':cls==='get'?'💶 Te paga':'💸 Le pagas'}</span><span class="num">${esc(eur(Math.abs(b)))}</span>${n?`<div class="gain ${t.g>=0?'up':'dn'}">${t.g>=0?'Ganas':'Pierdes'} ${esc(eur(Math.abs(t.g)))}</div>`:''}${tr?`<div class="k" style="margin-top:4px">Cambio: sus cartas al ${neg.pTrade}%, las tuyas al 100%</div>`:''}</div>
+  $('bill').innerHTML=`<div class="res bal ${cls}"><span class="who">${!n?'Añade cartas':cls==='zero'?'Nadie paga nada':cls==='get'?'💶 Te paga':'💸 Le pagas'}</span><span class="num">${esc(eur(Math.abs(b)))}</span>${n?`<div class="gain ${t.g>=0?'up':'dn'}">${t.g>=0?'Ganas':'Pierdes'} ${esc(eur(Math.abs(t.g)))}</div><div class="k" style="margin-top:2px">${neg.tin.length?`Compras cartas que valen ${esc(e0(t.vTin))} por ${esc(e0(t.tin))}`:''}${neg.tin.length&&neg.tout.length?' · ':''}${neg.tout.length?`vendes por ${esc(e0(t.tout))}`:''}</div>`:''}</div>
   <div class="acts"><button class="cta" id="bClose">${neg.open?'✅ Cerrar trato':'↺ Reabrir'}</button><button class="ghost" id="bDel">🗑 Borrar</button></div>`;
   $('bClose').onclick=()=>{neg.open=!neg.open;saveNegs();if(!neg.open){toast('Trato cerrado y guardado ✔');closeNegView()}else renderMat()};
   $('matCopy').onclick=()=>copy(negText(neg));
@@ -575,12 +581,14 @@ function editItem(z,k){
   const it=neg[z].find(x=>x.k===k);if(!it)return;
   const pane=openSheet('');
   const draw=()=>{const v=itemVal(it),p=itemPrice(it,z);
-    pane.innerHTML=`<div class="hd"><h2>${z==='tin'?'🔵 Te da':'🟢 Le das'}</h2><button class="ico" data-close>✕</button></div>
-    <div class="found"><div>${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}</div><div><b style="font:700 18px Poppins">${esc(it.name)}</b><div class="k">${esc(it.set)} · #${esc(it.num)}</div><div class="k" style="margin-top:8px">${z==='tin'?'Le pagas':'Te paga'}</div><div class="num" style="font-size:32px">${esc(eur(p))}</div><div class="k">vale ${esc(eur(v))}</div></div></div>
+    pane.innerHTML=`<div class="hd"><h2>${z==='tin'?'Compro':'Vendo'}</h2><button class="ico" data-close>✕</button></div>
+    <div class="found"><div>${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}</div><div><b style="font:700 18px Poppins">${esc(it.name)}</b><div class="k">${esc(it.set)} · #${esc(it.num)}</div><div class="k" style="margin-top:8px">${z==='tin'?'Le pagas':'Te paga'} (${it.manual!=null?'a mano':itemPct(it,z)+'%'})</div><div class="num" style="font-size:32px">${esc(eur(p))}</div><div class="k">vale ${esc(eur(v))}</div></div></div>
     <div class="k" style="margin-top:12px">Estado</div><div class="conds" id="eCond">${Object.keys(COND).map(c=>`<button data-c="${c}" aria-pressed="${c===it.cond}">${c}</button>`).join('')}</div>
-    <label style="margin-top:12px">Otro precio € (descuento o lo que acordéis)<input id="eMan" inputmode="decimal" value="${it.manual!=null?String(it.manual).replace('.',','):''}" placeholder="${esc(e0(itemPrice({...it,manual:null},z)))}"></label>
+    <div class="k" style="margin-top:12px">${z==='tin'?'Le pagas el':'Se la vendes al'} <b style="color:var(--ink);font:800 20px Poppins" id="ePctV">${itemPct(it,z)}%</b> de lo que vale</div><input type="range" id="ePct" min="${z==='tin'?50:70}" max="${z==='tin'?100:120}" step="5" value="${itemPct(it,z)}">
+    <label style="margin-top:12px">O pon un precio exacto €<input id="eMan" inputmode="decimal" value="${it.manual!=null?String(it.manual).replace('.',','):''}" placeholder="${esc(e0(itemPrice({...it,manual:null},z)))}"></label>
     <div class="acts"><button class="ghost" id="eCard">🔎 Ver carta</button><button class="ghost" id="eDel">🗑 Quitar</button></div><button class="cta" data-close style="width:100%;margin-top:10px">Listo</button>`;
     pane.querySelector('#eCond').onclick=e=>{const b=e.target.closest('[data-c]');if(b){it.cond=b.dataset.c;saveNegs();renderMat();draw()}};
+    pane.querySelector('#ePct').oninput=e=>{it.pct=+e.target.value;it.manual=null;pane.querySelector('#ePctV').textContent=it.pct+'%';saveNegs();renderMat();clearTimeout(draw.t);draw.t=setTimeout(draw,250)};
     pane.querySelector('#eMan').addEventListener('change',e=>{const x=pn(e.target.value);it.manual=x!=null&&x>=0?x:null;saveNegs();renderMat();draw()});
     pane.querySelector('#eDel').onclick=()=>{neg[z]=neg[z].filter(x=>x.k!==k);saveNegs();renderMat();closeSheet()};
     pane.querySelector('#eCard').onclick=()=>openCard(it.lang,it.id,{add:false,cond:it.cond,grade:it.grade,photo:it.photo});
@@ -590,9 +598,9 @@ function negText(n){const t=totals(n);const L=(arr,z)=>arr.map(it=>`  • ${it.n
 return `🤝 TCG VALUE · TRATO
 ${n.name} · ${new Date(n.fecha).toLocaleString('es-ES')}
 ━━━━━━━━━━━━━━━━━━━━━━
-🔵 TE DA (${pctIn(n)}%): ${eur(t.tin)}
+COMPRO: ${eur(t.tin)}
 ${L(n.tin,'tin')}
-🟢 LE DAS: ${eur(t.tout)}
+VENDO: ${eur(t.tout)}
 ${L(n.tout,'tout')}
 ━━━━━━━━━━━━━━━━━━━━━━
 ${t.bal>=0?'💶 TE PAGA':'💸 LE PAGAS'}: ${eur(Math.abs(t.bal))}
@@ -675,7 +683,7 @@ function showFound(cands,grade,photo,numTxt){
   const c=cands[0],v=value(c);if(v)hist(c,v.vmNM);
   scanStatus(`✔ Leído ${numTxt}${grade?' · '+grade:''}`);
   $('scanRes').innerHTML=`<div class="box"><div class="found"><div>${art(c,{grade})}</div><div><b style="font:700 19px Poppins">${esc(c.name)}</b><div class="k">${FL[c.lang]||''} ${esc(LANG[c.lang]||c.lang)} · ${esc(c.set)} · #${esc(c.num)}${c.total?'/'+c.total:''}${c.ilus?' · 🖌️ '+esc(c.ilus):''}</div>${grade?`<div class="tag" style="display:inline-block;margin-top:6px;background:#4a1d1a">🏅 Gradeada: ${esc(grade)}</div>`:'<div class="k" style="margin-top:6px">Sin gradear (raw)</div>'}<div class="num" style="font-size:34px;margin-top:6px">${v?esc(eur(v.vm)):'Sin precio'}</div>${grade&&v?`<div class="k">Precio sin gradear. ${/10$/.test(grade)&&v.g10?'PSA 10: '+esc(eur(v.g10)):/ 9$/.test(grade)&&v.g9?'PSA 9: '+esc(eur(v.g9)):'Mira PSA en la ficha.'}</div>`:''}<div class="k">Si la compras: ${esc(e0(v&&v.vm*cfg.buy/100))}</div></div></div>
-  <div class="acts" style="grid-template-columns:repeat(${scanTarget?2:3},1fr)">${scanTarget?`<button class="cta" id="fAddT">Añadir aquí</button>`:`<button class="cta" data-z="in" style="font-size:14px;padding:10px">🔵 Me la da</button><button class="cta" data-z="out" style="font-size:14px;padding:10px">🟢 Se la doy</button>`}<button class="ghost" id="fOpen">🔎 Ver ficha</button></div>
+  <div class="acts" style="grid-template-columns:repeat(${scanTarget?2:3},1fr)">${scanTarget?`<button class="cta" id="fAddT">Añadir aquí</button>`:`<button class="cta" data-z="in" style="font-size:14px;padding:10px">Compro</button><button class="cta" data-z="out" style="font-size:14px;padding:10px">Vendo</button>`}<button class="ghost" id="fOpen">🔎 Ver ficha</button></div>
   ${cands.length>1?`<p class="mini">¿No es esta? Otras con el mismo número:</p><div class="grid">${cands.slice(1,7).map(x=>`<button class="tile" data-alt="${esc(x.id)}" data-l="${esc(x.lang)}">${art(x)}<div class="n">${esc(x.name)}</div><div class="m">${esc(x.set)}</div></button>`).join('')}</div>`:''}</div>`;
   const ctx={grade,photo:''};
   $('scanRes').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>addToNeg(c,b.dataset.z,'NM',ctx));
