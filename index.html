@@ -20,10 +20,10 @@
    COLOUR warm charcoal app shell, green felt mat, orange actions, blue buy, green sell, purple trade
    TYPE Poppins for prices and titles + Inter for text
    LAYOUT phone first, one column, floating dock; laptop: mat left, bill right */
-:root{color-scheme:dark;--bg:#16120f;--s1:#231d18;--s2:#2d2520;--line:#3b322a;--ink:#f6efe6;--soft:#ab9c8d;--o1:#ffb23d;--o2:#f0612b;--grn:#4ade80;--red:#ff5b4f;--blu:#6aa8ff;--pur:#c08bff;--yel:#ffd35a;--felt1:#1f5a3d;--felt2:#123726}
+:root{color-scheme:dark;--bg:#0e1116;--s1:#161a21;--s2:#1e232c;--line:#2a303b;--ink:#eef1f6;--soft:#8d96a8;--o1:#6b8cff;--o2:#4a6cf0;--grn:#4ade80;--red:#ff5b4f;--blu:#6aa8ff;--pur:#c08bff;--yel:#ffd35a;--felt1:#1f5a3d;--felt2:#123726}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,.num{font-family:Poppins,Inter,sans-serif}
 .num{font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 button{font-family:inherit;color:inherit}
@@ -35,7 +35,7 @@ input,select{font:16px Inter;color:var(--ink)}
 .logo.sm{width:36px;height:36px;border-radius:9px}
 .ico{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s1);display:grid;place-items:center;cursor:pointer;flex:none}
 .ico svg{width:20px;height:20px}
-.cta{border:0;border-radius:999px;padding:14px 26px;min-height:52px;font:700 17px Poppins;color:#2a1306;background:linear-gradient(180deg,var(--o1),var(--o2));box-shadow:0 8px 22px -10px rgba(240,97,43,.85);cursor:pointer}
+.cta{border:0;border-radius:999px;padding:14px 26px;min-height:52px;font:700 17px Poppins;color:#fff;background:linear-gradient(180deg,var(--o1),var(--o2));box-shadow:0 8px 22px -12px rgba(74,108,240,.8);cursor:pointer}
 .cta:disabled{opacity:.5}
 .ghost{border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:9px 14px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer}
 .box{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -69,14 +69,14 @@ input[type=file]{display:none}
 .skel{animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
 /* negociar: inicio */
-.hero{border-radius:24px;padding:26px 18px;text-align:center;background:radial-gradient(120% 120% at 50% 0%,#3b2a18,#231d18 70%);border:1px solid var(--line)}
+.hero{border-radius:20px;padding:22px 18px;text-align:center;background:linear-gradient(180deg,#1a2030,var(--s1));border:1px solid var(--line)}
 .hero h1{font-size:clamp(26px,6vw,34px);line-height:1.15;margin:8px 0 6px}
 .hero .cta{width:100%;max-width:420px;font-size:19px;min-height:62px;margin-top:14px}
 .nrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--s1);margin-bottom:8px;cursor:pointer;text-align:left;width:100%}
 .nrow b{font:700 16px Poppins}
 .nrow .r{text-align:right}
 .pill{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--s2)}
-.pill.open{background:#3a2a1d;color:var(--o1)}.pill.done{background:#173a26;color:var(--grn)}
+.pill.open{background:#1f2a4a;color:var(--o1)}.pill.void{background:#3a1d1d;color:var(--red)}.pill.done{background:#173a26;color:var(--grn)}
 /* tapete */
 .matwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 @media(min-width:960px){.matwrap{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);align-items:start}.bill{position:sticky;top:12px}}
@@ -117,7 +117,7 @@ input[type=file]{display:none}
 .sbar:focus-within{border-color:var(--o1)}
 .sbar svg{width:20px;height:20px;flex:none;color:var(--soft)}
 .sbar input{flex:1;border:0!important;background:transparent!important;min-height:44px!important;margin:0!important;padding:0 4px!important;outline:none}
-.sbar .ico{border:0;background:linear-gradient(180deg,var(--o1),var(--o2));color:#2a1306}
+.sbar .ico{border:0;background:linear-gradient(180deg,var(--o1),var(--o2));color:#fff}
 /* ficha */
 .fic{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 @media(min-width:700px){.fic{grid-template-columns:240px minmax(0,1fr)}}
@@ -135,7 +135,7 @@ input[type=file]{display:none}
 .side .num{font-size:clamp(22px,6vw,28px);display:block}
 .conds{display:flex;gap:6px;flex-wrap:wrap}
 .conds button{border:1px solid var(--line);background:var(--s1);border-radius:10px;min-width:46px;min-height:42px;font-weight:800;font-size:14px;color:var(--soft);cursor:pointer}
-.conds button[aria-pressed=true]{background:linear-gradient(180deg,var(--o1),var(--o2));color:#2a1306;border-color:transparent}
+.conds button[aria-pressed=true]{background:linear-gradient(180deg,var(--o1),var(--o2));color:#fff;border-color:transparent}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;font-size:14px}
 .bars .t{height:12px;background:var(--s2);border-radius:6px;overflow:hidden}
 .bars .t span{display:block;height:100%;border-radius:6px}
@@ -150,7 +150,7 @@ input[type=file]{display:none}
 /* escáner */
 .cam{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:62vh;margin:0 auto;width:100%;max-width:480px}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
-.cam .frame{position:absolute;inset:8% 14%;border:3px solid rgba(255,178,61,.95);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.cam .frame{position:absolute;inset:8% 14%;border:3px solid rgba(107,140,255,.95);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
 .cam .st{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-weight:700;font-size:14px;text-align:center}
 .cam .off{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft)}
 .found{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}
@@ -170,7 +170,8 @@ input[type=file]{display:none}
 #bill .res .num{font-size:clamp(34px,9vw,52px)}
 .dcol{min-height:180px}
 .dslot{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px}
-.dslot .pr{font:800 14px Poppins;white-space:nowrap}
+.dslot .pr{font:800 13px Poppins;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dslot .vl{overflow:hidden;text-overflow:ellipsis}
 .dslot .nm{font-size:11px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dadd{aspect-ratio:63/88;border-radius:9px;border:2px dashed var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;cursor:pointer;color:var(--soft)}
 .dadd span{display:block;font-size:28px;line-height:1;color:var(--ink)}
@@ -211,12 +212,12 @@ input[type=file]{display:none}
 .mv{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
 .mv .cimg{width:40px}
 /* dock */
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:2px;background:rgba(35,29,24,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:26px;padding:6px 8px}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:2px;background:rgba(22,26,33,.95);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:26px;padding:6px 8px}
 .dock button{background:none;border:0;color:var(--soft);font-weight:700;font-size:11px;min-width:58px;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px}
 .dock svg{width:22px;height:22px}
 .dock [aria-current=true]{color:var(--ink);background:rgba(255,255,255,.07)}
-.dock .scan{background:linear-gradient(180deg,var(--o1),var(--o2));color:#2a1306;width:60px;height:60px;min-width:60px;border-radius:50%;margin:-14px 4px 0;box-shadow:0 8px 22px -8px rgba(240,97,43,.9)}
-.dock .scan[aria-current=true]{background:linear-gradient(180deg,var(--o1),var(--o2));color:#2a1306}
+.dock .scan{background:linear-gradient(180deg,var(--o1),var(--o2));color:#fff;width:60px;height:60px;min-width:60px;border-radius:50%;margin:-14px 4px 0;box-shadow:0 8px 22px -8px rgba(74,108,240,.8)}
+.dock .scan[aria-current=true]{background:linear-gradient(180deg,var(--o1),var(--o2));color:#fff}
 /* bienvenida */
 .ob{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;padding:max(20px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));text-align:center}
 .ob .st{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;max-width:460px;width:100%}
@@ -225,7 +226,7 @@ input[type=file]{display:none}
 .ob .bigic{width:84px;height:84px;border-radius:50%;background:var(--s1);border:1px solid var(--line);display:grid;place-items:center;font-size:38px}
 .opts{display:grid;gap:10px;width:100%;max-height:50vh;overflow:auto}
 .opts button{border:1.5px solid var(--line);background:var(--s1);border-radius:16px;padding:12px 14px;min-height:54px;font:700 16px Inter;text-align:left;cursor:pointer}
-.opts button[aria-pressed=true]{border-color:var(--o1);background:#3a2a1d}
+.opts button[aria-pressed=true]{border-color:var(--o1);background:#1f2a4a}
 .opts button small{display:block;color:var(--soft);font-weight:500;font-size:13px}
 .dots{display:flex;gap:6px;margin:14px 0}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
@@ -238,23 +239,94 @@ input[type=file]{display:none}
 textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin:8px 0}
 .srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .srow:first-child{border-top:0}
+/* ERP */
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:700px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kp>div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kp .num{font-size:clamp(18px,5vw,24px);display:block}
+.kp small{display:block;color:var(--soft);font-size:12px}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.qa button{border:1px solid var(--line);background:var(--s2);border-radius:14px;min-height:64px;font:700 15px Inter;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.qa button span{font-size:20px}
+.irow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left}
+.irow:first-child{border-top:0}
+.irow .cimg{width:44px}
+.irow .r{text-align:right}
+.irow b{font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alert{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--s1);margin-bottom:8px;cursor:pointer;width:100%;text-align:left}
+.alert .ic{font-size:20px}
+.menu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px;border:1px solid var(--line);background:var(--s1);border-radius:14px;margin-bottom:8px;font:700 16px Inter;cursor:pointer;text-align:left}
+.menu small{display:block;color:var(--soft);font-weight:500;font-size:13px}
+.ok-b{position:absolute;inset:auto 6px 6px auto;z-index:4;background:var(--grn);color:#0b2414;border-radius:999px;font:800 12px Poppins;padding:1px 8px}
+.tinfo{position:absolute;right:5px;top:5px;z-index:4;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font:800 15px Poppins;cursor:pointer}
+.stk{font-size:11px;font-weight:800;color:var(--grn)}
+.lock{font-size:13px;color:var(--soft);text-align:center;margin:8px 0}
+.paym{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.paym button{border:1.5px solid var(--line);background:var(--s1);border-radius:14px;min-height:56px;font:700 15px Inter;cursor:pointer}
+.paym button[aria-pressed=true]{border-color:var(--o1);background:#1f2a4a}
+.paym button:disabled{opacity:.4}
+.bars2{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:8px}
+.bars2>div{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%;min-width:0}
+.bars2 i{display:block;border-radius:3px 3px 0 0}
+.chart .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chart .rider{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-5deg)}}
+.fic .art .cimg{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-6px) rotate(.8deg)}}
+@media(prefers-reduced-motion:reduce){.chart .ln,.chart .rider,.fic .art .cimg{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<!-- NEGOCIAR -->
-<section id="vNeg">
+<!-- INICIO -->
+<section id="vHome">
+  <div class="top"><div class="brand"><img src="logo.png" alt="TCG Value" class="logo sm">TCG Value</div><span class="k" id="homeDate"></span></div>
+  <div id="homeBody"></div>
+</section>
+
+<!-- INVENTARIO -->
+<section id="vInv" hidden>
+  <div class="top"><div class="brand"><img src="logo.png" alt="" class="logo sm">Inventario</div><button class="ghost" id="invAdd">＋ Añadir stock</button></div>
+  <div id="invKpi"></div>
+  <div class="sbar" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="invQ" placeholder="Buscar en tu stock" autocomplete="off"></div>
+  <div class="chips" id="invF"></div>
+  <div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><select id="invSort" style="max-width:220px;margin:0"><option value="rec">Más recientes</option><option value="old">Más tiempo en stock</option><option value="val">Más valor</option><option value="mar">Mejor margen</option><option value="name">Nombre</option></select><button class="ghost" id="invRef">↻ Actualizar precios</button></div>
+  <div class="box" style="margin-top:10px;padding:6px 10px" id="invList"></div>
+</section>
+
+<!-- CLIENTES -->
+<section id="vCli" hidden>
+  <div class="top"><div class="brand"><img src="logo.png" alt="" class="logo sm">Clientes</div><button class="ghost" id="cliNew">＋ Nuevo cliente</button></div>
+  <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cliQ" placeholder="Buscar cliente" autocomplete="off"></div>
+  <div class="box" style="margin-top:12px;padding:6px 10px" id="cliList"></div>
+</section>
+
+<!-- MÁS -->
+<section id="vMas" hidden>
+  <div class="top"><div class="brand"><img src="logo.png" alt="" class="logo sm">Más</div></div>
+  <div class="menu">
+    <button data-go="res"><span>📊 Estadísticas<small>Facturación, margen realizado y rentabilidad</small></span>›</button>
+    <button data-go="scan"><span>📷 Escáner<small>Identifica una carta con la cámara</small></span>›</button>
+    <button data-go="set"><span>⚙️ Ajustes<small>Porcentajes de compra, tramos y copia de seguridad</small></span>›</button>
+    <button data-go="col"><span>📚 Colección personal<small>Tus cartas fuera del stock de la tienda</small></span>›</button>
+  </div>
+</section>
+
+<!-- MOSTRADOR -->
+<section id="vNeg" hidden>
   <div id="negHome">
-    <div class="top"><div class="brand"><img src="logo.png" alt="TCG Value" class="logo"></div><span class="k" id="netInfo"></span></div>
+    <div class="top"><div class="brand"><img src="logo.png" alt="" class="logo sm">Mostrador</div><span class="k" id="netInfo"></span></div>
     <div class="hero">
       <img src="logo.png" alt="" style="width:92px;border-radius:20px">
-      <h1>Nuevo trato</h1>
-      <p class="k" style="margin:0">Añade lo que compras y lo que vendes. La app te dice quién paga.</p>
-      <div style="max-width:420px;margin:14px auto 0;text-align:left"><label>Cliente (opcional)<input id="newName" placeholder="Ej.: chico de la mesa 12" autocomplete="off"></label></div>
+      <h1>Nueva operación</h1>
+      <p class="k" style="margin:0">Compra, venta o cambio: añade lo que entra y lo que sale y la app calcula quién paga.</p>
+      <div style="max-width:420px;margin:14px auto 0;text-align:left"><label>Cliente (opcional)<input id="newName" list="cliDl" placeholder="Nombre del cliente" autocomplete="off"></label><datalist id="cliDl"></datalist></div>
       <button class="cta" id="newNeg">➕ Empezar</button>
     </div>
-    <div class="sec-t"><h2>Tratos guardados</h2><span class="k" id="negCount"></span></div>
+    <div class="sec-t"><h2>Operaciones</h2><span class="k" id="negCount"></span></div>
+    <div class="chips" id="negF"></div>
     <div id="negList"></div>
   </div>
 
@@ -267,7 +339,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 
 <!-- ESCANEAR -->
 <section id="vScan" hidden>
-  <div class="top"><div class="brand"><img src="logo.png" alt="" class="logo sm">Escanear</div><span class="k" id="scanTarget"></span></div>
+  <div class="top"><div class="brand"><button class="ico" data-go="mas" aria-label="Volver">‹</button>Escanear</div><span class="k" id="scanTarget"></span></div>
   <div class="cam" id="cam"><video id="video" playsinline muted autoplay></video><div class="frame"></div><div class="st" id="scanSt">Pon la carta dentro del marco</div><div class="off" id="camOff" hidden></div></div>
   <div class="chips" id="scanLang" style="justify-content:center"></div>
   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="ghost" id="scanToggle">⏸ Pausar</button><label class="ghost" for="foto" style="display:inline-flex;align-items:center;cursor:pointer">🖼️ Usar una foto</label><button class="ghost" id="scanSearch">🔎 Buscar a mano</button></div>
@@ -277,14 +349,14 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 
 <!-- RESUMEN -->
 <section id="vRes" hidden>
-  <div class="top"><div class="brand"><img src="logo.png" alt="" class="logo sm">Resumen</div><button class="ghost" id="resCopy">📋 Copiar</button></div>
+  <div class="top"><div class="brand"><button class="ico" data-go="mas" aria-label="Volver">‹</button>Estadísticas</div><button class="ghost" id="resCopy">📋 Copiar</button></div>
   <div class="chips" id="resPer"></div>
   <div id="resBody"></div>
 </section>
 
 <!-- COLECCIÓN -->
 <section id="vCol" hidden>
-  <div class="top"><div class="brand" id="colTitle"><img src="logo.png" alt="" class="logo sm">Mi colección</div><button class="ghost" id="colBack" hidden>← Sets</button></div>
+  <div class="top"><div class="brand" id="colTitle"><button class="ico" data-go="mas" aria-label="Volver">‹</button>Colección personal</div><button class="ghost" id="colBack" hidden>← Sets</button></div>
   <div class="hero" style="padding:18px" id="colHero"></div>
   <div class="chips" id="colTabs"></div>
   <div id="colBody"></div>
@@ -292,10 +364,13 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 
 <!-- AJUSTES -->
 <section id="vSet" hidden>
-  <div class="top"><div class="brand"><img src="logo.png" alt="" class="logo sm">Ajustes</div></div>
+  <div class="top"><div class="brand"><button class="ico" data-go="mas" aria-label="Volver">‹</button>Ajustes</div></div>
   <div class="box" style="display:grid;gap:14px">
     <div><div class="k">🔵 Cuando compro una carta, pago el…</div><div class="bigpct" id="cfBuyV"></div><input type="range" id="cfBuy" min="50" max="95" step="5"></div>
     <div><div class="k">🔄 En un cambio, su carta la valoro al…</div><div class="bigpct" id="cfTradeV"></div><input type="range" id="cfTrade" min="50" max="100" step="5"></div>
+    <div><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="cfTiers" style="width:auto;min-height:0;margin:0"> Pagar distinto según lo que vale la carta</label>
+      <div id="cfTierBox" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><label>Hasta (€)<input id="cfT1m" inputmode="decimal"></label><label>pago el (%)<input id="cfT1p" inputmode="numeric"></label><label>Hasta (€)<input id="cfT2m" inputmode="decimal"></label><label>pago el (%)<input id="cfT2p" inputmode="numeric"></label><p class="mini" style="grid-column:1/-1;margin:0">Por encima, el porcentaje general de arriba.</p></div></div>
+    <label>Días para avisar de cartas paradas en stock<input id="cfOld" inputmode="numeric"></label>
     <p class="mini" style="margin:0">🟢 Cuando vendes, la app usa el precio de mercado. Si quieres hacer un descuento, cambia el precio de esa carta en el trato.</p>
     <label>Comisión cuando vendes online (%)<input id="cfFee" inputmode="decimal"></label>
     <label>Envío habitual €<input id="cfEnv" inputmode="decimal"></label>
@@ -306,17 +381,17 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
     <button class="ghost" id="reOb">Ver la bienvenida otra vez</button>
     <div><div class="k">Copia de seguridad (todo se guarda en este dispositivo)</div><div class="acts" style="margin-top:6px"><button class="ghost" id="bkOut">📤 Copiar copia</button><button class="ghost" id="bkIn">📥 Pegar copia</button></div><textarea id="bkTxt" placeholder="Pega aquí una copia para recuperarla" hidden></textarea></div>
   </div>
-  <p class="mini" style="font-weight:800;color:var(--ink)">Versión 8</p>
+  <p class="mini" style="font-weight:800;color:var(--ink)">Versión 9</p>
   <p class="mini">Cartas, fotos y precios de Cardmarket y TCGplayer: TCGdex (se actualizan cada día). Ventas de eBay y precios PSA: PriceCharting. Pokémon y sus cartas son marcas de sus propietarios; esta app no está afiliada a ellos.</p>
 </section>
 </div>
 
 <nav class="dock" aria-label="Menú">
-  <button id="nNeg" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Tasar</button>
-  <button id="nRes" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumen</button>
-  <button id="nScan" class="scan" aria-label="Escanear" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg></button>
-  <button id="nCol" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M8 21h11a1 1 0 0 0 1-1V7"/></svg>Colección</button>
-  <button id="nSet" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Ajustes</button>
+  <button id="nHome" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+  <button id="nInv" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M8 21h11a1 1 0 0 0 1-1V7"/></svg>Stock</button>
+  <button id="nNeg" class="scan" aria-label="Mostrador" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button>
+  <button id="nCli" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.2 2.3 3.6 5.5"/></svg>Clientes</button>
+  <button id="nMas" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</button>
 </nav>
 <div id="sheet"></div>
 <div id="sheet2"></div>
@@ -340,7 +415,7 @@ const COND={MT:1,NM:1,EX:.85,GD:.7,LP:.55,PL:.4,PO:.25};
 const LANG={en:'Inglés',ja:'Japonés',es:'Español',ko:'Coreano','zh-tw':'Chino',fr:'Francés',de:'Alemán',it:'Italiano',pt:'Portugués'};
 const FL={en:'🇬🇧',ja:'🇯🇵',es:'🇪🇸',ko:'🇰🇷','zh-tw':'🇨🇳',fr:'🇫🇷',de:'🇩🇪',it:'🇮🇹',pt:'🇵🇹'};
 const DONDE=['Cardmarket','eBay','Wallapop','Vinted','En mano','Card shows','Tienda online','Tienda física'];
-const DEF={done:false,buy:80,sell:100,trade:85,fee:'5',env:'1,5',gc:'50',fx:'0,86',langs:['en','ja','es'],donde:[],uso:'tienda'};
+const DEF={done:false,buy:80,sell:100,trade:85,fee:'5',env:'1,5',gc:'50',fx:'0,86',langs:['en','ja','es'],donde:[],uso:'tienda',tiersOn:false,t1m:'5',t1p:50,t2m:'50',t2p:70,old:60};
 let cfg={...DEF,...(ls('tv-cfg')||{})};
 const fx=()=>pn(cfg.fx)||0.86;
 function saveCfg(){ls('tv-cfg',cfg)}
@@ -440,9 +515,11 @@ function art(c,o={}){
 }
 
 /* ================= vistas ================= */
-const V={neg:'vNeg',res:'vRes',scan:'vScan',col:'vCol',set:'vSet'};let view='neg';
-function show(v){view=v;Object.entries(V).forEach(([k,id])=>$(id).hidden=k!==v);['nNeg','nRes','nScan','nCol','nSet'].forEach((b,i)=>$(b).setAttribute('aria-current',['neg','res','scan','col','set'][i]===v));if(v==='res')renderRes();if(v==='scan')startCam();else stopCam();if(v==='col')renderCol();if(v==='set')fillCfg();ls('tv-view',v);window.scrollTo({top:0})}
-$('nNeg').onclick=()=>show('neg');$('nRes').onclick=()=>show('res');$('nScan').onclick=()=>{scanTarget=null;show('scan')};$('nCol').onclick=()=>show('col');$('nSet').onclick=()=>show('set');
+const V={home:'vHome',neg:'vNeg',inv:'vInv',cli:'vCli',mas:'vMas',res:'vRes',scan:'vScan',col:'vCol',set:'vSet'};let view='home';
+const DOCK={home:'nHome',inv:'nInv',neg:'nNeg',cli:'nCli',mas:'nMas',res:'nMas',scan:'nMas',col:'nMas',set:'nMas'};
+function show(v){if(!V[v])v='home';view=v;Object.entries(V).forEach(([k,id])=>$(id).hidden=k!==v);['nHome','nInv','nNeg','nCli','nMas'].forEach(b=>$(b).setAttribute('aria-current',DOCK[v]===b));if(v==='home')renderHome();if(v==='neg'&&!neg)renderNegHome();if(v==='inv')renderInv();if(v==='cli')renderCli();if(v==='res')renderRes();if(v==='scan')startCam();else stopCam();if(v==='col')renderCol();if(v==='set')fillCfg();ls('tv-view',v);window.scrollTo({top:0})}
+$('nHome').onclick=()=>show('home');$('nInv').onclick=()=>show('inv');$('nNeg').onclick=()=>{if(neg&&(view==='neg'||neg.estado!=='abierta')){saveNegs();closeNegView()}show('neg')};$('nCli').onclick=()=>show('cli');$('nMas').onclick=()=>show('mas');
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(g.dataset.go==='scan')scanTarget=null;show(g.dataset.go)});
 
 /* ================= hojas ================= */
 function openSheet(html,id='sheet'){$(id).innerHTML=`<div class="sheet"><div class="pane">${html}</div></div>`;const sh=$(id).firstChild;sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))closeSheet(id)});return sh.firstChild}
@@ -464,8 +541,9 @@ async function openCard(lang,id,ctx={}){
     <div>
       <div class="bigp" style="text-align:center"><span class="k">Vale hoy${cond!=='NM'?' ('+cond+')':''}</span><span class="num">${v?esc(eur(v.vm)):'Sin precio'}</span>${v&&v.tr!=null?`<span class="${v.tr>=0?'up':'dn'}" style="font-weight:800">${v.tr>=0?'▲':'▼'} ${Math.abs(Math.round(v.tr*100))}% este mes</span>`:''}</div>
       <div class="box" style="margin-top:12px;padding:10px 12px"><div class="chart" id="fChart"></div></div>
-      ${v?`<div class="duo" style="margin-top:12px"><div class="side b"><div class="k">Si la compras</div><span class="num">${esc(e0(v.vm*cfg.buy/100))}</span><div class="k">ganas ${esc(e0(v.vm*(100-cfg.buy)/100))}</div></div><div class="side s"><div class="k">Si la vendes</div><span class="num">${esc(e0(v.vm))}</span><div class="k">precio de mercado</div></div></div>`:''}
-      ${ctx.add===false||!v?'':`<div class="acts"><button class="cta" data-add="in" style="font-size:15px">Compro</button><button class="cta" data-add="out" style="font-size:15px">Vendo</button></div>`}
+      ${v?`<div class="duo" style="margin-top:12px"><div class="side b"><div class="k">Si la compras</div><span class="num">${esc(e0(v.vm*cfg.buy/100))}</span><div class="k">${stockOf(c.id,c.lang)} en tu stock</div><div class="k">ganas ${esc(e0(v.vm*(100-cfg.buy)/100))}</div></div><div class="side s"><div class="k">Si la vendes</div><span class="num">${esc(e0(v.vm))}</span><div class="k">precio de mercado</div></div></div>`:''}
+      ${advBox(buyAdvice(c,v))}
+      ${ctx.add===false||!v?'':`<div class="acts"><button class="cta" data-add="in" style="font-size:15px">Entra (compro)</button><button class="cta" data-add="out" style="font-size:15px">Sale (vendo)</button></div>`}
       <div class="sec-t"><h2>🔍 ¿La mando a gradear?</h2></div>
       <div class="box">${(()=>{const gi=gradeInfo(v,cond);if(!gi)return '';return `<div class="bars" style="grid-template-columns:auto minmax(0,1fr) auto"><span>Sin gradear</span><span></span><span class="v">${esc(eur(gi.raw))}</span>${gi.rows.map(r=>`<span>${r.l}${r.l===gi.likely?' ⭐':''}</span><span class="k" style="text-align:right">${r.g?`PSA cobra ${esc(e0(r.f.eur))}`:''}</span><span class="v">${r.g?esc(eur(r.g)):'sin dato'}</span>`).join('')}</div>${gi.rows.some(r=>r.g)?`<div class="lines" style="margin-top:10px">${gi.rows.filter(r=>r.g).map(r=>`<span>Si sale ${r.l}</span><span class="num ${r.net>=0?'up':'dn'}">${r.net>=0?'ganas ':'pierdes '}${esc(e0(Math.abs(r.net)))}</span>`).join('')}</div>`:''}`})()}
       <div class="verdict ${gv.cls}" style="margin-top:12px"><h3>${esc(gv.t)}</h3><p>${esc(gv.p)}</p></div><p class="mini">⭐ nota más probable con tu estado. PSA cobra según lo que vale la carta ya gradeada (de Value 39,99 $ a Premium 10 de 9.999 $ o más); si vale más de lo declarado, te sube de servicio. Incluye ${esc(eur(pn(cfg.gEnv)??25))} de envíos y seguro.</p></div>
@@ -492,7 +570,7 @@ function chartCM(el,c,v,cond){
   const d=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
   const up=ys[ys.length-1]>=ys[0],col=up?'#4ade80':'#ff5b4f';
   const lab={'-30':'hace 30 d','-7':'hace 7 d','-1':'','0':'hoy'};
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${[y0,y1].map(y=>`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#3b322a"/><text x="${W-R+6}" y="${Y(y)+4}">${esc(e0(y))}</text>`).join('')}<path d="${d} L${X(pts[pts.length-1][0])} ${H-B} L${X(pts[0][0])} ${H-B}Z" fill="url(#cg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="${col}"/><text x="${X(p[0])}" y="${H-6}" text-anchor="${p[0]===-30?'start':p[0]===0?'end':'middle'}">${lab[p[0]]}</text>`).join('')}</svg>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${[y0,y1].map(y=>`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#3b322a"/><text x="${W-R+6}" y="${Y(y)+4}">${esc(e0(y))}</text>`).join('')}<path d="${d} L${X(pts[pts.length-1][0])} ${H-B} L${X(pts[0][0])} ${H-B}Z" fill="url(#cg)"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="${col}"/><text x="${X(p[0])}" y="${H-6}" text-anchor="${p[0]===-30?'start':p[0]===0?'end':'middle'}">${lab[p[0]]}</text>`).join('')}${c.img?(()=>{const lp=pts[pts.length-1],x=X(lp[0]),y=Y(lp[1]);return `<g class="rider"><image href="${esc(img(c))}" x="${x-15}" y="${Math.max(0,y-48)}" width="30" height="42" preserveAspectRatio="xMidYMid slice"/></g>`})():''}</svg>`;
 }
 function tasText(c,v,cond,ctx){return `🃏 TCG VALUE · TASACIÓN
 ━━━━━━━━━━━━━━━━━━━━━━
@@ -512,47 +590,62 @@ ${v&&v.cm?`• Cardmarket: desde ${eur(v.cm.low)} · tendencia ${eur(v.cm.trend)
 ━━━━━━━━━━━━━━━━━━━━━━`}
 
 /* ================= búsqueda (hoja) ================= */
-let searchLang=null;
+let searchLang=null,searchCond='NM';
 function openSearch(target){
   searchLang=searchLang||cfg.langs[0]||'en';
-  const tl={in:'Compro: busca la carta',out:'Vendo: busca la carta',buy:'Compro: busca la carta',sell:'Vendo: busca la carta',col:'➕ Añadir a la colección'}[target]||'🔎 Buscar carta';
+  const rapid=target==='in'||target==='out';let added=0;
+  const tl={in:'Entra: busca la carta',out:'Sale: busca la carta',buy:'Entra: busca la carta',sell:'Sale: busca la carta',col:'➕ Añadir a la colección',inv:'＋ Añadir a tu stock'}[target]||'🔎 Buscar carta';
   const pane=openSheet(`<div class="hd"><h2>${tl}</h2><button class="ico" data-close>✕</button></div>
   <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" placeholder="Nombre y número: charizard 199" autocomplete="off" enterkeyhint="search"><button class="ico" id="sScan" aria-label="Escanear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-  <div class="chips" id="sLang"></div><div id="sRes"><p class="mini">Escribe el nombre (y si quieres el número). Para japonés, coreano o chino escríbelo en inglés: lo busco por Pokémon.</p></div>`);
+  <div class="chips" id="sLang"></div>${rapid?`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="k">Estado al añadir</span><div class="conds" id="sCond"></div></div><p class="mini" id="sAdded">Toca una carta para añadirla al momento; ⓘ abre su ficha. Puedes seguir buscando.</p>`:''}<div id="sStock"></div><div id="sRes"><p class="mini">Escribe el nombre (y si quieres el número). Para japonés, coreano o chino escríbelo en inglés: lo busco por Pokémon.</p></div>${rapid?'<button class="cta" data-close style="width:100%;margin-top:14px">Listo</button>':''}`);
   const drawLang=()=>{pane.querySelector('#sLang').innerHTML=[...new Set([...cfg.langs,'en','ja','es','ko','zh-tw'])].map(l=>`<button class="chip" data-l="${l}" aria-pressed="${l===searchLang}">${FL[l]} ${LANG[l]}</button>`).join('')};drawLang();
+  const drawCond=()=>{const e=pane.querySelector('#sCond');if(e)e.innerHTML=Object.keys(COND).filter(k=>k!=='MT').map(k=>`<button data-c="${k}" aria-pressed="${k===searchCond}">${k}</button>`).join('')};drawCond();
+  if(rapid)pane.querySelector('#sCond').onclick=e=>{const b=e.target.closest('[data-c]');if(b){searchCond=b.dataset.c;drawCond()}};
   const inp=pane.querySelector('#sq');setTimeout(()=>inp.focus(),60);
+  const mark=()=>{added++;const e=pane.querySelector('#sAdded');if(e)e.innerHTML=`<b style="color:var(--grn)">✔ ${added} añadida${added>1?'s':''}</b> · sigue buscando o pulsa «Listo».`};
+  const drawStock=q=>{const e=pane.querySelector('#sStock');if(!e)return;if(target!=='out'||q.trim().length<2){e.innerHTML='';return}const L=stockSearch(q).slice(0,12);e.innerHTML=L.length?`<div class="k" style="margin:10px 0 6px">📦 En tu stock</div><div class="box" style="padding:4px 10px">${L.map(l=>invRow(l,'data-sl')).join('')}</div>`:''};
   let tmr,seq=0;
-  const run=async()=>{const q=inp.value,my=++seq,res=pane.querySelector('#sRes');if(q.trim().length<2){return}
+  const run=async()=>{const q=inp.value,my=++seq,res=pane.querySelector('#sRes');drawStock(q);if(q.trim().length<2){return}
     res.innerHTML='<div class="empty skel">Buscando…</div>';
     const list=await searchCards(q,searchLang);if(my!==seq)return;
     if(!list.length){res.innerHTML=`<div class="empty"><b>No encuentro «${esc(q)}»</b>Prueba con otro idioma o solo el nombre.</div>`;return}
     const top=list.slice(0,48);
-    res.innerHTML=`<div class="k" style="margin:6px 0 10px">${list.length} carta${list.length>1?'s':''}${list.length>48?' · enseño 48, añade el número para afinar':''}</div><div class="grid">${top.map(x=>`<button class="tile" data-id="${esc(x.id)}"><div>${art({name:x.name,num:x.localId,img:x.image||'',lang:searchLang})}</div><div class="n">${esc(x.name)}</div><div class="m" data-m="${esc(x.id)}">#${esc(x.localId)}</div><div class="p num skel" data-p="${esc(x.id)}">…</div></button>`).join('')}</div>`;
+    res.innerHTML=`<div class="k" style="margin:10px 0">${target==='out'?'Catálogo · ':''}${list.length} carta${list.length>1?'s':''}${list.length>48?' · enseño 48, añade el número para afinar':''}</div><div class="grid">${top.map(x=>`<button class="tile" data-id="${esc(x.id)}"><div style="position:relative">${art({name:x.name,num:x.localId,img:x.image||'',lang:searchLang})}${rapid?`<span class="tinfo" data-info="${esc(x.id)}">ⓘ</span>`:''}</div><div class="n">${esc(x.name)}</div><div class="m" data-m="${esc(x.id)}">#${esc(x.localId)}</div><div class="p num skel" data-p="${esc(x.id)}">…</div></button>`).join('')}</div>`;
     const lang=searchLang;
-    await pool(top,8,async x=>{const c=await card(lang,x.id);if(my!==seq)return;const v=value(c);const m=res.querySelector(`[data-m="${CSS.escape(x.id)}"]`),p=res.querySelector(`[data-p="${CSS.escape(x.id)}"]`);if(m)m.textContent=`${c.set} · #${c.num}`;if(p){p.classList.remove('skel');p.textContent=v?e0(v.vm):'sin precio'}});
+    await pool(top,8,async x=>{const c=await card(lang,x.id);if(my!==seq)return;const v=value(c);const m=res.querySelector(`[data-m="${CSS.escape(x.id)}"]`),p=res.querySelector(`[data-p="${CSS.escape(x.id)}"]`);if(m){const st=stockOf(c.id,c.lang);m.innerHTML=`${esc(c.set)} · #${esc(c.num)}${st?` · <span class="stk">${st} en stock</span>`:''}`}if(p){p.classList.remove('skel');p.textContent=v?e0(v.vm):'sin precio'}});
   };
   inp.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(run,380)});
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(tmr);run()}});
   pane.querySelector('#sLang').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;searchLang=b.dataset.l;drawLang();run()};
-  pane.querySelector('#sScan').onclick=()=>{closeSheet();scanTarget=target;show('scan')};
-  pane.querySelector('#sRes').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;if(target==='col'){card(searchLang,t.dataset.id).then(c=>{addCol(c,'NM');})}else openCard(searchLang,t.dataset.id,{add:true,target})};
+  pane.querySelector('#sScan').onclick=()=>{closeSheet();scanTarget=target||null;show('scan')};
+  pane.querySelector('#sStock').onclick=e=>{const r=e.target.closest('[data-sl]');if(!r)return;const l=inv.find(x=>x.id===r.dataset.sl);if(!l)return;if(sellFromLot(l,false))mark();drawStock(inp.value)};
+  pane.querySelector('#sRes').onclick=async e=>{
+    const inf=e.target.closest('[data-info]');if(inf){e.stopPropagation();openCard(searchLang,inf.dataset.info,{add:true,target});return}
+    const t=e.target.closest('[data-id]');if(!t)return;
+    if(target==='col'){card(searchLang,t.dataset.id).then(c=>{addCol(c,'NM');});return}
+    if(target==='inv'){card(searchLang,t.dataset.id).then(c=>addStockDialog(c));return}
+    if(!rapid){openCard(searchLang,t.dataset.id,{add:true,target});return}
+    if(t.dataset.busy)return;t.dataset.busy='1';
+    try{const c=await card(searchLang,t.dataset.id);if(quickAdd(c,target,searchCond)){mark();const w=t.querySelector('div');const o=w.querySelector('.ok-b');if(o)o.textContent=(+o.textContent.replace(/\D/g,'')+1)+'✔';else w.insertAdjacentHTML('beforeend','<span class="ok-b">1✔</span>')}}catch(err){toast('No se pudo cargar la carta')}
+    delete t.dataset.busy};
 }
-
 /* ================= negociación (dos columnas) ================= */
-let negs=(ls('tv-negs')||[]).map(n=>{if(n.buy||n.sell){n.tin=[...(n.buy||[]),...(n.tin||[])];n.tout=[...(n.sell||[]),...(n.tout||[])];delete n.buy;delete n.sell}n.tin=n.tin||[];n.tout=n.tout||[];n.pBuy=n.pBuy||cfg.buy;n.pTrade=n.pTrade||cfg.trade;return n});let neg=null;
+let negs=(ls('tv-negs')||[]).map(n=>{if(n.buy||n.sell){n.tin=[...(n.buy||[]),...(n.tin||[])];n.tout=[...(n.sell||[]),...(n.tout||[])];delete n.buy;delete n.sell}n.tin=n.tin||[];n.tout=n.tout||[];n.pBuy=n.pBuy||cfg.buy;n.pTrade=n.pTrade||cfg.trade;if(!n.estado)n.estado=n.open?'abierta':'cerrada';if(n.estado!=='abierta'&&!n.closedAt){n.closedAt=n.upd||n.fecha;n.legacy=true}return n});let neg=null;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function saveNegs(){if(neg){neg.upd=Date.now();const i=negs.findIndex(n=>n.id===neg.id);if(i<0)negs.unshift(neg);else negs[i]=neg}ls('tv-negs',negs.slice(0,300));ls('tv-cur',neg?neg.id:null)}
-const blank=name=>({id:uid(),name:name||'Cliente '+(negs.length+1),fecha:Date.now(),open:true,pBuy:cfg.buy,pTrade:cfg.trade,tin:[],tout:[]});
-function newNeg(){neg=blank($('newName').value.trim());$('newName').value='';saveNegs();openNeg(neg.id)}
+function saveNegs(){if(neg){neg.upd=Date.now();const i=negs.findIndex(n=>n.id===neg.id);if(i<0)negs.unshift(neg);else negs[i]=neg}ls('tv-negs',negs);ls('tv-cur',neg?neg.id:null)}
+const blank=(name,cli)=>({id:uid(),name:name||'Mostrador '+(negs.length+1),cli:cli||null,fecha:Date.now(),open:true,estado:'abierta',pBuy:cfg.buy,pTrade:cfg.trade,tin:[],tout:[]});
+function newNeg(then){const nm=$('newName').value.trim();const c=nm?cliByName(nm,true):null;neg=blank(nm,c&&c.id);$('newName').value='';saveNegs();show('neg');openNeg(neg.id);if(then)setTimeout(()=>openSearch(then),60)}
 function openNeg(id){neg=negs.find(n=>n.id===id)||null;if(!neg)return;ls('tv-cur',neg.id);$('negHome').hidden=true;$('negMat').hidden=false;$('matName').value=neg.name;renderMat();window.scrollTo({top:0})}
 function closeNegView(){neg=null;ls('tv-cur',null);$('negMat').hidden=true;$('negHome').hidden=false;renderNegHome()}
-$('newNeg').onclick=newNeg;$('matBack').onclick=()=>{saveNegs();closeNegView()};
+function opTipo(n){return n.tin.length&&n.tout.length?'Cambio':n.tout.length?'Venta':n.tin.length?'Compra':'Vacía'}
+$('newNeg').onclick=()=>newNeg();$('matBack').onclick=()=>{saveNegs();closeNegView()};
 $('matName').addEventListener('input',()=>{if(neg){neg.name=$('matName').value;saveNegs()}});
 function itemVal(it){return it.vmNM*(COND[it.cond]||1)}
 const isTrade=n=>n.tin.length>0&&n.tout.length>0;
 const pctIn=n=>isTrade(n)?n.pTrade:n.pBuy;
-const itemPct=(it,zone,n=neg)=>zone==='tin'?(it.pct??pctIn(n)):(it.pct??100);
-function itemPrice(it,zone,n=neg){if(it.manual!=null)return it.manual;return itemVal(it)*itemPct(it,zone,n)/100}
+const tierPct=(v,n)=>{if(!cfg.tiersOn)return n.pBuy;const m1=pn(cfg.t1m),m2=pn(cfg.t2m);if(m1!=null&&v<=m1)return +cfg.t1p||n.pBuy;if(m2!=null&&v<=m2)return +cfg.t2p||n.pBuy;return n.pBuy};
+const itemPct=(it,zone,n=neg)=>zone==='tin'?(it.pct??(isTrade(n)?n.pTrade:tierPct(itemVal(it),n))):(it.pct??100);
+function itemPrice(it,zone,n=neg){if(it.final!=null)return it.final;if(it.manual!=null)return it.manual;return itemVal(it)*itemPct(it,zone,n)/100}
 function totals(n){const s=(arr,z)=>arr.reduce((a,it)=>a+itemPrice(it,z,n),0),sv=arr=>arr.reduce((a,it)=>a+itemVal(it),0);
   const t={tin:s(n.tin,'tin'),tout:s(n.tout,'tout'),vTin:sv(n.tin),vTout:sv(n.tout)};t.bal=t.tout-t.tin;t.g=(t.vTin-t.tin)+(t.tout-t.vTout);return t}
 const ZMAP={buy:'tin','trade-in':'tin',in:'tin',trade:'tin',sell:'tout','trade-out':'tout',out:'tout'};
@@ -563,27 +656,34 @@ function addToNeg(c,zone,cond,ctx={}){
   neg[z].push({k:uid(),id:c.id,lang:c.lang,name:c.name,set:c.set,num:c.num,img:c.img,vmNM:v.vmNM,cond:cond||'NM',grade:ctx.grade||'',photo:ctx.photo||''});
   saveNegs();closeSheet('sheet');closeSheet('sheet2');show('neg');openNeg(neg.id);toast(z==='tin'?'Añadida a Compro ✔':'Añadida a Vendo ✔');
 }
-function renderMat(){
-  if(!neg)return;const t=totals(neg),tr=isTrade(neg),pk=tr?'pTrade':'pBuy';
-  const slot=(it,z)=>`<button class="dslot" data-it="${esc(it.k)}" data-z="${z}">${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}<span class="vl">vale ${esc(e0(itemVal(it)))}</span><span class="pr">${z==='tin'?'pagas':'cobras'} ${esc(e0(itemPrice(it,z)))}</span><span class="vl">${it.manual!=null?'precio a mano':itemPct(it,z)+'%'}</span></button>`;
+function renderMat(partial){
+  if(!neg)return;const t=totals(neg),tr=isTrade(neg),lk=neg.estado!=='abierta';
+  const slot=(it,z)=>{const cb=z==='tout'?costPreview(it):null;return `<button class="dslot" data-it="${esc(it.k)}" data-z="${z}">${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}<span class="vl">vale ${esc(e0(itemVal(it)))} · ${esc(it.cond)}</span><span class="pr">${z==='tin'?'pagas':'cobras'} ${esc(e0(itemPrice(it,z)))}</span><span class="vl">${lk?(z==='tout'&&it.cost!=null?'coste '+esc(e0(it.cost)):'cerrado'):it.manual!=null?'precio a mano':itemPct(it,z)+'%'}${!lk&&z==='tout'?(cb!=null?' · <span class="stk">en stock</span>':' · sin stock'):''}</span></button>`};
   const icIn='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></svg>',icOut='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20V7M6 13l6-6 6 6M5 4h14"/></svg>';
-  $('deal').innerHTML=`<div class="dcol in"><div class="dh"><i>${icIn}</i><h3>Compro</h3></div><div class="sub">${tr?'Cambio: sus cartas al '+neg.pTrade+'%':'Pagas el '+neg.pBuy+'% de lo que vale'}</div><div class="tot">${esc(e0(t.tin))}</div><div class="dgrid">${neg.tin.map(it=>slot(it,'tin')).join('')}<button class="dadd" data-add="in"><div><span>＋</span>Carta</div></button></div></div>
-  <div class="dcol out"><div class="dh"><i>${icOut}</i><h3>Vendo</h3></div><div class="sub">A precio de mercado</div><div class="tot">${esc(e0(t.tout))}</div><div class="dgrid">${neg.tout.map(it=>slot(it,'tout')).join('')}<button class="dadd" data-add="out"><div><span>＋</span>Carta</div></button></div></div>`;
-  const b=t.bal,cls=Math.abs(b)<.005?'zero':b>0?'get':'pay',n=neg.tin.length+neg.tout.length;
-  $('bill').innerHTML=`<div class="res bal ${cls}"><span class="who">${!n?'Añade cartas':cls==='zero'?'Nadie paga nada':cls==='get'?'💶 Te paga':'💸 Le pagas'}</span><span class="num">${esc(eur(Math.abs(b)))}</span>${n?`<div class="gain ${t.g>=0?'up':'dn'}">${t.g>=0?'Ganas':'Pierdes'} ${esc(eur(Math.abs(t.g)))}</div><div class="k" style="margin-top:2px">${neg.tin.length?`Compras cartas que valen ${esc(e0(t.vTin))} por ${esc(e0(t.tin))}`:''}${neg.tin.length&&neg.tout.length?' · ':''}${neg.tout.length?`vendes por ${esc(e0(t.tout))}`:''}</div>`:''}</div>
-  <div class="acts"><button class="cta" id="bClose">${neg.open?'✅ Cerrar trato':'↺ Reabrir'}</button><button class="ghost" id="bDel">🗑 Borrar</button></div>`;
-  $('bClose').onclick=()=>{neg.open=!neg.open;saveNegs();if(!neg.open){toast('Trato cerrado y guardado ✔');closeNegView()}else renderMat()};
+  const add=z=>lk?'':`<button class="dadd" data-add="${z}"><div><span>＋</span>Carta</div></button>`;
+  const cl=neg.cli?cliGet(neg.cli):null;
+  $('matName').readOnly=lk;
+  $('deal').innerHTML=`${lk?`<div class="lock" style="grid-column:1/-1">🔒 Operación ${esc(neg.estado)} el ${esc(new Date(neg.closedAt||neg.voidAt||neg.fecha).toLocaleString('es-ES'))}${neg.pago?' · '+esc(PAGO[neg.pago.metodo]||neg.pago.metodo):''}${neg.legacy?' · anterior al inventario':''}</div>`:''}${cl?`<div class="k" style="grid-column:1/-1">👤 ${esc(cl.name)}${cl.credit?` · crédito en tienda ${esc(eur(cl.credit))}`:''}</div>`:''}<div class="dcol in"><div class="dh"><i>${icIn}</i><h3>Entra</h3></div><div class="sub">${tr?'Cambio: sus cartas al '+neg.pTrade+'%':cfg.tiersOn?'Compra por tramos de valor':'Compra al '+neg.pBuy+'% de lo que vale'}</div><div class="tot">${esc(e0(t.tin))}</div><div class="dgrid">${neg.tin.map(it=>slot(it,'tin')).join('')}${add('in')}</div></div>
+  <div class="dcol out"><div class="dh"><i>${icOut}</i><h3>Sale</h3></div><div class="sub">Venta desde tu stock</div><div class="tot">${esc(e0(t.tout))}</div><div class="dgrid">${neg.tout.map(it=>slot(it,'tout')).join('')}${add('out')}</div></div>`;
+  if(partial)return;
+  const b=t.bal,cls=Math.abs(b)<.005?'zero':b>0?'get':'pay',n=neg.tin.length+neg.tout.length,mr=realMargin(neg);
+  $('bill').innerHTML=`<div class="res bal ${cls}"><span class="who">${!n?'Añade cartas':cls==='zero'?'Nadie paga nada':cls==='get'?'💶 Te paga':'💸 Le pagas'}</span><span class="num">${esc(eur(Math.abs(b)))}</span>${n?`${mr.n?`<div class="gain ${mr.m>=0?'up':'dn'}">Margen real ${esc(eur(mr.m))}${mr.miss?` <span class="k">(${mr.miss} sin coste)</span>`:''}</div>`:''}${neg.tin.length?`<div class="k" style="margin-top:2px">Compras por ${esc(e0(t.tin))} cartas que valen ${esc(e0(t.vTin))} · margen esperado ${esc(e0(t.vTin-t.tin))}</div>`:''}`:''}</div>
+  <div class="acts">${neg.estado==='abierta'?`<button class="cta" id="bClose" ${n?'':'disabled'}>✅ Cerrar operación</button><button class="ghost" id="bDel">🗑 Borrar</button>`:neg.estado==='cerrada'&&!neg.legacy?`<button class="ghost" id="bVoid" style="grid-column:1/-1">↩︎ Anular operación</button>`:''}</div>`;
+  const bc=$('bClose');if(bc)bc.onclick=()=>closeDialog(neg);
+  const bv=$('bVoid');if(bv)bv.onclick=e=>{const x=e.currentTarget;if(x.dataset.s!=='1'){x.dataset.s='1';x.textContent='¿Anular? Se deshacen stock y crédito. Pulsa otra vez';setTimeout(()=>{x.dataset.s='';x.textContent='↩︎ Anular operación'},4000);return}const r=voidOp(neg);if(r!==true){toast(r);return}toast('Operación anulada');renderMat()};
   $('matCopy').onclick=()=>copy(negText(neg));
-  $('bDel').onclick=e=>{const x=e.currentTarget;if(x.dataset.s!=='1'){x.dataset.s='1';x.textContent='¿Seguro?';setTimeout(()=>{x.dataset.s='';x.textContent='🗑 Borrar'},3000);return}negs=negs.filter(m=>m.id!==neg.id);neg=null;ls('tv-negs',negs);closeNegView();toast('Borrada')};
+  const bd=$('bDel');if(bd)bd.onclick=e=>{const x=e.currentTarget;if(x.dataset.s!=='1'){x.dataset.s='1';x.textContent='¿Seguro?';setTimeout(()=>{x.dataset.s='';x.textContent='🗑 Borrar'},3000);return}negs=negs.filter(m=>m.id!==neg.id);neg=null;ls('tv-negs',negs);closeNegView();toast('Borrada')};
 }
 $('deal').addEventListener('input',e=>{const r=e.target.closest('[data-pk]');if(!r)return;neg[r.dataset.pk]=+r.value;r.previousElementSibling.querySelector('b').textContent=r.value+'%';clearTimeout(renderMat.t);renderMat.t=setTimeout(()=>{saveNegs();renderMat()},150)});
 $('deal').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){openSearch(a.dataset.add);return}const s=e.target.closest('[data-it]');if(s)editItem(s.dataset.z,s.dataset.it)});
 function editItem(z,k){
   const it=neg[z].find(x=>x.k===k);if(!it)return;
+  if(neg.estado!=='abierta'){openCard(it.lang,it.id,{add:false,cond:it.cond,grade:it.grade});return}
   const pane=openSheet('');
   const draw=()=>{const v=itemVal(it),p=itemPrice(it,z);
-    pane.innerHTML=`<div class="hd"><h2>${z==='tin'?'Compro':'Vendo'}</h2><button class="ico" data-close>✕</button></div>
+    pane.innerHTML=`<div class="hd"><h2>${z==='tin'?'Entra':'Sale'}</h2><button class="ico" data-close>✕</button></div>
     <div class="found"><div>${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang},{photo:it.photo,grade:it.grade})}</div><div><b style="font:700 18px Poppins">${esc(it.name)}</b><div class="k">${esc(it.set)} · #${esc(it.num)}</div><div class="k" style="margin-top:8px">${z==='tin'?'Le pagas':'Te paga'} (${it.manual!=null?'a mano':itemPct(it,z)+'%'})</div><div class="num" style="font-size:32px">${esc(eur(p))}</div><div class="k">vale ${esc(eur(v))}</div></div></div>
+    ${z==='tin'?(()=>{const cc=ls('tv-c:'+it.lang+':'+it.id);return cc?advBox(buyAdvice(cc,value(cc,it.cond),p)):''})():''}
     <div class="k" style="margin-top:12px">Estado</div><div class="conds" id="eCond">${Object.keys(COND).map(c=>`<button data-c="${c}" aria-pressed="${c===it.cond}">${c}</button>`).join('')}</div>
     <div class="k" style="margin-top:12px">${z==='tin'?'Le pagas el':'Se la vendes al'} <b style="color:var(--ink);font:800 20px Poppins" id="ePctV">${itemPct(it,z)}%</b> de lo que vale</div><input type="range" id="ePct" min="${z==='tin'?50:70}" max="${z==='tin'?100:120}" step="5" value="${itemPct(it,z)}">
     <label style="margin-top:12px">O pon un precio exacto €<input id="eMan" inputmode="decimal" value="${it.manual!=null?String(it.manual).replace('.',','):''}" placeholder="${esc(e0(itemPrice({...it,manual:null},z)))}"></label>
@@ -596,27 +696,33 @@ function editItem(z,k){
   };draw();
 }
 function negText(n){const t=totals(n);const L=(arr,z)=>arr.map(it=>`  • ${it.name} #${it.num} (${it.cond}) — ${eur(itemPrice(it,z,n))}`).join('\n')||'  —';
-return `🤝 TCG VALUE · TRATO
+return `🤝 TCG VALUE · ${opTipo(n).toUpperCase()}
 ${n.name} · ${new Date(n.fecha).toLocaleString('es-ES')}
 ━━━━━━━━━━━━━━━━━━━━━━
-COMPRO: ${eur(t.tin)}
+ENTRA: ${eur(t.tin)}
 ${L(n.tin,'tin')}
-VENDO: ${eur(t.tout)}
+SALE: ${eur(t.tout)}
 ${L(n.tout,'tout')}
 ━━━━━━━━━━━━━━━━━━━━━━
 ${t.bal>=0?'💶 TE PAGA':'💸 LE PAGAS'}: ${eur(Math.abs(t.bal))}
-📈 Ganas: ${eur(t.g)}`}
+${n.pago?'Pago: '+(PAGO[n.pago.metodo]||n.pago.metodo):''}`}
+let negF='abierta';
 function renderNegHome(){
+  const ab=negs.filter(n=>n.estado==='abierta').length;
+  $('negF').innerHTML=[['abierta','Abiertas'+(ab?' ('+ab+')':'')],['cerrada','Cerradas'],['anulada','Anuladas'],['todas','Todas']].map(([v,l])=>`<button class="chip" data-nf="${v}" aria-pressed="${v===negF}">${l}</button>`).join('');
+  $('cliDl').innerHTML=clis.map(c=>`<option value="${esc(c.name)}">`).join('');
+  const L=negs.filter(n=>negF==='todas'||n.estado===negF).sort((a,b)=>(b.closedAt||b.upd||b.fecha)-(a.closedAt||a.upd||a.fecha));
   $('negCount').textContent=negs.length?negs.length+' en total':'';
-  $('negList').innerHTML=negs.length?negs.slice().sort((a,b)=>(b.upd||b.fecha)-(a.upd||a.fecha)).map(n=>{const t=totals(n),c=n.tin.length+n.tout.length;return `<button class="nrow" data-n="${esc(n.id)}"><span><b>${esc(n.name)}</b><br><span class="k">${new Date(n.fecha).toLocaleDateString('es-ES')} · ${c} carta${c===1?'':'s'} · <span class="pill ${n.open?'open':'done'}">${n.open?'abierto':'cerrado'}</span></span></span><span class="r"><span class="num" style="font-size:18px">${esc(eur(Math.abs(t.bal)))}</span><br><span class="k">${t.bal>=0?'te paga':'le pagas'}</span></span></button>`}).join(''):'<div class="empty"><b>Aún no hay tratos</b>Pulsa «Empezar» cuando llegue un cliente.</div>';
+  $('negList').innerHTML=L.length?L.slice(0,200).map(n=>{const t=totals(n),c=n.tin.length+n.tout.length;return `<button class="nrow" data-n="${esc(n.id)}"><span><b>${esc(n.name)}</b><br><span class="k">${new Date(n.closedAt||n.fecha).toLocaleDateString('es-ES')} · ${esc(opTipo(n))} · ${c} carta${c===1?'':'s'} · <span class="pill ${n.estado==='abierta'?'open':n.estado==='anulada'?'void':'done'}">${esc(n.estado)}</span></span></span><span class="r"><span class="num" style="font-size:18px">${esc(eur(Math.abs(t.bal)))}</span><br><span class="k">${t.bal>=0?'te paga':'le pagas'}</span></span></button>`}).join(''):`<div class="empty"><b>${negF==='abierta'?'No hay operaciones abiertas':'Nada por aquí'}</b>Pulsa «Empezar» cuando llegue un cliente.</div>`;
 }
+$('negF').onclick=e=>{const b=e.target.closest('[data-nf]');if(b){negF=b.dataset.nf;renderNegHome()}};
 $('negList').onclick=e=>{const r=e.target.closest('[data-n]');if(r)openNeg(r.dataset.n)};
 
 /* ================= escáner en vivo ================= */
 let stream=null,worker=null,scanning=false,scanBusy=false,scanTimer=null,scanTarget=null,scanLangSel='auto',setsCache={};
 function scanStatus(t){$('scanSt').textContent=t}
 async function startCam(){
-  $('scanTarget').textContent=scanTarget?({buy:'→ Compro',sell:'→ Vendo','trade-in':'→ Tradeo (él da)','trade-out':'→ Tradeo (tú das)',col:'→ Colección'}[scanTarget]||''):'';
+  $('scanTarget').textContent=scanTarget?({buy:'→ Compro',sell:'→ Vendo','trade-in':'→ Tradeo (él da)','trade-out':'→ Tradeo (tú das)',col:'→ Colección',inv:'→ Stock',in:'→ Entra',out:'→ Sale'}[scanTarget]||''):'';
   drawScanLang();
   if(stream){scanning=true;loop();return}
   const off=$('camOff');off.hidden=true;
@@ -688,7 +794,7 @@ function showFound(cands,grade,photo,numTxt){
   ${cands.length>1?`<p class="mini">¿No es esta? Otras con el mismo número:</p><div class="grid">${cands.slice(1,7).map(x=>`<button class="tile" data-alt="${esc(x.id)}" data-l="${esc(x.lang)}">${art(x)}<div class="n">${esc(x.name)}</div><div class="m">${esc(x.set)}</div></button>`).join('')}</div>`:''}</div>`;
   const ctx={grade,photo:''};
   $('scanRes').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>addToNeg(c,b.dataset.z,'NM',ctx));
-  const t=$('fAddT');if(t)t.onclick=()=>{if(scanTarget==='col'){addCol(c,'NM');}else addToNeg(c,scanTarget,'NM',{...ctx,target:scanTarget})};
+  const t=$('fAddT');if(t)t.onclick=()=>{if(scanTarget==='inv'){addStockDialog(c);}else if(scanTarget==='col'){addCol(c,'NM');}else addToNeg(c,scanTarget,'NM',{...ctx,target:scanTarget})};
   $('fOpen').onclick=()=>openCard(c.lang,c.id,{grade});
   $('scanRes').querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>{const x=cands.find(y=>y.id===b.dataset.alt);if(x)showFound([x,...cands.filter(y=>y!==x)],grade,photo,numTxt)});
 }
@@ -777,55 +883,322 @@ function itemSheet(x){const pane=openSheet(`<div class="hd"><h2>${esc(x.name)}</
 function renderSel(){const sv=sel;$('colBody').innerHTML=`<div class="box"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px"><label style="grid-column:1/-1">Producto<input id="sNom" placeholder="Booster Box Prismatic Evolutions"></label><label>Cantidad<input id="sCan" inputmode="numeric" value="1"></label><label>Pagaste (cada uno) €<input id="sPag" inputmode="decimal"></label><label>Vale ahora (cada uno) €<input id="sVal" inputmode="decimal" placeholder="opcional"></label></div><button class="cta" id="sAdd" style="width:100%;margin-top:12px">➕ Añadir</button></div><div class="box" style="margin-top:12px">${sv.length?sv.map((x,i)=>{const q=+x.cantidad||1,v=(pn(x.valor)||pn(x.pagado)||0)*q,pg=(pn(x.pagado)||0)*q;return `<div class="srow"><div><b>${esc(x.nombre)}</b><div class="k">${q} × ${esc(eur(pn(x.valor)||pn(x.pagado)))} · pagaste ${esc(eur(pg))}</div></div><div style="text-align:right"><span class="num">${esc(eur(v))}</span><div class="k ${v-pg>=0?'up':'dn'}">${v-pg>=0?'+':''}${esc(eur(v-pg))}</div></div><button class="ico" data-sd="${i}">✕</button></div>`}).join(''):'<p class="mini" style="margin:0">Aún no has añadido producto sellado.</p>'}</div>`;
   $('sAdd').onclick=()=>{const d={nombre:$('sNom').value.trim(),cantidad:Math.max(1,parseInt($('sCan').value)||1),pagado:$('sPag').value,valor:$('sVal').value};if(!d.nombre)return toast('Pon el nombre');sel.unshift(d);ls('tv-sel',sel);renderCol()}}
 
-/* ================= resumen (contabilidad) ================= */
-let resPer='hoy';
-function renderRes(){
-  $('resPer').innerHTML=[['hoy','Hoy'],['7','7 días'],['30','30 días'],['todo','Todo']].map(([v,l])=>`<button class="chip" data-p="${v}" aria-pressed="${v===resPer}">${l}</button>`).join('');
-  const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
-  const from=resPer==='hoy'?d0:resPer==='todo'?0:d0-(+resPer-1)*864e5;
-  const ns=negs.filter(n=>(n.fecha||0)>=from&&(n.tin.length+n.tout.length));
-  if(!ns.length){$('resBody').innerHTML='<div class="empty"><b>Sin movimientos</b>Aquí verás lo que compras, vendes y tradeas cada día.</div>';return}
-  const days={};ns.forEach(n=>{const k=new Date(n.fecha).toISOString().slice(0,10);(days[k]=days[k]||[]).push(n)});
-  const G={cob:0,pag:0,g:0,inN:0,outN:0};
-  const html=Object.keys(days).sort().reverse().map(k=>{const D={cob:0,pag:0,g:0,ins:[],outs:[]};days[k].forEach(n=>{const t=totals(n);if(t.bal>0)D.cob+=t.bal;else D.pag-=t.bal;D.g+=t.g;
-      n.tin.forEach(it=>D.ins.push([it,isTrade(n)?'Cambio (entra)':'Comprada',itemPrice(it,'tin',n)]));
-      n.tout.forEach(it=>D.outs.push([it,isTrade(n)?'Cambio (sale)':'Vendida',itemPrice(it,'tout',n)]))});
-    G.cob+=D.cob;G.pag+=D.pag;G.g+=D.g;G.inN+=D.ins.length;G.outN+=D.outs.length;
-    const row=([it,l,p])=>`<div class="mv">${art({name:it.name,set:it.set,num:it.num,img:it.img,lang:it.lang})}<span><b>${esc(it.name)}</b><span class="k" style="display:block">${l} · ${esc(it.set)} #${esc(it.num)} · ${esc(it.cond)}</span></span><span class="num">${esc(e0(p))}</span></div>`;
-    return `<div class="day"><h3><span>${new Date(k+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</span><span class="${D.g>=0?'up':'dn'}">${D.g>=0?'+':''}${esc(e0(D.g))}</span></h3>
-    <div class="k4"><div><span class="k">Entran</span><span class="num">${D.ins.length}</span></div><div><span class="k">Salen</span><span class="num">${D.outs.length}</span></div><div><span class="k">Cobrado</span><span class="num up">${esc(e0(D.cob))}</span></div><div><span class="k">Pagado</span><span class="num dn">${esc(e0(D.pag))}</span></div></div>
-    ${D.ins.length?`<div class="k" style="margin-top:6px">⬅️ Te han entrado</div>${D.ins.map(row).join('')}`:''}${D.outs.length?`<div class="k" style="margin-top:10px">➡️ Te han salido</div>${D.outs.map(row).join('')}`:''}
-    <p class="mini">${days[k].length} negociaci${days[k].length>1?'ones':'ón'} · caja ${D.cob-D.pag>=0?'+':''}${esc(eur(D.cob-D.pag))} · beneficio estimado ${esc(eur(D.g))}</p></div>`}).join('');
-  $('resBody').innerHTML=`<div class="hero" style="padding:18px;margin-bottom:12px"><div class="k">Beneficio estimado</div><div class="num ${G.g>=0?'up':'dn'}" style="font-size:clamp(38px,10vw,52px)">${G.g>=0?'+':''}${esc(eur(G.g))}</div><div class="k">Caja: ${G.cob-G.pag>=0?'+':''}${esc(eur(G.cob-G.pag))} · ${G.inN} cartas entran · ${G.outN} salen</div></div>`+html;
-  renderRes.txt=`📊 TCG VALUE · RESUMEN (${resPer})\nBeneficio estimado: ${eur(G.g)}\nCaja: ${eur(G.cob-G.pag)} (cobrado ${eur(G.cob)} · pagado ${eur(G.pag)})\nCartas: ${G.inN} entran · ${G.outN} salen`;
-}
-$('resPer').onclick=e=>{const b=e.target.closest('[data-p]');if(b){resPer=b.dataset.p;renderRes()}};
-$('resCopy').onclick=()=>copy(renderRes.txt||'');
-
 /* ================= ajustes ================= */
 const pctTxt=k=>k==='buy'?`${cfg.buy}% · ganas un ${100-cfg.buy}%`:`${cfg.trade}% · ganas un ${100-cfg.trade}%`;
 function fillCfg(){[['cfBuy','buy'],['cfTrade','trade']].forEach(([id,k])=>{$(id).value=cfg[k];$(id+'V').textContent=pctTxt(k)});$('cfFee').value=cfg.fee;$('cfEnv').value=cfg.env;$('cfGc').value=cfg.gEnv??'25';$('cfFx').value=cfg.fx;
+  $('cfTiers').checked=!!cfg.tiersOn;$('cfTierBox').hidden=!cfg.tiersOn;$('cfT1m').value=cfg.t1m;$('cfT1p').value=cfg.t1p;$('cfT2m').value=cfg.t2m;$('cfT2p').value=cfg.t2p;$('cfOld').value=cfg.old;
   $('cfLangs').innerHTML=Object.keys(LANG).slice(0,5).map(l=>`<button class="chip" data-o="${l}" aria-pressed="${cfg.langs.includes(l)}">${FL[l]} ${LANG[l]}</button>`).join('');
   $('cfDonde').innerHTML=DONDE.map(d=>`<button class="chip" data-o="${esc(d)}" aria-pressed="${cfg.donde.includes(d)}">${esc(d)}</button>`).join('')}
 [['cfBuy','buy'],['cfTrade','trade']].forEach(([id,k])=>$(id).addEventListener('input',()=>{cfg[k]=+$(id).value;$(id+'V').textContent=pctTxt(k);saveCfg()}));
 cfg.sell=100;
-[['cfFee','fee'],['cfEnv','env'],['cfGc','gEnv'],['cfFx','fx']].forEach(([id,k])=>$(id).addEventListener('change',()=>{cfg[k]=$(id).value;saveCfg();toast('Guardado ✔')}));
+[['cfFee','fee'],['cfEnv','env'],['cfGc','gEnv'],['cfFx','fx'],['cfT1m','t1m'],['cfT1p','t1p'],['cfT2m','t2m'],['cfT2p','t2p'],['cfOld','old']].forEach(([id,k])=>$(id).addEventListener('change',()=>{cfg[k]=$(id).value;saveCfg();toast('Guardado ✔')}));
 [['cfLangs','langs'],['cfDonde','donde']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const v=b.dataset.o;cfg[k]=cfg[k].includes(v)?cfg[k].filter(x=>x!==v):[...cfg[k],v];if(k==='langs'&&!cfg.langs.length)cfg.langs=['en'];saveCfg();fillCfg()}));
 $('reOb').onclick=()=>onboarding(0);
-$('bkOut').onclick=()=>copy(JSON.stringify({v:3,cfg,negs,col,sel}));
-$('bkIn').onclick=()=>{const t=$('bkTxt');if(t.hidden){t.hidden=false;t.focus();toast('Pega la copia y vuelve a pulsar');return}try{const d=JSON.parse(t.value);if(d.cfg)cfg={...cfg,...d.cfg};if(Array.isArray(d.negs))negs=d.negs;if(Array.isArray(d.col))col=d.col;if(Array.isArray(d.sel))sel=d.sel;saveCfg();ls('tv-negs',negs);ls('tv-col2',col);ls('tv-sel',sel);t.value='';t.hidden=true;fillCfg();renderNegHome();toast('Copia recuperada ✔')}catch(e){toast('Ese texto no es una copia válida')}};
+$('cfTiers').onchange=()=>{cfg.tiersOn=$('cfTiers').checked;saveCfg();fillCfg()};
+$('bkOut').onclick=()=>copy(JSON.stringify({v:4,cfg,negs,col,sel,inv,movs,clis,gastos}));
+$('bkIn').onclick=()=>{const t=$('bkTxt');if(t.hidden){t.hidden=false;t.focus();toast('Pega la copia y vuelve a pulsar');return}try{const d=JSON.parse(t.value);if(d.cfg)cfg={...cfg,...d.cfg};if(Array.isArray(d.negs))negs=d.negs;if(Array.isArray(d.col))col=d.col;if(Array.isArray(d.sel))sel=d.sel;if(Array.isArray(d.inv))inv=d.inv;if(Array.isArray(d.movs))movs=d.movs;if(Array.isArray(d.clis))clis=d.clis;if(Array.isArray(d.gastos)){gastos=d.gastos;saveGastos()}saveErp();saveCfg();ls('tv-negs',negs);ls('tv-col2',col);ls('tv-sel',sel);t.value='';t.hidden=true;fillCfg();renderNegHome();toast('Copia recuperada ✔')}catch(e){toast('Ese texto no es una copia válida')}};
+
+/* ================= ERP: stock, clientes, operaciones ================= */
+let inv=ls('tv-inv')||[],movs=ls('tv-movs')||[],clis=ls('tv-cli')||[];
+function saveErp(){ls('tv-inv',inv);ls('tv-movs',movs);ls('tv-cli',clis)}
+const PAGO={efectivo:'Efectivo',tarjeta:'Tarjeta',bizum:'Bizum',credito:'Crédito en tienda',ninguno:'Sin pago'};
+const DAY=864e5;
+const daysIn=l=>Math.floor((Date.now()-l.at)/DAY);
+const cliGet=id=>clis.find(c=>c.id===id)||null;
+function cliByName(name,create){const k=name.trim().toLowerCase();let c=clis.find(x=>x.name.trim().toLowerCase()===k);if(!c&&create){c={id:uid(),name:name.trim(),tel:'',email:'',notas:'',credit:0,at:Date.now()};clis.push(c);saveErp()}return c}
+const lotMkt=l=>l.mkt!=null?l.mkt:(l.vmNM||0)*(COND[l.cond]||1);
+const lotKind=l=>l.kind==='sellado'?'sellado':l.grade?'gradeada':'suelta';
+const lotSell=l=>l.sellPrice!=null?l.sellPrice:lotMkt(l);
+const lotCard=l=>({name:l.name,set:l.set,num:l.num,img:l.img,lang:l.lang});
+function stockOf(id,lang){return inv.filter(l=>l.cardId===id&&l.lang===lang).reduce((a,l)=>a+l.qty,0)}
+function stockSearch(q){const w=q.toLowerCase().split(/\s+/).filter(Boolean);return inv.filter(l=>l.qty>0&&w.every(x=>(l.name+' '+l.set+' '+l.num).toLowerCase().includes(x)))}
+function invRow(l,attr='data-lot'){const m=lotSell(l)-l.cost;return `<button class="irow" ${attr}="${esc(l.id)}">${art(lotCard(l),{grade:l.grade})}<span><b>${esc(l.name)}</b><span class="k">${l.kind==='sellado'?'📦 Sellado':`${FL[l.lang]||''} ${esc(l.set)} #${esc(l.num)} · ${l.grade?'🏅 '+esc(l.grade):esc(l.cond)}`} · ${l.qty} ud · ${daysIn(l)} d</span></span><span class="r"><span class="num">${esc(e0(lotSell(l)))}</span><br><span class="k ${m>=0?'up':'dn'}">coste ${esc(e0(l.cost))}</span></span></button>`}
+// coste de una carta que sale (sin tocar nada): el lote elegido o el más antiguo de esa carta
+function pickLot(it,used={}){const free=l=>l.qty-(used[l.id]||0)>0;
+  if(it.lot){const l=inv.find(x=>x.id===it.lot);if(l&&free(l))return l}
+  const c=inv.filter(l=>l.cardId===it.id&&l.lang===it.lang&&free(l)).sort((a,b)=>(a.cond===it.cond?0:1)-(b.cond===it.cond?0:1)||a.at-b.at);return c[0]||null}
+function costPreview(it){if(it.cost!==undefined)return it.cost;const l=pickLot(it);return l?l.cost:null}
+function realMargin(n){let m=0,k=0,miss=0;const used={};
+  n.tout.forEach(it=>{let c;if(n.estado!=='abierta'){c=it.cost}else{const l=pickLot(it,used);if(l){used[l.id]=(used[l.id]||0)+1;c=l.cost}else c=null}
+    if(c==null){miss++;return}m+=itemPrice(it,'tout',n)-c;k++});return {m,n:k,miss}}
+function newItem(c,cond,extra={}){const v=value(c,'NM');if(!v)return null;return {k:uid(),id:c.id,lang:c.lang,name:c.name,set:c.set,num:c.num,img:c.img,vmNM:v.vmNM,cond:cond||'NM',grade:'',photo:'',...extra}}
+function openNegOrNew(){if(!neg||neg.estado!=='abierta'){const o=negs.find(n=>n.estado==='abierta'&&n.id===ls('tv-cur'));neg=o||blank();saveNegs()}return neg}
+function quickAdd(c,target,cond){const it=newItem(c,cond);if(!it){toast('Esta carta no tiene precio');return false}
+  const n=openNegOrNew(),z=ZMAP[target]||'tin';
+  if(z==='tout'){const l=inv.filter(x=>x.cardId===c.id&&x.lang===c.lang&&x.qty>0&&x.sellPrice!=null)[0];if(l){it.manual=l.sellPrice;it.lot=l.id;it.cond=l.cond}}
+  n[z].push(it);saveNegs();if(view==='neg'&&!$('negMat').hidden)renderMat();return true}
+function sellFromLot(l,go){const n=openNegOrNew();const inUse=n.tout.filter(it=>it.lot===l.id).length;if(inUse>=l.qty){toast('Ya has puesto todas las unidades de este lote');return false}
+  n.tout.push({k:uid(),id:l.cardId,lang:l.lang,name:l.name,set:l.set,num:l.num,img:l.img,vmNM:l.mkt!=null?l.mkt:l.vmNM,cond:l.mkt!=null?'NM':l.cond,grade:l.grade||'',photo:'',lot:l.id,manual:l.sellPrice!=null?l.sellPrice:null});
+  saveNegs();toast('Añadida a la operación ✔');if(go){closeSheet();closeSheet('sheet2');show('neg');openNeg(n.id)}else if(view==='neg'&&!$('negMat').hidden)renderMat();return true}
+
+/* cerrar: forma de pago, congelar precios, mover stock y crédito */
+function closeDialog(n){
+  const t=totals(n),b=t.bal,cl=n.cli?cliGet(n.cli):null;let met=Math.abs(b)<.005?'ninguno':'efectivo';
+  const noStock=(()=>{const used={};return n.tout.filter(it=>{const l=pickLot(it,used);if(l){used[l.id]=(used[l.id]||0)+1;return false}return true})})();
+  const pane=openSheet('');
+  const draw=()=>{const opts=Math.abs(b)<.005?[['ninguno','Sin pago']]:b>0?[['efectivo','💶 Efectivo'],['tarjeta','💳 Tarjeta'],['bizum','📱 Bizum'],['credito','🎟 Usar crédito']]:[['efectivo','💶 Efectivo'],['credito','🎟 Crédito en tienda'],['bizum','📱 Bizum'],['tarjeta','💳 Transferencia/tarjeta']];
+    const credOk=b>0?(cl&&cl.credit>=b-.005):!!cl;
+    pane.innerHTML=`<div class="hd"><h2>Cerrar ${esc(opTipo(n).toLowerCase())}</h2><button class="ico" data-close>✕</button></div>
+    <div class="res bal ${Math.abs(b)<.005?'zero':b>0?'get':'pay'}" style="margin-top:0"><span class="who">${Math.abs(b)<.005?'Nadie paga nada':b>0?'El cliente te paga':'Le pagas al cliente'}</span><span class="num">${esc(eur(Math.abs(b)))}</span></div>
+    <div class="k">¿Cómo se paga?</div><div class="paym">${opts.map(([v,l])=>`<button data-m="${v}" aria-pressed="${v===met}" ${v==='credito'&&!credOk?'disabled':''}>${l}</button>`).join('')}</div>
+    ${!cl&&Math.abs(b)>=.005?'<p class="mini">Para usar crédito en tienda, pon un cliente en la operación.</p>':''}${cl&&b>0?`<p class="mini">Crédito disponible de ${esc(cl.name)}: ${esc(eur(cl.credit))}</p>`:''}
+    ${noStock.length?`<div class="verdict mid" style="margin-top:12px"><h3>⚠️ ${noStock.length} carta${noStock.length>1?'s':''} sin stock registrado</h3><p>${noStock.map(it=>esc(it.name+' #'+it.num)).join(', ')}. Se venderán sin coste, así que su margen no contará.</p></div>`:''}
+    <p class="mini">Al cerrar: las cartas que entran pasan a tu stock con su coste, las que salen se descuentan y la operación queda bloqueada. Si hay un error se puede anular.</p>
+    <button class="cta" id="cDo" style="width:100%;margin-top:6px">✅ Cerrar y guardar</button>`;
+    pane.querySelector('.paym').onclick=e=>{const x=e.target.closest('[data-m]');if(x&&!x.disabled){met=x.dataset.m;draw()}};
+    pane.querySelector('#cDo').onclick=()=>{closeOp(n,met);closeSheet();toast('Operación cerrada ✔');closeNegView()};
+  };draw();
+}
+function closeOp(n,met){
+  const now=Date.now(),t=totals(n);
+  const r2=x=>Math.round(x*100)/100;n.tin.forEach(it=>it.final=r2(itemPrice(it,'tin',n)));n.tout.forEach(it=>it.final=r2(itemPrice(it,'tout',n)));
+  n.tin.forEach(it=>{const l={id:uid(),at:now,op:n.id,cardId:it.id,lang:it.lang,name:it.name,set:it.set,num:it.num,img:it.img,cond:it.cond,grade:it.grade||'',qty:1,qty0:1,cost:it.final,vmNM:it.vmNM,vmAt:now,vmPrev:null,sellPrice:null};inv.push(l);it.lotIn=l.id;
+    movs.push({id:uid(),t:now,tipo:'entrada',op:n.id,lot:l.id,qty:1,cost:it.final,price:it.final})});
+  const used={};n.tout.forEach(it=>{const l=pickLot(it,used);if(l){l.qty--;it.cost=l.cost;it.lotOut=l.id;movs.push({id:uid(),t:now,tipo:'salida',op:n.id,lot:l.id,qty:1,cost:l.cost,price:it.final})}else{it.cost=null;movs.push({id:uid(),t:now,tipo:'salida',op:n.id,lot:null,qty:1,cost:null,price:it.final,card:it.id})}});
+  if(met==='credito'&&n.cli){const c=cliGet(n.cli);const d=-t.bal;c.credit=Math.round((c.credit+d)*100)/100;movs.push({id:uid(),t:now,tipo:'credito',op:n.id,cli:c.id,importe:d})}
+  n.pago={metodo:met,importe:t.bal};n.open=false;n.estado='cerrada';n.closedAt=now;
+  saveErp();saveNegs();
+}
+function voidOp(n){
+  const ms=movs.filter(m=>m.op===n.id&&!m.anulado);
+  for(const m of ms)if(m.tipo==='entrada'){const l=inv.find(x=>x.id===m.lot);if(!l||l.qty<m.qty)return 'No se puede anular: alguna carta que entró ya se ha vendido. Anula antes esa venta.'}
+  const cm=ms.find(m=>m.tipo==='credito');if(cm){const c=cliGet(cm.cli);if(c&&c.credit-cm.importe<-.005)return 'No se puede anular: el cliente ya ha gastado ese crédito.'}
+  const now=Date.now();
+  ms.forEach(m=>{m.anulado=now;if(m.tipo==='entrada'){const l=inv.find(x=>x.id===m.lot);l.qty-=m.qty}else if(m.tipo==='salida'&&m.lot){const l=inv.find(x=>x.id===m.lot);if(l)l.qty+=m.qty}else if(m.tipo==='credito'){const c=cliGet(m.cli);if(c)c.credit=Math.round((c.credit-m.importe)*100)/100}
+    movs.push({id:uid(),t:now,tipo:'anulacion',op:n.id,ref:m.id,lot:m.lot||null,qty:m.qty||0})});
+  n.estado='anulada';n.voidAt=now;saveErp();saveNegs();return true;
+}
+
+/* alta manual de stock */
+function addStockDialog(c){
+  const v0=value(c,'NM');const st={cond:'NM',qty:1,cost:'',sell:'',co:'',nota:10,mkt:''};const pane=openSheet('');
+  const gradMkt=()=>!v0||!st.co?null:st.nota>=10&&v0.g10?v0.g10:st.nota>=9&&v0.g9?v0.g9:null;
+  const draw=()=>{const v=value(c,st.cond);
+    pane.innerHTML=`<div class="hd"><h2>Añadir a tu stock</h2><button class="ico" data-close>✕</button></div>
+    <div class="found"><div>${art(c)}</div><div><b style="font:700 18px Poppins">${esc(c.name)}</b><div class="k">${esc(c.set)} · #${esc(c.num)}</div><div class="k" style="margin-top:8px">Vale hoy (${st.cond})</div><div class="num" style="font-size:28px">${esc(e0(v&&v.vm))}</div><div class="k">${stockOf(c.id,c.lang)} en stock ahora</div></div></div>
+    <div class="k" style="margin-top:12px">Estado</div><div class="conds" id="aC">${Object.keys(COND).map(k=>`<button data-c="${k}" aria-pressed="${st.cond===k}">${k}</button>`).join('')}</div>
+    <div class="k" style="margin-top:12px">Gradeo</div><div class="conds" id="aG">${[['','Sin gradear'],['PSA','PSA'],['BGS','BGS'],['CGC','CGC']].map(([x,t])=>`<button data-g="${x}" aria-pressed="${st.co===x}">${t}</button>`).join('')}</div>
+    ${st.co?`<div class="conds" id="aN" style="margin-top:6px">${[10,9.5,9,8.5,8,7,6].map(n=>`<button data-n="${n}" aria-pressed="${st.nota===n}">${String(n).replace('.',',')}</button>`).join('')}</div><label style="margin-top:8px">Valor de mercado de la gradeada €<input id="aM" inputmode="decimal" value="${esc(st.mkt)}" placeholder="${esc(gradMkt()!=null?String(gradMkt().toFixed(2)).replace('.',','):'pon el valor')}"></label>`:''}
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px"><label>Unidades<input id="aQ" inputmode="numeric" value="${st.qty}"></label><label>Coste/ud €<input id="aK" inputmode="decimal" value="${esc(st.cost)}" placeholder="${esc(v?(v.vm*cfg.buy/100).toFixed(2).replace('.',','):'')}"></label><label>Venta/ud €<input id="aS" inputmode="decimal" value="${esc(st.sell)}" placeholder="mercado"></label></div>
+    <p class="mini">Si no pones coste, uso el que pagarías hoy con tu % de compra.</p>
+    <button class="cta" id="aOk" style="width:100%;margin-top:6px">＋ Añadir al stock</button>`;
+    const keep=()=>{st.qty=pane.querySelector('#aQ').value;st.cost=pane.querySelector('#aK').value;st.sell=pane.querySelector('#aS').value;const m=pane.querySelector('#aM');if(m)st.mkt=m.value};
+    pane.querySelector('#aC').onclick=e=>{const b=e.target.closest('[data-c]');if(b){keep();st.cond=b.dataset.c;draw()}};
+    pane.querySelector('#aG').onclick=e=>{const b=e.target.closest('[data-g]');if(b){keep();st.co=b.dataset.g;draw()}};
+    const an=pane.querySelector('#aN');if(an)an.onclick=e=>{const b=e.target.closest('[data-n]');if(b){keep();st.nota=+b.dataset.n;draw()}};
+    pane.querySelector('#aOk').onclick=()=>{keep();if(!v0){toast('Esta carta no tiene precio');return}const q=Math.max(1,parseInt(st.qty)||1),k=pn(st.cost)??Math.round(v0.vmNM*(COND[st.cond]||1)*cfg.buy)/100,now=Date.now();
+      const gm=st.co?(pn(st.mkt)??gradMkt()):null;if(st.co&&gm==null){toast('Pon el valor de mercado de la gradeada');return}
+      const l={id:uid(),at:now,op:null,cardId:c.id,lang:c.lang,name:c.name,set:c.set,num:c.num,img:c.img,cond:st.cond,grade:st.co?st.co+' '+String(st.nota).replace('.',','):'',mkt:gm,qty:q,qty0:q,cost:k,vmNM:v0.vmNM,vmAt:now,vmPrev:null,sellPrice:pn(st.sell)};inv.push(l);
+      movs.push({id:uid(),t:now,tipo:'ajuste',lot:l.id,qty:q,cost:k,nota:'Alta manual'});saveErp();closeSheet();closeSheet('sheet2');toast('Añadida al stock ✔');if(view==='inv')renderInv()};
+  };draw();
+}
+
+/* ================= inventario ================= */
+let invF='todo',invK='all';
+function groupQty(){const g={};inv.forEach(l=>{if(l.qty>0){const k=l.cardId+'|'+l.lang;g[k]=(g[k]||0)+l.qty}});return g}
+const isStale=l=>Date.now()-(l.vmAt||l.at)>7*DAY||(l.sellPrice!=null&&lotMkt(l)>0&&Math.abs(l.sellPrice-lotMkt(l))/lotMkt(l)>.15);
+const isDown=l=>l.vmPrev&&l.vmNM<l.vmPrev*.95;
+function invStats(){const s={u:0,cost:0,mkt:0,sell:0,lots:0};inv.forEach(l=>{if(l.qty<=0)return;s.lots++;s.u+=l.qty;s.cost+=l.cost*l.qty;s.mkt+=lotMkt(l)*l.qty;s.sell+=lotSell(l)*l.qty});return s}
+function invAlerts(){const live=inv.filter(l=>l.qty>0),g=groupQty();return {
+  old:live.filter(l=>daysIn(l)>=(+cfg.old||60)),stale:live.filter(isStale),down:live.filter(isDown),
+  exc:live.filter(l=>g[l.cardId+'|'+l.lang]>=4),under:live.filter(l=>lotMkt(l)>0&&lotMkt(l)<l.cost)}}
+function renderInv(){
+  const s=invStats(),A=invAlerts();
+  $('invKpi').innerHTML=`<div class="kp"><div><small>Unidades</small><span class="num">${s.u}</span></div><div><small>Capital invertido</small><span class="num">${esc(e0(s.cost))}</span></div><div><small>Valor de mercado</small><span class="num">${esc(e0(s.mkt))}</span></div><div><small>Beneficio potencial</small><span class="num ${s.sell-s.cost>=0?'up':'dn'}">${esc(e0(s.sell-s.cost))}</span></div></div>`;
+  const K={all:0,suelta:0,gradeada:0,sellado:0};inv.forEach(l=>{if(l.qty>0){K.all+=l.qty;K[lotKind(l)]+=l.qty}});
+  $('invF').innerHTML=[['all','Todo'],['suelta','Sueltas'],['gradeada','Gradeadas'],['sellado','Sellado']].map(([v,l])=>`<button class="chip" data-ik="${v}" aria-pressed="${v===invK}">${l} ${K[v]}</button>`).join('')+'<span style="width:1px;background:var(--line);flex:none"></span>'+[['todo','Sin filtro'],['old',`Paradas (${A.old.length})`],['stale',`Precio a revisar (${A.stale.length})`],['down',`Bajan (${A.down.length})`],['under',`Bajo coste (${A.under.length})`],['exc',`Exceso (${A.exc.length})`],['sold','Agotadas']].map(([v,l])=>`<button class="chip" data-if="${v}" aria-pressed="${v===invF}">${l}</button>`).join('');
+  const q=$('invQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let L=invF==='sold'?inv.filter(l=>l.qty<=0&&movs.some(m=>m.lot===l.id&&m.tipo==='salida'&&!m.anulado)):invF==='todo'?inv.filter(l=>l.qty>0):A[invF]||[];
+  if(invK!=='all')L=L.filter(l=>lotKind(l)===invK);
+  if(q.length)L=L.filter(l=>q.every(x=>(l.name+' '+l.set+' '+l.num).toLowerCase().includes(x)));
+  const so=$('invSort').value;L=L.slice().sort(so==='old'?(a,b)=>a.at-b.at:so==='val'?(a,b)=>lotSell(b)*b.qty-lotSell(a)*a.qty:so==='mar'?(a,b)=>(lotSell(b)-b.cost)-(lotSell(a)-a.cost):so==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>b.at-a.at);
+  $('invList').innerHTML=L.length?L.slice(0,300).map(l=>invRow(l)).join(''):`<div class="empty" style="border:0"><b>${inv.length?'Nada con este filtro':'Tu stock está vacío'}</b>${inv.length?'':'Las cartas que compras en el mostrador entran aquí solas al cerrar la operación. También puedes añadir tu stock actual con «＋ Añadir stock».'}</div>`;
+}
+$('invQ').addEventListener('input',()=>{clearTimeout(renderInv.t);renderInv.t=setTimeout(renderInv,200)});
+$('invSort').onchange=renderInv;
+$('invF').onclick=e=>{const b=e.target.closest('[data-if]');if(b){invF=b.dataset.if;renderInv()}const k=e.target.closest('[data-ik]');if(k){invK=k.dataset.ik;renderInv()}};
+$('invList').onclick=e=>{const r=e.target.closest('[data-lot]');if(r)lotSheet(r.dataset.lot)};
+$('invAdd').onclick=()=>{const p=openSheet(`<div class="hd"><h2>Añadir stock</h2><button class="ico" data-close>✕</button></div><div class="menu"><button data-a="c"><span>🃏 Carta suelta o gradeada<small>Busca en el catálogo con su precio</small></span>›</button><button data-a="s"><span>📦 Producto sellado<small>Booster box, ETB, sobres, colecciones…</small></span>›</button></div>`);p.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;closeSheet();if(b.dataset.a==='c')openSearch('inv');else sealedDialog()}};
+function sealedDialog(){const p=openSheet(`<div class="hd"><h2>Producto sellado</h2><button class="ico" data-close>✕</button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label style="grid-column:1/-1">Producto<input id="zN" placeholder="Booster Box Prismatic Evolutions (ES)"></label><label>Unidades<input id="zQ" inputmode="numeric" value="1"></label><label>Coste/ud €<input id="zK" inputmode="decimal"></label><label>Valor de mercado/ud €<input id="zM" inputmode="decimal" placeholder="opcional"></label><label>Venta/ud €<input id="zS" inputmode="decimal" placeholder="opcional"></label></div>
+  <p class="mini">El precio de mercado del sellado lo pones tú (de momento no hay fuente automática).</p><button class="cta" id="zOk" style="width:100%;margin-top:6px">＋ Añadir al stock</button>`);
+  p.querySelector('#zOk').onclick=()=>{const nm=p.querySelector('#zN').value.trim(),k=pn(p.querySelector('#zK').value);if(!nm||k==null){toast('Pon el nombre y el coste');return}const q=Math.max(1,parseInt(p.querySelector('#zQ').value)||1),m=pn(p.querySelector('#zM').value),sp=pn(p.querySelector('#zS').value),now=Date.now(),id='sealed:'+uid();
+    const l={id:uid(),kind:'sellado',at:now,op:null,cardId:id,lang:'xx',name:nm,set:'Sellado',num:'',img:'',cond:'NM',grade:'',mkt:m??sp??k,qty:q,qty0:q,cost:k,vmNM:m??sp??k,vmAt:now,vmPrev:null,sellPrice:sp};inv.push(l);
+    movs.push({id:uid(),t:now,tipo:'ajuste',lot:l.id,qty:q,cost:k,nota:'Alta manual (sellado)'});saveErp();closeSheet();toast('Añadido ✔');if(view==='inv')renderInv()}}
+$('invRef').onclick=()=>refreshPrices();
+async function refreshPrices(){
+  const live=inv.filter(l=>l.qty>0&&l.mkt==null&&l.kind!=='sellado'),keys=[...new Set(live.map(l=>l.lang+'|'+l.cardId))];if(!keys.length){toast('No hay stock');return}
+  const b=$('invRef');b.disabled=true;let done=0,chg=0;
+  await pool(keys,6,async k=>{const [lang,id]=k.split('|');try{localStorage.removeItem('tv-c:'+lang+':'+id)}catch(e){}
+    const c=await card(lang,id);const v=value(c,'NM');done++;b.textContent=`↻ ${done}/${keys.length}`;if(!v)return;hist(c,v.vmNM);
+    live.filter(l=>l.cardId===id&&l.lang===lang).forEach(l=>{if(Math.abs(v.vmNM-l.vmNM)>.005){l.vmPrev=l.vmNM;chg++}l.vmNM=v.vmNM;l.vmAt=Date.now()})});
+  saveErp();b.disabled=false;b.textContent='↻ Actualizar precios';toast(`Precios al día · ${chg} cambio${chg===1?'':'s'}`);renderInv();
+}
+function lotSheet(id){
+  const l=inv.find(x=>x.id===id);if(!l)return;const pane=openSheet('');
+  const draw=()=>{const mk=lotMkt(l),sp=lotSell(l),ms=movs.filter(m=>m.lot===l.id).sort((a,b)=>b.t-a.t);const op=l.op&&negs.find(n=>n.id===l.op);
+    pane.innerHTML=`<div class="hd"><h2>${esc(l.name)}</h2><button class="ico" data-close>✕</button></div>
+    <div class="found"><div>${art(lotCard(l),{grade:l.grade})}</div><div><div class="k">${l.kind==='sellado'?'📦 Producto sellado':`${FL[l.lang]||''} ${esc(LANG[l.lang]||l.lang)} · ${esc(l.set)} #${esc(l.num)} · ${l.grade?'🏅 '+esc(l.grade):esc(l.cond)}`}</div>
+      <div class="lines" style="margin-top:8px"><span>Unidades</span><span class="num">${l.qty}</span><span>Coste/ud</span><span class="num">${esc(eur(l.cost))}</span><span>Mercado/ud</span><span class="num">${esc(eur(mk))}${isDown(l)?' <span class="dn">▼</span>':''}</span><span>Venta/ud</span><span class="num">${esc(eur(sp))}</span><span>Margen/ud</span><span class="num ${sp-l.cost>=0?'up':'dn'}">${esc(eur(sp-l.cost))} · ${esc(pc(sp-l.cost,l.cost))}</span><span>En stock</span><span class="num">${daysIn(l)} días</span></div>
+      <div class="k" style="margin-top:6px">Precio de mercado de ${esc(new Date(l.vmAt||l.at).toLocaleDateString('es-ES'))}${l.vmPrev?` · antes ${esc(eur(l.vmPrev*(COND[l.cond]||1)))}`:''}</div></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><label>Precio de venta €<input id="lS" inputmode="decimal" value="${l.sellPrice!=null?String(l.sellPrice).replace('.',','):''}" placeholder="${esc(e0(mk))} (mercado)"></label><label>Unidades (ajuste)<input id="lQ" inputmode="numeric" value="${l.qty}"></label>${l.mkt!=null?`<label style="grid-column:1/-1">Valor de mercado/ud € (manual)<input id="lM" inputmode="decimal" value="${String(l.mkt).replace('.',',')}"></label>`:''}</div>
+    ${lotAdvice(l).map(a=>`<div class="verdict ${a.k==='loss'||a.k==='old'?'mid':'na'}" style="margin-top:10px"><h3>${a.ic} ${esc(a.t)}</h3><p>${esc(a.p)}</p>${a.price!=null?`<button class="ghost" data-ap="${a.price}" style="margin-top:8px">Aplicar ${esc(e0(a.price))}</button>`:''}</div>`).join('')}
+    <div class="acts"><button class="cta" id="lSell" ${l.qty>0?'':'disabled'}>Vender</button><button class="ghost" id="lCard">🔎 Ficha y mercado</button></div>
+    ${op?`<button class="ghost" id="lOp" style="width:100%;margin-top:8px">Entró en: ${esc(op.name)} · ${esc(new Date(op.closedAt||op.fecha).toLocaleDateString('es-ES'))}</button>`:''}
+    <div class="sec-t"><h2>Movimientos</h2></div><div class="box" style="padding:6px 12px">${ms.map(m=>`<div class="srow" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc({entrada:'Entrada',salida:'Salida',ajuste:'Ajuste',anulacion:'Anulación'}[m.tipo]||m.tipo)}</b>${m.anulado?' <span class="pill void">anulado</span>':''}<div class="k">${esc(new Date(m.t).toLocaleString('es-ES'))}${m.nota?' · '+esc(m.nota):''}</div></div><span class="num">${m.qty>0&&m.tipo!=='salida'?'+':'-'}${Math.abs(m.qty)}${m.price!=null?' · '+esc(e0(m.price)):''}</span></div>`).join('')||'<p class="mini">Sin movimientos.</p>'}</div>`;
+    pane.querySelector('#lS').onchange=e=>{const x=pn(e.target.value);l.sellPrice=x!=null&&x>=0?x:null;saveErp();draw();if(view==='inv')renderInv()};
+    pane.querySelector('#lQ').onchange=e=>{const q=parseInt(e.target.value);if(!(q>=0)||q===l.qty){draw();return}const d=q-l.qty;l.qty=q;movs.push({id:uid(),t:Date.now(),tipo:'ajuste',lot:l.id,qty:d,cost:l.cost,nota:d<0?'Ajuste: baja manual':'Ajuste: alta manual'});saveErp();toast('Stock ajustado');draw();if(view==='inv')renderInv()};
+    pane.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{l.sellPrice=+b.dataset.ap;saveErp();toast('Precio cambiado ✔');draw();if(view==='inv')renderInv()});
+    const lm=pane.querySelector('#lM');if(lm)lm.onchange=e=>{const x=pn(e.target.value);if(x!=null&&x>=0){l.vmPrev=l.mkt;l.mkt=x;l.vmNM=x;l.vmAt=Date.now();saveErp();draw();if(view==='inv')renderInv()}};
+    pane.querySelector('#lSell').onclick=()=>sellFromLot(l,true);
+    pane.querySelector('#lCard').onclick=()=>{if(l.kind==='sellado'){toast('El sellado no tiene ficha de catálogo');return}openCard(l.lang,l.cardId,{add:false,cond:l.cond})};
+    const o=pane.querySelector('#lOp');if(o)o.onclick=()=>{closeSheet();show('neg');openNeg(op.id)};
+  };draw();
+}
+
+/* ================= clientes ================= */
+function cliStats(c){const ops=negs.filter(n=>n.cli===c.id);const ok=ops.filter(n=>n.estado==='cerrada');const s={ops:ops.length,ok:ok.length,compras:0,ventas:0,cambios:0,last:0};
+  ok.forEach(n=>{n.tin.forEach(it=>s.compras+=itemPrice(it,'tin',n));n.tout.forEach(it=>s.ventas+=itemPrice(it,'tout',n));if(isTrade(n))s.cambios++;s.last=Math.max(s.last,n.closedAt||0)});return {...s,list:ops}}
+function renderCli(){
+  const q=$('cliQ').value.trim().toLowerCase();const L=clis.filter(c=>!q||(c.name+' '+c.tel+' '+c.email).toLowerCase().includes(q)).map(c=>[c,cliStats(c)]).sort((a,b)=>b[1].ok-a[1].ok||b[1].last-a[1].last);
+  $('cliList').innerHTML=L.length?L.map(([c,s],i)=>`<button class="irow" data-cl="${esc(c.id)}" style="grid-template-columns:44px minmax(0,1fr) auto"><span class="lgx" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--s2);font:800 16px Poppins;color:var(--o1)">${esc(c.name.charAt(0).toUpperCase())}</span><span><b>${esc(c.name)}${i<3&&s.ok>=3&&!q?' ⭐':''}</b><span class="k">${s.ok} operaci${s.ok===1?'ón':'ones'}${s.last?' · última '+esc(new Date(s.last).toLocaleDateString('es-ES')):''}</span></span><span class="r"><span class="num" style="font-size:15px">${esc(e0(s.ventas+s.compras))}</span><br><span class="k">${c.credit?'crédito '+esc(e0(c.credit)):'movido'}</span></span></button>`).join(''):`<div class="empty" style="border:0"><b>${clis.length?'Sin resultados':'Aún no hay clientes'}</b>${clis.length?'':'Se crean solos al poner un nombre en una operación, o con «＋ Nuevo cliente».'}</div>`;
+}
+$('cliQ').addEventListener('input',renderCli);
+$('cliList').onclick=e=>{const r=e.target.closest('[data-cl]');if(r)cliSheet(r.dataset.cl)};
+$('cliNew').onclick=()=>{const c={id:uid(),name:'',tel:'',email:'',notas:'',credit:0,at:Date.now()};cliSheet(c,true)};
+function cliSheet(id,isNew){
+  const c=isNew?id:cliGet(id);if(!c)return;const pane=openSheet('');
+  const draw=()=>{const s=cliStats(c);
+    pane.innerHTML=`<div class="hd"><h2>${isNew?'Nuevo cliente':esc(c.name)}</h2><button class="ico" data-close>✕</button></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label style="grid-column:1/-1">Nombre<input id="kN" value="${esc(c.name)}"></label><label>Teléfono<input id="kT" inputmode="tel" value="${esc(c.tel)}"></label><label>Email<input id="kE" inputmode="email" value="${esc(c.email)}"></label><label style="grid-column:1/-1">Notas<input id="kO" value="${esc(c.notas)}" placeholder="Qué colecciona, qué busca…"></label></div>
+    <button class="cta" id="kSave" style="width:100%;margin-top:12px">${isNew?'Crear cliente':'Guardar'}</button>
+    ${isNew?'':`<div class="kp" style="margin-top:14px"><div><small>Le has comprado</small><span class="num">${esc(e0(s.compras))}</span></div><div><small>Le has vendido</small><span class="num">${esc(e0(s.ventas))}</span></div><div><small>Cambios</small><span class="num">${s.cambios}</span></div><div><small>Crédito en tienda</small><span class="num">${esc(eur(c.credit))}</span></div></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:end"><label>Ajustar crédito (+/− €)<input id="kC" inputmode="decimal" placeholder="Ej.: -10"></label><button class="ghost" id="kCOk">Aplicar</button></div>
+    <div class="acts"><button class="cta" id="kOp">➕ Nueva operación</button><button class="ghost" id="kDel">🗑 Borrar</button></div>
+    <div class="sec-t"><h2>Historial</h2><span class="k">${s.ops}</span></div>${s.list.sort((a,b)=>(b.closedAt||b.fecha)-(a.closedAt||a.fecha)).map(n=>{const t=totals(n);return `<button class="nrow" data-n="${esc(n.id)}"><span><b>${esc(opTipo(n))}</b><br><span class="k">${new Date(n.closedAt||n.fecha).toLocaleDateString('es-ES')} · <span class="pill ${n.estado==='abierta'?'open':n.estado==='anulada'?'void':'done'}">${esc(n.estado)}</span></span></span><span class="r"><span class="num">${esc(eur(Math.abs(t.bal)))}</span><br><span class="k">${t.bal>=0?'te pagó':'le pagaste'}</span></span></button>`}).join('')||'<p class="mini">Sin operaciones.</p>'}`}`;
+    pane.querySelector('#kSave').onclick=()=>{const nm=pane.querySelector('#kN').value.trim();if(!nm){toast('Pon un nombre');return}const dup=clis.find(x=>x!==c&&x.name.trim().toLowerCase()===nm.toLowerCase());if(dup){toast('Ya hay un cliente con ese nombre');return}
+      c.name=nm;c.tel=pane.querySelector('#kT').value.trim();c.email=pane.querySelector('#kE').value.trim();c.notas=pane.querySelector('#kO').value.trim();if(isNew){clis.push(c);isNew=false}
+      negs.forEach(n=>{if(n.cli===c.id)n.name=c.name});saveErp();ls('tv-negs',negs);toast('Guardado ✔');draw();if(view==='cli')renderCli()};
+    if(isNew)return;
+    pane.querySelector('#kCOk').onclick=()=>{const x=pn(pane.querySelector('#kC').value);if(!x)return;c.credit=Math.round((c.credit+x)*100)/100;movs.push({id:uid(),t:Date.now(),tipo:'credito',cli:c.id,importe:x,nota:'Ajuste manual'});saveErp();toast('Crédito ajustado');draw();if(view==='cli')renderCli()};
+    pane.querySelector('#kOp').onclick=()=>{closeSheet();neg=blank(c.name,c.id);saveNegs();show('neg');openNeg(neg.id)};
+    pane.querySelector('#kDel').onclick=e=>{const x=e.currentTarget;if(s.ops||c.credit){toast('Tiene operaciones o crédito: no se puede borrar');return}if(x.dataset.s!=='1'){x.dataset.s='1';x.textContent='¿Seguro?';return}clis=clis.filter(y=>y!==c);saveErp();closeSheet();renderCli()};
+    pane.onclick=e=>{const r=e.target.closest('[data-n]');if(r){closeSheet();show('neg');openNeg(r.dataset.n)}};
+  };draw();
+}
+$('matName').addEventListener('change',()=>{if(!neg||neg.estado!=='abierta')return;const nm=$('matName').value.trim();const c=nm?cliByName(nm,true):null;neg.cli=c?c.id:null;saveNegs();renderMat(true)});
+
+/* ================= cifras del negocio ================= */
+function periodFrom(p){const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();return p==='hoy'?d0:p==='mes'?new Date(now.getFullYear(),now.getMonth(),1).getTime():p==='todo'?0:d0-(+p-1)*DAY}
+function kpis(from,to=Infinity){const ops=negs.filter(n=>n.estado==='cerrada'&&n.closedAt>=from&&n.closedAt<to);
+  const k={ops:ops.length,compras:0,ventas:0,cob:0,pag:0,cred:0,marg:0,sinCoste:0,nC:0,nV:0,nT:0,cards:{}};
+  ops.forEach(n=>{const t=totals(n),met=n.pago&&n.pago.metodo;if(isTrade(n))k.nT++;else if(n.tout.length)k.nV++;else k.nC++;
+    k.compras+=t.tin;k.ventas+=t.tout;if(met==='credito'){if(t.bal<0)k.cred+=-t.bal}else if(t.bal>0)k.cob+=t.bal;else k.pag+=-t.bal;
+    n.tout.forEach(it=>{const p=itemPrice(it,'tout',n),key=it.lang+'|'+it.id;const r=k.cards[key]=k.cards[key]||{it,n:0,fact:0,marg:0,mc:0};r.n++;r.fact+=p;if(it.cost!=null){k.marg+=p-it.cost;r.marg+=p-it.cost;r.mc++}else k.sinCoste++})});
+  return k}
+
+/* ================= inicio ================= */
+function renderHome(){
+  $('homeDate').textContent=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+  const k=kpis(periodFrom('hoy')),m=kpis(periodFrom('mes')),s=invStats(),A=invAlerts(),open=negs.filter(n=>n.estado==='abierta'&&(n.tin.length+n.tout.length));
+  const al=[['old','⏳',`${A.old.length} carta${A.old.length===1?' lleva':'s llevan'} más de ${+cfg.old||60} días en stock`,A.old.reduce((a,l)=>a+l.cost*l.qty,0),'inmovilizado'],
+    ['under','📉',`${A.under.length} valen hoy menos de lo que te costaron`,A.under.reduce((a,l)=>a+(l.cost-lotMkt(l))*l.qty,0),'por debajo'],
+    ['down','🔻',`${A.down.length} han bajado de precio desde la última actualización`,null],
+    ['stale','🏷',`${A.stale.length} con precio a revisar (más de 7 días o lejos del mercado)`,null],
+    ['exc','📚',`${A.exc.length} lotes de cartas con 4 o más unidades`,null]].filter(a=>A[a[0]].length);
+  $('homeBody').innerHTML=`<div class="hero" style="text-align:left"><div class="k">Hoy</div>
+    <div class="kp" style="margin-top:6px"><div><small>Ventas</small><span class="num">${esc(e0(k.ventas))}</span></div><div><small>Compras</small><span class="num">${esc(e0(k.compras))}</span></div><div><small>Margen realizado</small><span class="num ${k.marg>=0?'up':'dn'}">${esc(e0(k.marg))}</span></div><div><small>Operaciones</small><span class="num">${k.ops}</span></div></div>
+    <div class="qa"><button data-qa="in"><span>⬇️</span>Comprar</button><button data-qa="out"><span>⬆️</span>Vender</button><button data-qa="trade"><span>🔄</span>Cambio</button></div></div>
+    ${open.length?`<div class="sec-t"><h2>Operaciones abiertas</h2><span class="k">${open.length}</span></div>${open.slice(0,4).map(n=>{const t=totals(n);return `<button class="nrow" data-n="${esc(n.id)}"><span><b>${esc(n.name)}</b><br><span class="k">${esc(opTipo(n))} · ${n.tin.length+n.tout.length} cartas</span></span><span class="r"><span class="num" style="font-size:18px">${esc(eur(Math.abs(t.bal)))}</span><br><span class="k">${t.bal>=0?'te paga':'le pagas'}</span></span></button>`}).join('')}`:''}
+    <div class="sec-t"><h2>Este mes</h2><button class="ghost" data-go="res">Ver estadísticas</button></div>
+    <div class="kp"><div><small>Facturación</small><span class="num">${esc(e0(m.ventas))}</span></div><div><small>Compras</small><span class="num">${esc(e0(m.compras))}</span></div><div><small>Margen realizado</small><span class="num ${m.marg>=0?'up':'dn'}">${esc(e0(m.marg))}</span></div><div><small>Caja neta</small><span class="num">${esc(e0(m.cob-m.pag))}</span></div></div>
+    <div class="sec-t"><h2>Stock</h2><button class="ghost" data-go="inv">Ver stock</button></div>
+    <div class="kp"><div><small>Capital invertido</small><span class="num">${esc(e0(s.cost))}</span></div><div><small>Valor de mercado</small><span class="num">${esc(e0(s.mkt))}</span></div><div><small>Beneficio potencial</small><span class="num ${s.sell-s.cost>=0?'up':'dn'}">${esc(e0(s.sell-s.cost))}</span></div><div><small>Unidades</small><span class="num">${s.u}</span></div></div>
+    <div class="sec-t"><h2>🧑‍💼 Tu jefe de tienda</h2></div>
+    ${(()=>{const B=bossActions().slice(0,5);return B.length?`<div class="box" style="padding:6px 12px;margin-bottom:10px">${B.map(({l,a})=>`<div class="mv" style="grid-template-columns:40px minmax(0,1fr) auto">${art(lotCard(l),{grade:l.grade})}<span><b>${esc(l.name)}</b><span class="k" style="display:block">${a.ic} ${esc(a.t)}. ${esc(a.p)}</span></span>${a.price!=null?`<button class="ghost" data-bp="${esc(l.id)}" data-pr="${a.price}">${esc(e0(a.price))}</button>`:`<button class="ghost" data-lot="${esc(l.id)}">Ver</button>`}</div>`).join('')}</div>`:''})()}
+    ${al.length?al.map(([f,ic,t,v,l])=>`<button class="alert" data-al="${f}"><span class="ic">${ic}</span><span>${esc(t)}${v?`<span class="k" style="display:block">${esc(e0(v))} ${l}</span>`:''}</span><span>›</span></button>`).join('')+'<p class="mini">Avisos calculados con tus datos y los últimos precios de mercado descargados. No son predicciones.</p>':`<div class="empty"><b>Todo en orden</b>${inv.length?'Ningún aviso con los precios actuales. Actualiza precios en Stock de vez en cuando.':'Cuando tengas stock, aquí verás cartas paradas, bajadas de precio y precios a revisar.'}</div>`}`;
+}
+$('homeBody').onclick=e=>{const bp=e.target.closest('[data-bp]');if(bp){const l=inv.find(x=>x.id===bp.dataset.bp);if(l){l.sellPrice=+bp.dataset.pr;saveErp();toast('Precio cambiado ✔');renderHome()}return}
+  const lt=e.target.closest('[data-lot]');if(lt){lotSheet(lt.dataset.lot);return}const q=e.target.closest('[data-qa]');if(q){newNeg(q.dataset.qa==='out'?'out':'in');return}
+  const n=e.target.closest('[data-n]');if(n){show('neg');openNeg(n.dataset.n);return}
+  const a=e.target.closest('[data-al]');if(a){invF=a.dataset.al;show('inv')}};
+
+/* ================= gastos y estadísticas ================= */
+let gastos=ls('tv-gastos')||[];
+const GCAT=['Alquiler','Personal','Envíos','Comisiones','Suministros','Material','Publicidad','Eventos','Otros'];
+function saveGastos(){ls('tv-gastos',gastos)}
+let resPer='30';
+function gastosIn(from,to=Infinity){return gastos.filter(g=>g.fecha>=from&&g.fecha<to).reduce((a,g)=>a+g.importe,0)}
+function series(from){ // por día (≤62 días) o por mes
+  const now=Date.now(),span=now-from,byMonth=from===0||span>62*DAY;const B=[];
+  if(byMonth){const first=from||Math.min(Date.now(),...negs.filter(n=>n.closedAt).map(n=>n.closedAt),...gastos.map(g=>g.fecha));const d=new Date(first);let y=d.getFullYear(),m=d.getMonth();const e=new Date();while(y<e.getFullYear()||(y===e.getFullYear()&&m<=e.getMonth())){const a=new Date(y,m,1).getTime(),b=new Date(y,m+1,1).getTime();B.push({l:new Date(a).toLocaleDateString('es-ES',{month:'short',year:'2-digit'}),a,b});m++;if(m>11){m=0;y++}}}
+  else{for(let a=from;a<now;a+=DAY)B.push({l:new Date(a).toLocaleDateString('es-ES',{day:'numeric',month:'short'}),a,b:a+DAY})}
+  return B.slice(-36).map(x=>{const k=kpis(x.a,x.b);return {...x,v:k.ventas,c:k.compras,g:gastosIn(x.a,x.b),m:k.marg}})}
+function chart(S){const mx=Math.max(1,...S.map(x=>Math.max(x.v,x.c+x.g)));
+  return `<div class="bars2">${S.map(x=>`<div title="${esc(x.l)}: ventas ${esc(eur(x.v))} · compras ${esc(eur(x.c))} · gastos ${esc(eur(x.g))}" ><i style="flex:1;height:${x.v/mx*100}%;background:var(--grn)"></i><span style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><i style="height:${x.g/mx*100}%;background:var(--red)"></i><i style="height:${x.c/mx*100}%;background:var(--blu)"></i></span></div>`).join('')}</div>
+  <div style="display:flex;justify-content:space-between" class="k"><span>${esc(S[0]?S[0].l:'')}</span><span>${esc(S.length?S[S.length-1].l:'')}</span></div>
+  <div class="vleg"><span><i style="background:var(--grn)"></i>Ventas</span><span><i style="background:var(--blu)"></i>Compras</span><span><i style="background:var(--red)"></i>Gastos</span></div>`}
+function renderRes(){
+  $('resPer').innerHTML=[['hoy','Hoy'],['7','7 días'],['30','30 días'],['mes','Este mes'],['365','12 meses'],['todo','Todo']].map(([v,l])=>`<button class="chip" data-p="${v}" aria-pressed="${v===resPer}">${l}</button>`).join('');
+  const from=periodFrom(resPer),k=kpis(from),gs=gastosIn(from),s=invStats(),neto=k.marg-gs;
+  const top=Object.values(k.cards).sort((a,b)=>b.n-a.n||b.fact-a.fact).slice(0,8),rent=Object.values(k.cards).filter(r=>r.mc).sort((a,b)=>b.marg-a.marg).slice(0,8);
+  const row=(r,v)=>`<div class="mv">${art({name:r.it.name,set:r.it.set,num:r.it.num,img:r.it.img,lang:r.it.lang})}<span><b>${esc(r.it.name)}</b><span class="k" style="display:block">${esc(r.it.set)} #${esc(r.it.num)} · ${r.n} vendida${r.n>1?'s':''}</span></span><span class="num">${v}</span></div>`;
+  const S=resPer==='hoy'?[]:series(from);
+  const gl=gastos.filter(g=>g.fecha>=from).sort((a,b)=>b.fecha-a.fecha);
+  $('resBody').innerHTML=`<div class="kp"><div><small>Facturación (ventas)</small><span class="num">${esc(e0(k.ventas))}</span></div><div><small>Compras</small><span class="num">${esc(e0(k.compras))}</span></div><div><small>Margen bruto realizado</small><span class="num ${k.marg>=0?'up':'dn'}">${esc(e0(k.marg))}</span></div><div><small>Gastos</small><span class="num dn">${esc(e0(gs))}</span></div>
+    <div><small>Resultado (margen − gastos)</small><span class="num ${neto>=0?'up':'dn'}">${esc(e0(neto))}</span></div><div><small>Caja neta</small><span class="num">${esc(e0(k.cob-k.pag-gs))}</span></div><div><small>Operaciones</small><span class="num">${k.ops}</span><small>${k.nC} compras · ${k.nV} ventas · ${k.nT} cambios</small></div><div><small>Crédito emitido</small><span class="num">${esc(e0(k.cred))}</span></div></div>
+    ${k.sinCoste?`<p class="mini">⚠️ ${k.sinCoste} carta${k.sinCoste>1?'s':''} vendida${k.sinCoste>1?'s':''} sin coste registrado: no cuentan en el margen. Da de alta tu stock para que cuadre.</p>`:''}
+    ${S.length>1?`<div class="sec-t"><h2>Evolución</h2></div><div class="box">${chart(S)}</div>`:''}
+    <div class="sec-t"><h2>Stock ahora</h2></div><div class="kp"><div><small>Capital invertido</small><span class="num">${esc(e0(s.cost))}</span></div><div><small>Valor de mercado</small><span class="num">${esc(e0(s.mkt))}</span></div><div><small>Beneficio potencial</small><span class="num">${esc(e0(s.sell-s.cost))}</span></div><div><small>Unidades</small><span class="num">${s.u}</span></div></div>
+    <div class="sec-t"><h2>Más vendidas</h2></div><div class="box">${top.length?top.map(r=>row(r,esc(e0(r.fact)))).join(''):'<p class="mini" style="margin:0">Sin ventas en este periodo.</p>'}</div>
+    <div class="sec-t"><h2>Rentabilidad por carta</h2></div><div class="box">${rent.length?rent.map(r=>row(r,`<span class="${r.marg>=0?'up':'dn'}">${esc(e0(r.marg))}</span>`)).join(''):'<p class="mini" style="margin:0">Necesito ventas de cartas con coste registrado.</p>'}</div>
+    <div class="sec-t"><h2>Gastos</h2><button class="ghost" id="gAdd">＋ Gasto</button></div><div class="box">${gl.length?gl.slice(0,50).map(g=>`<div class="srow"><div><b>${esc(g.concepto)}</b><div class="k">${esc(g.cat)} · ${esc(new Date(g.fecha).toLocaleDateString('es-ES'))}</div></div><span class="num dn">${esc(eur(g.importe))}</span><button class="ico" data-gd="${esc(g.id)}">✕</button></div>`).join(''):'<p class="mini" style="margin:0">Apunta alquiler, envíos, comisiones… para ver el resultado real.</p>'}</div>`;
+  renderRes.txt=`📊 TCG VALUE · RESUMEN\nFacturación: ${eur(k.ventas)}\nCompras: ${eur(k.compras)}\nMargen realizado: ${eur(k.marg)}\nGastos: ${eur(gs)}\nResultado: ${eur(neto)}\nOperaciones: ${k.ops}\nStock: ${s.u} uds · coste ${eur(s.cost)} · mercado ${eur(s.mkt)}`;
+}
+$('resPer').onclick=e=>{const b=e.target.closest('[data-p]');if(b){resPer=b.dataset.p;renderRes()}};
+$('resCopy').onclick=()=>copy(renderRes.txt||'');
+$('resBody').addEventListener('click',e=>{const d=e.target.closest('[data-gd]');if(d){const x=d;if(x.dataset.s!=='1'){x.dataset.s='1';x.textContent='?';return}gastos=gastos.filter(g=>g.id!==x.dataset.gd);saveGastos();renderRes();return}
+  if(e.target.closest('#gAdd')){const p=openSheet(`<div class="hd"><h2>Nuevo gasto</h2><button class="ico" data-close>✕</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label style="grid-column:1/-1">Concepto<input id="gC" placeholder="Alquiler local diciembre"></label><label>Importe €<input id="gI" inputmode="decimal"></label><label>Fecha<input id="gF" type="date" value="${new Date().toISOString().slice(0,10)}"></label><label style="grid-column:1/-1">Categoría<select id="gK">${GCAT.map(c=>`<option>${c}</option>`).join('')}</select></label></div><button class="cta" id="gOk" style="width:100%;margin-top:12px">Guardar gasto</button>`);
+    p.querySelector('#gOk').onclick=()=>{const c=p.querySelector('#gC').value.trim(),i=pn(p.querySelector('#gI').value);if(!c||!(i>0)){toast('Pon concepto e importe');return}gastos.push({id:uid(),concepto:c,importe:i,cat:p.querySelector('#gK').value,fecha:new Date(p.querySelector('#gF').value+'T12:00').getTime()||Date.now()});saveGastos();closeSheet();toast('Gasto guardado');renderRes()}}});
+
+/* ================= jefe de tienda: consejos basados en datos ================= */
+const nice=p=>p<20?Math.round(p*2)/2:Math.round(p);
+function soldCount(id,lang,days){const from=Date.now()-days*DAY;let k=0;negs.forEach(n=>{if(n.estado==='cerrada'&&n.closedAt>=from)n.tout.forEach(it=>{if(it.id===id&&it.lang===lang)k++})});return k}
+function buyAdvice(c,v,pay){
+  if(!v)return null;const old=+cfg.old||60,mine=inv.filter(l=>l.cardId===c.id&&l.lang===c.lang&&l.qty>0),st=mine.reduce((a,l)=>a+l.qty,0),stuck=mine.filter(l=>daysIn(l)>=old),s90=soldCount(c.id,c.lang,90),tr=v.tr,P=[];
+  const pago=pay!=null?pay:v.vm*cfg.buy/100,gan=v.vm-pago;
+  P.push(`Pagando ${e0(pago)} y vendiéndola a mercado (${e0(v.vm)}) ganarías unos ${e0(gan)}.`);
+  if(s90)P.push(`Has vendido ${s90} en los últimos 90 días.`);if(st)P.push(`Tienes ${st} en stock.`);
+  if(tr!=null&&Math.abs(tr)>=.05)P.push(`Cardmarket: media de 7 días ${tr>0?'+':''}${Math.round(tr*100)}% frente a la de 30 días.`);
+  let cls='ok',t='✅ Buena compra a tu precio';
+  if(stuck.length){cls='no';t='✋ Mejor no, o paga menos';P.unshift(`Ya tienes ${stuck.reduce((a,l)=>a+l.qty,0)} parada${stuck.length>1?'s':''} más de ${old} días.`)}
+  else if(tr!=null&&tr<=-.1){cls='mid';t='⚠️ Cómprala, pero ofrece algo menos';P.push('Su precio reciente está bajando; nadie sabe si seguirá así.')}
+  else if(st>=4){cls='mid';t='⚠️ Ya tienes muchas';P.push('Con 4 o más unidades, cada una nueva tarda más en salir.')}
+  else if(s90>=2&&!st){t='🔥 Cómprala: se vende y no te queda'}
+  else if(tr!=null&&tr>=.1){t='✅ Buena compra';P.push('La tendencia reciente es al alza, pero no garantiza que siga.')}
+  return {cls,t,p:P.join(' ')}}
+function lotAdvice(l){
+  const mk=lotMkt(l),sp=lotSell(l),d=daysIn(l),old=+cfg.old||60,A=[];if(!(mk>0)||l.qty<=0)return A;
+  if(sp>mk*1.15)A.push({k:'over',ic:'🏷',t:`Está ${Math.round((sp/mk-1)*100)}% por encima del mercado`,p:`Ponla a ${e0(nice(mk))} para que salga.`,price:nice(mk)});
+  else if(d>=old){const np=nice(Math.max(sp*.9,l.cost*1.05));if(np<sp-.01)A.push({k:'old',ic:'⏳',t:`${d} días sin venderse`,p:`Rebaja un ${Math.round((1-np/sp)*100)}%: de ${e0(sp)} a ${e0(np)} (sigues por encima del coste).`,price:np});
+    else A.push({k:'old',ic:'⏳',t:`${d} días sin venderse y ya casi a coste`,p:'Muévela en un lote, en un evento o como regalo por compra grande para liberar el dinero.'})}
+  else if(sp<mk*.9)A.push({k:'under',ic:'💡',t:'La tienes por debajo del mercado',p:`Podrías subirla a ${e0(nice(mk))}.`,price:nice(mk)});
+  if(mk<l.cost)A.push({k:'loss',ic:'📉',t:'Vale menos de lo que te costó',p:`Coste ${e0(l.cost)}, mercado ${e0(mk)}. Venderla ya libera ${e0(sp*l.qty)}; esperar no asegura recuperar.`});
+  if(l.mkt==null&&Date.now()-(l.vmAt||l.at)>7*DAY)A.push({k:'stale',ic:'↻',t:'Precio de mercado antiguo',p:`Último precio del ${new Date(l.vmAt||l.at).toLocaleDateString('es-ES')}. Actualiza precios en Stock.`});
+  return A}
+function advBox(a){return a?`<div class="verdict ${a.cls}" style="margin-top:12px"><div class="k" style="margin-bottom:2px">🧑‍💼 Tu jefe de tienda</div><h3>${esc(a.t)}</h3><p>${esc(a.p)}</p></div>`:''}
+function bossActions(){const R=[];inv.forEach(l=>{if(l.qty<=0)return;lotAdvice(l).forEach(a=>{if(a.price!=null||a.k==='loss'||a.k==='old')R.push({l,a,w:l.cost*l.qty*(a.k==='old'?1.2:a.k==='loss'?1.1:1)})})});return R.sort((x,y)=>y.w-x.w)}
 
 /* ================= bienvenida ================= */
 const STEPS=[
- {t:'Bienvenido a TCG Value',p:'El tasador de cartas Pokémon de Super Lolo',logo:1,conf:1},
- {t:'Haz tratos en segundos',p:'Añade lo que te da el cliente y lo que le das tú. La app te dice quién paga y cuánto ganas.',ic:'🤝'},
- {t:'Escanea con la cámara',p:'Apunta a la carta y te dice qué carta es, si está gradeada y cuánto vale.',ic:'📷'},
- {q:'uso',t:'¿Para qué la vas a usar?',o:[['tienda','🏪 Tienda o card shows','Compro y vendo'],['col','📚 Colección','Quiero saber cuánto valen las mías'],['ambas','✨ Las dos','']]},
+ {t:'Bienvenido a TCG Value',p:'Compras, ventas, cambios, stock y clientes de tu tienda Pokémon TCG en un solo sitio.',logo:1},
+ {t:'Tasa en segundos',p:'Busca o escanea cada carta y se añade al momento. La app calcula la oferta y quién paga.',ic:'⚡'},
+ {t:'Sabe lo que ganas de verdad',p:'Lo que compras entra al stock con su coste. Al venderlo ves el margen real, no una estimación.',ic:'📦'},
  {q:'donde',multi:1,t:'¿Dónde sueles vender?',p:'Marca todos los que uses.',o:DONDE.map(d=>[d,d,''])},
  {q:'buy',t:'Cuando compras una carta, ¿qué % pagas?',p:'Si vale 100 € y pagas el 80%, ganas 20 €.',o:[['85','85%','ganas un 15%'],['80','80%','ganas un 20% (lo normal)'],['75','75%','ganas un 25%'],['70','70%','ganas un 30%']]},
  {q:'trade',t:'En un cambio, ¿a cuánto valoras su carta?',o:[['90','90%',''],['85','85%','lo normal'],['80','80%',''],['75','75%','']]},
  {q:'langs',multi:1,t:'¿En qué idiomas mueves cartas?',p:'Marca uno, varios o todos.',o:['en','ja','es','ko','zh-tw'].map(l=>[l,FL[l]+' '+LANG[l],''])},
- {t:'¡Todo listo!',p:'Pulsa «Empezar negociación» cuando llegue un cliente, o el botón naranja para escanear.',ic:'🎉',conf:1,last:1}
+ {t:'Todo listo',p:'Pulsa el botón central para abrir el mostrador cuando llegue un cliente.',ic:'✅',last:1}
 ];
 function confetti(el){const c=['#ffb23d','#f0612b','#4ade80','#6aa8ff','#c08bff','#ffd35a'];let h='';for(let i=0;i<60;i++)h+=`<i style="left:${Math.random()*100}%;background:${c[i%6]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.4).toFixed(2)}s"></i>`;el.innerHTML=h}
 function onboarding(i){const s=STEPS[i],ob=$('ob');const val=v=>s.q==='buy'||s.q==='trade'?String(cfg[s.q])===v:s.multi?(cfg[s.q]||[]).includes(v):cfg[s.q]===v;
@@ -836,12 +1209,12 @@ function onboarding(i){const s=STEPS[i],ob=$('ob');const val=v=>s.q==='buy'||s.q
 }
 
 /* ================= arranque ================= */
-const VERSION=8;
+const VERSION=9;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 let reloaded=false;navigator.serviceWorker&&navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});
 renderNegHome();
 const curId=ls('tv-cur');if(curId&&negs.find(n=>n.id===curId))openNeg(curId);
-const lastView=ls('tv-view');if(lastView&&V[lastView]&&lastView!=='scan')show(lastView);
+const lastView=ls('tv-view');show(lastView&&V[lastView]&&lastView!=='scan'?lastView:'home');
 if(!cfg.done)onboarding(0);
 window.addEventListener('online',()=>$('netInfo').textContent='');window.addEventListener('offline',()=>$('netInfo').textContent='⚠️ Sin conexión: no puedo buscar precios');
 }
